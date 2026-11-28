@@ -17,7 +17,7 @@ add_library(edev_core STATIC
 target_include_directories(edev_core PUBLIC include)
 
 # ---- Pico hardware backends: only when the Pico SDK is present ----
-if(COMMAND pico_sdk_init OR TARGET pico_stdlib)
+if(TARGET pico_stdlib)
     add_library(edev_backend_pico STATIC
         src/backends/pico/i2c_hw.c
     )
