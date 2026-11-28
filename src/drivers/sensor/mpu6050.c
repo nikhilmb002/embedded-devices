@@ -500,40 +500,51 @@ int mpu6050_self_test(mpu6050_t *m, mpu6050_selftest_t *res) {
 
     /* Self-test response (STR) = on - off, in raw counts. */
     float a_str[3], g_str[3];
+    
     for (int k = 0; k < 3; k++) { a_str[k] = a_on[k] - a_off[k]; g_str[k] = g_on[k] - g_off[k]; }
 
-    /* Factory trim (FT) from the SELF_TEST registers. */
-    uint8_t st[4];
-    r = edev_i2c_dev_read_regs(&m->dev, MPU6050_REG_SELF_TEST_X, st, 4);
-    
-    if (r != EDEV_OK) return r;
-
-    float a_ft[3], g_ft[3];
-    for (int k = 0; k < 3; k++) {
-        uint8_t xa = (uint8_t)(((st[k] >> 3) & 0x1C) | ((st[3] >> (4 - 2 * k)) & 0x03));
-        uint8_t xg = (uint8_t)(st[k] & 0x1F);
-    
-        if (m->chip == MPU6050_CHIP_MPU6500) {
-            /* MPU6500: SELF_TEST_X/Y/Z hold one 8-bit trim code each (accel in 0x0D..0x0F,
-             * gyro in 0x00..0x02, not read here), so only the accel part is meaningful. */
-            xa = st[k];
-            a_ft[k] = (xa == 0) ? 0.0f : 2620.0f / 1.0f * powf(1.01f, (float)xa - 1.0f);
-            g_ft[k] = 0.0f;
-        } else {
-            a_ft[k] = (xa == 0) ? 0.0f
-                    : 4096.0f * 0.34f * powf(0.92f / 0.34f, ((float)xa - 1.0f) / 30.0f);
-            g_ft[k] = (xg == 0) ? 0.0f
-                    : 25.0f * 131.0f * powf(1.046f, (float)xg - 1.0f);
-            if (k == 1) g_ft[k] = -g_ft[k];                    /* Y gyro trim is negative */
-        }
+        for (int k = 0; k < 3; k++) {
+        
+            res->accel_response[k] = a_str[k] / 4096.0f;     /* 8 g range: 4096 LSB per g */    
+            res->gyro_response[k]  = g_str[k] / 131.0f;      /* 250 dps range: 131 LSB per dps */
+            res->accel_ok[k] = res->gyro_ok[k] = false;
+            res->accel_change_pct[k] = res->gyro_change_pct[k] = 0.0f;
     }
+    
+    res->verdict_valid = false;
 
-    for (int k = 0; k < 3; k++) {
-        res->accel_change_pct[k] = (a_ft[k] != 0.0f) ? (a_str[k] - a_ft[k]) / a_ft[k] * 100.0f : 0.0f;
-        res->gyro_change_pct[k]  = (g_ft[k] != 0.0f) ? (g_str[k] - g_ft[k]) / g_ft[k] * 100.0f : 0.0f;
-        /* pass if within +-14 % of factory trim (datasheet limit) */
-        res->accel_ok[k] = a_ft[k] != 0.0f && fabsf(res->accel_change_pct[k]) <= 14.0f;
-        res->gyro_ok[k]  = g_ft[k] != 0.0f && fabsf(res->gyro_change_pct[k])  <= 14.0f;
+    /* Factory comparison only for a genuine MPU6050 */
+    if (m->chip == MPU6050_CHIP_MPU6050) {
+        
+        uint8_t st[4];
+        
+        if (edev_i2c_dev_read_regs(&m->dev, MPU6050_REG_SELF_TEST_X, st, 4) == EDEV_OK) {
+            
+            for (int k = 0; k < 3; k++) {
+                
+                uint8_t xa = (uint8_t)(((st[k] >> 3) & 0x1C) | ((st[3] >> (4 - 2 * k)) & 0x03));
+                uint8_t xg = (uint8_t)(st[k] & 0x1F);
+                float a_ft = (xa == 0) ? 0.0f
+                           : 4096.0f * 0.34f * powf(0.92f / 0.34f, ((float)xa - 1.0f) / 30.0f);
+                float g_ft = (xg == 0) ? 0.0f
+                           : 25.0f * 131.0f * powf(1.046f, (float)xg - 1.0f);
+                if (k == 1) g_ft = -g_ft;
+
+                if (a_ft != 0.0f) {
+                    
+                    res->accel_change_pct[k] = (a_str[k] - a_ft) / a_ft * 100.0f;
+                    res->accel_ok[k] = fabsf(res->accel_change_pct[k]) <= 14.0f;
+                }
+
+                if (g_ft != 0.0f) {
+                    
+                    res->gyro_change_pct[k] = (g_str[k] - g_ft) / g_ft * 100.0f;
+                    res->gyro_ok[k] = fabsf(res->gyro_change_pct[k]) <= 14.0f;
+                }
+            }
+
+            res->verdict_valid = true;
+        }
     }
 
     mpu6050_set_accel_range(m, sav_a);

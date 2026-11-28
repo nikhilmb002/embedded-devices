@@ -160,6 +160,9 @@ typedef struct {
     bool    gyro_ok[3];
     float   accel_change_pct[3];  /* self-test response vs factory trim, in percent */
     float   gyro_change_pct[3];
+    float   accel_response[3];   /* on minus off, in g (range 8 g) */
+    float   gyro_response[3];    /* on minus off, in deg/s (range 250) */
+    bool    verdict_valid;       /* true only when compared with factory trim (MPU6050) */
 } mpu6050_selftest_t;
 
 /* Run the self-test. The board must be still and flat.
