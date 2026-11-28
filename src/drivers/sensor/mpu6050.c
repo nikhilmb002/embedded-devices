@@ -552,3 +552,66 @@ int mpu6050_self_test(mpu6050_t *m, mpu6050_selftest_t *res) {
     m->bias = sav_b;
     return EDEV_OK;
 }
+
+int mpu6050_bypass(mpu6050_t *m, bool enable) {
+
+    if (!m) return EDEV_ERR_INVAL;
+
+    int r;
+    
+    if (enable) {
+    
+        /* master off first, then connect the buses */
+        r = mpu6050_update_bits(m, MPU6050_REG_USER_CTRL, MPU6050_USER_I2C_MST_EN, 0);
+        if (r != EDEV_OK) return r;
+        edev_delay_ms(5);
+    }
+    
+    return mpu6050_update_bits(m, MPU6050_REG_INT_PIN_CFG, MPU6050_I2C_BYPASS_EN,
+                               enable ? MPU6050_I2C_BYPASS_EN : 0);
+}
+
+int mpu6050_aux_read_setup(mpu6050_t *m, uint8_t addr, uint8_t reg, uint8_t len) {
+
+    if (!m || len == 0 || len > 15 || addr > 0x7F) return EDEV_ERR_INVAL;
+
+    int r = mpu6050_bypass(m, false);                         /* buses separate */
+    
+    if (r != EDEV_OK) return r;
+
+    r = mpu6050_update_bits(m, MPU6050_REG_I2C_MST_CTRL,
+                            MPU6050_MST_CLK_MASK | MPU6050_MST_P_NSR, 13 | MPU6050_MST_P_NSR);
+    
+    if (r != EDEV_OK) return r;
+
+    r = edev_i2c_dev_write_reg(&m->dev, MPU6050_REG_I2C_SLV0_ADDR, (uint8_t)(MPU6050_SLV_READ | addr));
+
+    if (r != EDEV_OK) return r;
+    r = edev_i2c_dev_write_reg(&m->dev, MPU6050_REG_I2C_SLV0_REG, reg);
+
+    if (r != EDEV_OK) return r;
+    r = edev_i2c_dev_write_reg(&m->dev, MPU6050_REG_I2C_SLV0_CTRL, (uint8_t)(MPU6050_SLV_EN | len));
+
+    if (r != EDEV_OK) return r;
+
+    return mpu6050_update_bits(m, MPU6050_REG_USER_CTRL,
+                               MPU6050_USER_I2C_MST_EN, MPU6050_USER_I2C_MST_EN);
+}
+
+int mpu6050_aux_disable(mpu6050_t *m) {
+
+    if (!m) return EDEV_ERR_INVAL;
+    
+    int r = edev_i2c_dev_write_reg(&m->dev, MPU6050_REG_I2C_SLV0_CTRL, 0);
+    
+    if (r != EDEV_OK) return r;
+    
+    return mpu6050_update_bits(m, MPU6050_REG_USER_CTRL, MPU6050_USER_I2C_MST_EN, 0);
+}
+
+int mpu6050_aux_read_data(mpu6050_t *m, uint8_t *buf, uint8_t len) {
+
+    if (!m || !buf || len == 0 || len > 24) return EDEV_ERR_INVAL;
+    
+    return edev_i2c_dev_read_regs(&m->dev, MPU6050_REG_EXT_SENS_DATA_00, buf, len);
+}
