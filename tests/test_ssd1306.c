@@ -7,7 +7,7 @@ static i2c_mock_t     mock;
 static ssd1306_t      oled;
 
 int main(void) {
-    
+
     i2c_mock_init(&bus, &mock);
     CHECK(ssd1306_init(&oled, &bus, 0x3C) == EDEV_OK);
 
@@ -29,7 +29,8 @@ int main(void) {
     /* flush sends a 1025-byte data transfer starting with 0x40 */
     mock.n_writes = 0;
     CHECK(ssd1306_flush(&oled) == EDEV_OK);
-    CHECK(mock.log[mock.n_writes - 1].len == 1025 || mock.log[mock.n_writes - 1].data[0] == 0x40);
+        CHECK(mock.log[mock.n_writes - 1].len == 1025);
+    CHECK(mock.log[mock.n_writes - 1].data[0] == 0x40);
     CHECK(oled.dirty == 0);
 
     /* nothing changed: flush_dirty sends nothing */

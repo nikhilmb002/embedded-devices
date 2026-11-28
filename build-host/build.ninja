@@ -49,6 +49,8 @@ build CMakeFiles/edev_core.dir/src/bus/i2c_dev.c.obj: C_COMPILER__edev_core_unsc
   INCLUDES = -IC:/pico/embedded-devices/include
   OBJECT_DIR = CMakeFiles\edev_core.dir
   OBJECT_FILE_DIR = CMakeFiles\edev_core.dir\src\bus
+  TARGET_COMPILE_PDB = CMakeFiles\edev_core.dir\edev_core.pdb
+  TARGET_PDB = libedev_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\edev_core.dir
 
 build CMakeFiles/edev_core.dir/src/bus/edev_delay.c.obj: C_COMPILER__edev_core_unscanned_ C$:/pico/embedded-devices/src/bus/edev_delay.c || cmake_object_order_depends_target_edev_core
@@ -56,6 +58,8 @@ build CMakeFiles/edev_core.dir/src/bus/edev_delay.c.obj: C_COMPILER__edev_core_u
   INCLUDES = -IC:/pico/embedded-devices/include
   OBJECT_DIR = CMakeFiles\edev_core.dir
   OBJECT_FILE_DIR = CMakeFiles\edev_core.dir\src\bus
+  TARGET_COMPILE_PDB = CMakeFiles\edev_core.dir\edev_core.pdb
+  TARGET_PDB = libedev_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\edev_core.dir
 
 
@@ -70,8 +74,9 @@ build libedev_core.a: C_STATIC_LIBRARY_LINKER__edev_core_ CMakeFiles/edev_core.d
   OBJECT_DIR = CMakeFiles\edev_core.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
+  TARGET_COMPILE_PDB = CMakeFiles\edev_core.dir\edev_core.pdb
   TARGET_FILE = libedev_core.a
-  TARGET_PDB = edev_core.a.dbg
+  TARGET_PDB = libedev_core.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\edev_core.dir
 
 # =============================================================================
@@ -88,6 +93,8 @@ build CMakeFiles/edev_ssd1306.dir/src/drivers/display/ssd1306.c.obj: C_COMPILER_
   INCLUDES = -IC:/pico/embedded-devices/include
   OBJECT_DIR = CMakeFiles\edev_ssd1306.dir
   OBJECT_FILE_DIR = CMakeFiles\edev_ssd1306.dir\src\drivers\display
+  TARGET_COMPILE_PDB = CMakeFiles\edev_ssd1306.dir\edev_ssd1306.pdb
+  TARGET_PDB = libedev_ssd1306.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\edev_ssd1306.dir
 
 
@@ -102,8 +109,9 @@ build libedev_ssd1306.a: C_STATIC_LIBRARY_LINKER__edev_ssd1306_ CMakeFiles/edev_
   OBJECT_DIR = CMakeFiles\edev_ssd1306.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
+  TARGET_COMPILE_PDB = CMakeFiles\edev_ssd1306.dir\edev_ssd1306.pdb
   TARGET_FILE = libedev_ssd1306.a
-  TARGET_PDB = edev_ssd1306.a.dbg
+  TARGET_PDB = libedev_ssd1306.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\edev_ssd1306.dir
 
 # =============================================================================
@@ -120,6 +128,8 @@ build CMakeFiles/edev_mpu6050.dir/src/drivers/sensor/mpu6050.c.obj: C_COMPILER__
   INCLUDES = -IC:/pico/embedded-devices/include
   OBJECT_DIR = CMakeFiles\edev_mpu6050.dir
   OBJECT_FILE_DIR = CMakeFiles\edev_mpu6050.dir\src\drivers\sensor
+  TARGET_COMPILE_PDB = CMakeFiles\edev_mpu6050.dir\edev_mpu6050.pdb
+  TARGET_PDB = libedev_mpu6050.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\edev_mpu6050.dir
 
 
@@ -134,8 +144,9 @@ build libedev_mpu6050.a: C_STATIC_LIBRARY_LINKER__edev_mpu6050_ CMakeFiles/edev_
   OBJECT_DIR = CMakeFiles\edev_mpu6050.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
+  TARGET_COMPILE_PDB = CMakeFiles\edev_mpu6050.dir\edev_mpu6050.pdb
   TARGET_FILE = libedev_mpu6050.a
-  TARGET_PDB = edev_mpu6050.a.dbg
+  TARGET_PDB = libedev_mpu6050.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\edev_mpu6050.dir
 
 # =============================================================================
@@ -152,6 +163,8 @@ build CMakeFiles/edev_gfx.dir/src/gfx/gfx.c.obj: C_COMPILER__edev_gfx_unscanned_
   INCLUDES = -IC:/pico/embedded-devices/include
   OBJECT_DIR = CMakeFiles\edev_gfx.dir
   OBJECT_FILE_DIR = CMakeFiles\edev_gfx.dir\src\gfx
+  TARGET_COMPILE_PDB = CMakeFiles\edev_gfx.dir\edev_gfx.pdb
+  TARGET_PDB = libedev_gfx.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\edev_gfx.dir
 
 build CMakeFiles/edev_gfx.dir/src/gfx/font5x7.c.obj: C_COMPILER__edev_gfx_unscanned_ C$:/pico/embedded-devices/src/gfx/font5x7.c || cmake_object_order_depends_target_edev_gfx
@@ -159,6 +172,8 @@ build CMakeFiles/edev_gfx.dir/src/gfx/font5x7.c.obj: C_COMPILER__edev_gfx_unscan
   INCLUDES = -IC:/pico/embedded-devices/include
   OBJECT_DIR = CMakeFiles\edev_gfx.dir
   OBJECT_FILE_DIR = CMakeFiles\edev_gfx.dir\src\gfx
+  TARGET_COMPILE_PDB = CMakeFiles\edev_gfx.dir\edev_gfx.pdb
+  TARGET_PDB = libedev_gfx.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\edev_gfx.dir
 
 
@@ -173,8 +188,9 @@ build libedev_gfx.a: C_STATIC_LIBRARY_LINKER__edev_gfx_ CMakeFiles/edev_gfx.dir/
   OBJECT_DIR = CMakeFiles\edev_gfx.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
+  TARGET_COMPILE_PDB = CMakeFiles\edev_gfx.dir\edev_gfx.pdb
   TARGET_FILE = libedev_gfx.a
-  TARGET_PDB = edev_gfx.a.dbg
+  TARGET_PDB = libedev_gfx.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\edev_gfx.dir
 
 # =============================================================================
@@ -191,6 +207,8 @@ build CMakeFiles/edev_fusion.dir/src/fusion/fusion.c.obj: C_COMPILER__edev_fusio
   INCLUDES = -IC:/pico/embedded-devices/include
   OBJECT_DIR = CMakeFiles\edev_fusion.dir
   OBJECT_FILE_DIR = CMakeFiles\edev_fusion.dir\src\fusion
+  TARGET_COMPILE_PDB = CMakeFiles\edev_fusion.dir\edev_fusion.pdb
+  TARGET_PDB = libedev_fusion.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\edev_fusion.dir
 
 
@@ -205,8 +223,9 @@ build libedev_fusion.a: C_STATIC_LIBRARY_LINKER__edev_fusion_ CMakeFiles/edev_fu
   OBJECT_DIR = CMakeFiles\edev_fusion.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
+  TARGET_COMPILE_PDB = CMakeFiles\edev_fusion.dir\edev_fusion.pdb
   TARGET_FILE = libedev_fusion.a
-  TARGET_PDB = edev_fusion.a.dbg
+  TARGET_PDB = libedev_fusion.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\edev_fusion.dir
 
 
@@ -264,6 +283,8 @@ build tests/CMakeFiles/edev_mock.dir/__/src/backends/host_mock/i2c_mock.c.obj: C
   INCLUDES = -IC:/pico/embedded-devices/tests/../include -IC:/pico/embedded-devices/include
   OBJECT_DIR = tests\CMakeFiles\edev_mock.dir
   OBJECT_FILE_DIR = tests\CMakeFiles\edev_mock.dir\__\src\backends\host_mock
+  TARGET_COMPILE_PDB = tests\CMakeFiles\edev_mock.dir\edev_mock.pdb
+  TARGET_PDB = tests\libedev_mock.pdb
   TARGET_SUPPORT_DIR = tests\CMakeFiles\edev_mock.dir
 
 
@@ -278,8 +299,9 @@ build tests/libedev_mock.a: C_STATIC_LIBRARY_LINKER__edev_mock_ tests/CMakeFiles
   OBJECT_DIR = tests\CMakeFiles\edev_mock.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
+  TARGET_COMPILE_PDB = tests\CMakeFiles\edev_mock.dir\edev_mock.pdb
   TARGET_FILE = tests\libedev_mock.a
-  TARGET_PDB = edev_mock.a.dbg
+  TARGET_PDB = tests\libedev_mock.pdb
   TARGET_SUPPORT_DIR = tests\CMakeFiles\edev_mock.dir
 
 # =============================================================================
@@ -296,6 +318,8 @@ build tests/CMakeFiles/test_ssd1306.dir/test_ssd1306.c.obj: C_COMPILER__test_ssd
   INCLUDES = -IC:/pico/embedded-devices/tests/../include -IC:/pico/embedded-devices/include
   OBJECT_DIR = tests\CMakeFiles\test_ssd1306.dir
   OBJECT_FILE_DIR = tests\CMakeFiles\test_ssd1306.dir
+  TARGET_COMPILE_PDB = tests\CMakeFiles\test_ssd1306.dir\
+  TARGET_PDB = tests\test_ssd1306.pdb
   TARGET_SUPPORT_DIR = tests\CMakeFiles\test_ssd1306.dir
 
 
@@ -311,9 +335,10 @@ build tests/test_ssd1306.exe: C_EXECUTABLE_LINKER__test_ssd1306_ tests/CMakeFile
   OBJECT_DIR = tests\CMakeFiles\test_ssd1306.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
+  TARGET_COMPILE_PDB = tests\CMakeFiles\test_ssd1306.dir\
   TARGET_FILE = tests\test_ssd1306.exe
   TARGET_IMPLIB = tests\libtest_ssd1306.dll.a
-  TARGET_PDB = test_ssd1306.exe.dbg
+  TARGET_PDB = tests\test_ssd1306.pdb
   TARGET_SUPPORT_DIR = tests\CMakeFiles\test_ssd1306.dir
 
 
@@ -397,14 +422,14 @@ build tests/all: phony tests/libedev_mock.a tests/test_ssd1306.exe
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja C$:/pico/embedded-devices/build-host/cmake_install.cmake C$:/pico/embedded-devices/build-host/tests/cmake_install.cmake C$:/pico/embedded-devices/build-host/CTestTestfile.cmake C$:/pico/embedded-devices/build-host/tests/CTestTestfile.cmake: RERUN_CMAKE | C$:/pico/embedded-devices/CMakeLists.txt C$:/pico/embedded-devices/tests/CMakeLists.txt C$:/w64devkit/share/cmake-4.4/Modules/CMakeCInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeGenericSystem.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeRCInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/Linker/GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Linker/GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Linker/GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Linker/Windows-GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-Initialize.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-windres.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/WindowsPaths.cmake CMakeCache.txt CMakeFiles/4.4.4/CMakeCCompiler.cmake CMakeFiles/4.4.4/CMakeRCCompiler.cmake CMakeFiles/4.4.4/CMakeSystem.cmake
+build build.ninja C$:/pico/embedded-devices/build-host/cmake_install.cmake C$:/pico/embedded-devices/build-host/tests/cmake_install.cmake C$:/pico/embedded-devices/build-host/CTestTestfile.cmake C$:/pico/embedded-devices/build-host/tests/CTestTestfile.cmake: RERUN_CMAKE | C$:/pico/embedded-devices/CMakeLists.txt C$:/pico/embedded-devices/tests/CMakeLists.txt C$:/w64devkit/share/cmake-4.4/Modules/CMakeCCompiler.cmake.in C$:/w64devkit/share/cmake-4.4/Modules/CMakeCCompilerABI.c C$:/w64devkit/share/cmake-4.4/Modules/CMakeCInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeCompilerIdDetection.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineCompilerSupport.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineRCCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeGenericSystem.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeNinjaFindMake.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeParseImplicitIncludeInfo.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeParseImplicitLinkInfo.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeParseLibraryArchitecture.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeRCCompiler.cmake.in C$:/w64devkit/share/cmake-4.4/Modules/CMakeRCInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeSystem.cmake.in C$:/w64devkit/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeTestCompilerCommon.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeTestRCCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Diab-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/LCC-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/PellesC-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Renesas-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/TI-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/CMakeDetermineLinkerId.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/CMakeInspectCLinker.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/FeatureTesting.cmake C$:/w64devkit/share/cmake-4.4/Modules/Linker/GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Linker/GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Linker/GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Linker/Windows-GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-Initialize.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-windres.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/WindowsPaths.cmake CMakeCache.txt CMakeFiles/4.4.4/CMakeCCompiler.cmake CMakeFiles/4.4.4/CMakeRCCompiler.cmake CMakeFiles/4.4.4/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build C$:/pico/embedded-devices/CMakeLists.txt C$:/pico/embedded-devices/tests/CMakeLists.txt C$:/w64devkit/share/cmake-4.4/Modules/CMakeCInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeGenericSystem.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeRCInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/Linker/GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Linker/GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Linker/GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Linker/Windows-GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-Initialize.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-windres.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/WindowsPaths.cmake CMakeCache.txt CMakeFiles/4.4.4/CMakeCCompiler.cmake CMakeFiles/4.4.4/CMakeRCCompiler.cmake CMakeFiles/4.4.4/CMakeSystem.cmake: phony
+build C$:/pico/embedded-devices/CMakeLists.txt C$:/pico/embedded-devices/tests/CMakeLists.txt C$:/w64devkit/share/cmake-4.4/Modules/CMakeCCompiler.cmake.in C$:/w64devkit/share/cmake-4.4/Modules/CMakeCCompilerABI.c C$:/w64devkit/share/cmake-4.4/Modules/CMakeCInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeCommonLanguageInclude.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeCompilerIdDetection.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineCCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineCompilerABI.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineCompilerId.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineCompilerSupport.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineRCCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeDetermineSystem.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeFindBinUtils.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeGenericSystem.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeInitializeConfigs.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeLanguageInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeNinjaFindMake.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeParseImplicitIncludeInfo.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeParseImplicitLinkInfo.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeParseLibraryArchitecture.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeRCCompiler.cmake.in C$:/w64devkit/share/cmake-4.4/Modules/CMakeRCInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeSystem.cmake.in C$:/w64devkit/share/cmake-4.4/Modules/CMakeSystemSpecificInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeSystemSpecificInitialize.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeTestCCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeTestCompilerCommon.cmake C$:/w64devkit/share/cmake-4.4/Modules/CMakeTestRCCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Diab-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GNU-FindBinUtils.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/LCC-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/PellesC-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Renesas-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/TI-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/CMakeCLinkerInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/CMakeDetermineLinkerId.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/CMakeInspectCLinker.cmake C$:/w64devkit/share/cmake-4.4/Modules/Internal/FeatureTesting.cmake C$:/w64devkit/share/cmake-4.4/Modules/Linker/GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Linker/GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Linker/GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Linker/Windows-GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-GNU-C.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-GNU.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-Initialize.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows-windres.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/Windows.cmake C$:/w64devkit/share/cmake-4.4/Modules/Platform/WindowsPaths.cmake CMakeCache.txt CMakeFiles/4.4.4/CMakeCCompiler.cmake CMakeFiles/4.4.4/CMakeRCCompiler.cmake CMakeFiles/4.4.4/CMakeSystem.cmake: phony
 
 
 #############################################

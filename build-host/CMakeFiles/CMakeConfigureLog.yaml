@@ -58,6 +58,9 @@ events:
     search_context:
       ENV{PATH}:
         - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
+        - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
@@ -130,6 +133,9 @@ events:
     search_context:
       ENV{PATH}:
         - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
+        - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
@@ -183,6 +189,9 @@ events:
     found: "C:/w64devkit/share/cmake-4.4/Modules/CMakeCCompilerId.c.in"
     search_context:
       ENV{PATH}:
+        - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
         - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
@@ -278,6 +287,9 @@ events:
     search_context:
       ENV{PATH}:
         - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
+        - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
@@ -349,6 +361,9 @@ events:
     found: "C:/w64devkit/bin/ranlib.exe"
     search_context:
       ENV{PATH}:
+        - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
         - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
@@ -422,6 +437,9 @@ events:
     search_context:
       ENV{PATH}:
         - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
+        - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
@@ -493,6 +511,9 @@ events:
     found: "C:/w64devkit/bin/ld.exe"
     search_context:
       ENV{PATH}:
+        - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
         - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
@@ -566,6 +587,9 @@ events:
     search_context:
       ENV{PATH}:
         - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
+        - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
@@ -638,6 +662,9 @@ events:
     search_context:
       ENV{PATH}:
         - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
+        - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
@@ -709,6 +736,9 @@ events:
     found: "C:/w64devkit/bin/objcopy.exe"
     search_context:
       ENV{PATH}:
+        - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
         - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
@@ -841,6 +871,9 @@ events:
     search_context:
       ENV{PATH}:
         - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
+        - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
@@ -913,6 +946,9 @@ events:
     search_context:
       ENV{PATH}:
         - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
+        - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
@@ -984,6 +1020,9 @@ events:
     found: "C:/w64devkit/bin/addr2line.exe"
     search_context:
       ENV{PATH}:
+        - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
         - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
@@ -1115,6 +1154,9 @@ events:
     found: false
     search_context:
       ENV{PATH}:
+        - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
         - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
@@ -1371,6 +1413,9 @@ events:
     search_context:
       ENV{PATH}:
         - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
+        - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
@@ -1626,6 +1671,9 @@ events:
     search_context:
       ENV{PATH}:
         - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
+        - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
@@ -1713,6 +1761,9 @@ events:
     search_context:
       ENV{PATH}:
         - "C:\\w64devkit\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
+        - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
+        - "C:\\w64devkit\\bin"
         - "C:\\w64devkit\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\cmake\\v4.3.4\\bin"
         - "C:\\Users\\nikhi\\.pico-sdk\\ninja\\v1.13.2"
@@ -1754,8 +1805,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "C:/pico/embedded-devices/build-host/CMakeFiles/CMakeScratch/TryCompile-gd7i8a"
-      binary: "C:/pico/embedded-devices/build-host/CMakeFiles/CMakeScratch/TryCompile-gd7i8a"
+      source: "C:/pico/embedded-devices/build-host/CMakeFiles/CMakeScratch/TryCompile-r7iopq"
+      binary: "C:/pico/embedded-devices/build-host/CMakeFiles/CMakeScratch/TryCompile-r7iopq"
     cmakeVariables:
       CMAKE_C_FLAGS: ""
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -1764,10 +1815,10 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: false
       stdout: |
-        Change Dir: 'C:/pico/embedded-devices/build-host/CMakeFiles/CMakeScratch/TryCompile-gd7i8a'
+        Change Dir: 'C:/pico/embedded-devices/build-host/CMakeFiles/CMakeScratch/TryCompile-r7iopq'
         
-        Run Build Command(s): C:/w64devkit/bin/ninja.exe -v cmTC_3a12c
-        [1/2] C:\\w64devkit\\bin\\gcc.exe   -v -o CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj -c C:/w64devkit/share/cmake-4.4/Modules/CMakeCCompilerABI.c
+        Run Build Command(s): C:/w64devkit/bin/ninja.exe -v cmTC_8465b
+        [1/2] C:\\w64devkit\\bin\\gcc.exe   -v -o CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj -c C:/w64devkit/share/cmake-4.4/Modules/CMakeCCompilerABI.c
         Using built-in specs.
         COLLECT_GCC=C:\\w64devkit\\bin\\gcc.exe
         Target: i686-w64-mingw32
@@ -1775,8 +1826,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib
         gcc version 16.2.0 (GCC) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj' '-c' '-mtune=generic' '-march=pentium4' '-dumpdir' 'CMakeFiles/cmTC_3a12c.dir/'
-         C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/cc1.exe -quiet -v -iprefix C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/ -isysroot C:/w64devkit/bin/../../w64devkit -D_REENTRANT C:/w64devkit/share/cmake-4.4/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_3a12c.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=pentium4 -version -o C:\\Users\\nikhi\\AppData\\Local\\Temp\\ccSMUtlQ.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj' '-c' '-mtune=generic' '-march=pentium4' '-dumpdir' 'CMakeFiles/cmTC_8465b.dir/'
+         C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/cc1.exe -quiet -v -iprefix C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/ -isysroot C:/w64devkit/bin/../../w64devkit -D_REENTRANT C:/w64devkit/share/cmake-4.4/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_8465b.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=pentium4 -version -o C:\\Users\\nikhi\\AppData\\Local\\Temp\\ccHfgB6F.s
         GNU C23 (GCC) version 16.2.0 (i686-w64-mingw32)
         	compiled by GNU C version 16.2.0, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.4.1, isl version none
         GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
@@ -1791,13 +1842,13 @@ events:
          C:/w64devkit/lib/gcc/../../lib/gcc/i686-w64-mingw32/16.2.0/../../../../include
         End of search list.
         Compiler executable checksum: 40c2076e1f249c4902f99069db8fe9b2
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj' '-c' '-mtune=generic' '-march=pentium4' '-dumpdir' 'CMakeFiles/cmTC_3a12c.dir/'
-         C:/w64devkit/bin/as.exe -v -o CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj C:\\Users\\nikhi\\AppData\\Local\\Temp\\ccSMUtlQ.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj' '-c' '-mtune=generic' '-march=pentium4' '-dumpdir' 'CMakeFiles/cmTC_8465b.dir/'
+         C:/w64devkit/bin/as.exe -v -o CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj C:\\Users\\nikhi\\AppData\\Local\\Temp\\ccHfgB6F.s
         GNU assembler version 2.47 (i686-w64-mingw32) using BFD version (GNU Binutils) 2.47.20260726
         COMPILER_PATH=C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/;C:/w64devkit/bin/../libexec/gcc/;C:/w64devkit/bin/
         LIBRARY_PATH=C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/;C:/w64devkit/bin/../lib/gcc/;C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/;C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj' '-c' '-mtune=generic' '-march=pentium4' '-dumpdir' 'CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.'
-        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\w64devkit\\bin\\gcc.exe  -v -Wl,-v CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj -o cmTC_3a12c.exe -Wl,--out-implib,libcmTC_3a12c.dll.a -Wl,--major-image-version,0,--minor-image-version,0   && cd ."
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj' '-c' '-mtune=generic' '-march=pentium4' '-dumpdir' 'CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.'
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\w64devkit\\bin\\gcc.exe  -v -Wl,-v CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj -o cmTC_8465b.exe -Wl,--out-implib,libcmTC_8465b.dll.a -Wl,--major-image-version,0,--minor-image-version,0   && cd ."
         Using built-in specs.
         COLLECT_GCC=C:\\w64devkit\\bin\\gcc.exe
         COLLECT_LTO_WRAPPER=C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/lto-wrapper.exe
@@ -1808,12 +1859,12 @@ events:
         gcc version 16.2.0 (GCC) 
         COMPILER_PATH=C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/;C:/w64devkit/bin/../libexec/gcc/;C:/w64devkit/bin/
         LIBRARY_PATH=C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/;C:/w64devkit/bin/../lib/gcc/;C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/;C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_3a12c.exe' '-mtune=generic' '-march=pentium4' '-dumpdir' 'cmTC_3a12c.'
-         C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/collect2.exe --sysroot=C:/w64devkit/bin/../../w64devkit -m i386pe -Bdynamic -o cmTC_3a12c.exe C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0 -LC:/w64devkit/bin/../lib/gcc -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_3a12c.dll.a --major-image-version 0 --minor-image-version 0 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_8465b.exe' '-mtune=generic' '-march=pentium4' '-dumpdir' 'cmTC_8465b.'
+         C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/collect2.exe --sysroot=C:/w64devkit/bin/../../w64devkit -m i386pe -Bdynamic -o cmTC_8465b.exe C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0 -LC:/w64devkit/bin/../lib/gcc -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_8465b.dll.a --major-image-version 0 --minor-image-version 0 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o
         collect2 version 16.2.0
-        C:/w64devkit/bin/ld.exe --sysroot=C:/w64devkit/bin/../../w64devkit -m i386pe -Bdynamic -o cmTC_3a12c.exe C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0 -LC:/w64devkit/bin/../lib/gcc -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_3a12c.dll.a --major-image-version 0 --minor-image-version 0 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o
+        C:/w64devkit/bin/ld.exe --sysroot=C:/w64devkit/bin/../../w64devkit -m i386pe -Bdynamic -o cmTC_8465b.exe C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0 -LC:/w64devkit/bin/../lib/gcc -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_8465b.dll.a --major-image-version 0 --minor-image-version 0 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o
         GNU ld (GNU Binutils) 2.47.20260726
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_3a12c.exe' '-mtune=generic' '-march=pentium4' '-dumpdir' 'cmTC_3a12c.'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_8465b.exe' '-mtune=generic' '-march=pentium4' '-dumpdir' 'cmTC_8465b.'
         
       exitCode: 0
   -
@@ -1846,10 +1897,10 @@ events:
       Parsed C implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild))("|,| |$)]
-        ignore line: [Change Dir: 'C:/pico/embedded-devices/build-host/CMakeFiles/CMakeScratch/TryCompile-gd7i8a']
+        ignore line: [Change Dir: 'C:/pico/embedded-devices/build-host/CMakeFiles/CMakeScratch/TryCompile-r7iopq']
         ignore line: []
-        ignore line: [Run Build Command(s): C:/w64devkit/bin/ninja.exe -v cmTC_3a12c]
-        ignore line: [[1/2] C:\\w64devkit\\bin\\gcc.exe   -v -o CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj -c C:/w64devkit/share/cmake-4.4/Modules/CMakeCCompilerABI.c]
+        ignore line: [Run Build Command(s): C:/w64devkit/bin/ninja.exe -v cmTC_8465b]
+        ignore line: [[1/2] C:\\w64devkit\\bin\\gcc.exe   -v -o CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj -c C:/w64devkit/share/cmake-4.4/Modules/CMakeCCompilerABI.c]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=C:\\w64devkit\\bin\\gcc.exe]
         ignore line: [Target: i686-w64-mingw32]
@@ -1857,8 +1908,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib]
         ignore line: [gcc version 16.2.0 (GCC) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj' '-c' '-mtune=generic' '-march=pentium4' '-dumpdir' 'CMakeFiles/cmTC_3a12c.dir/']
-        ignore line: [ C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/cc1.exe -quiet -v -iprefix C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/ -isysroot C:/w64devkit/bin/../../w64devkit -D_REENTRANT C:/w64devkit/share/cmake-4.4/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_3a12c.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=pentium4 -version -o C:\\Users\\nikhi\\AppData\\Local\\Temp\\ccSMUtlQ.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj' '-c' '-mtune=generic' '-march=pentium4' '-dumpdir' 'CMakeFiles/cmTC_8465b.dir/']
+        ignore line: [ C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/cc1.exe -quiet -v -iprefix C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/ -isysroot C:/w64devkit/bin/../../w64devkit -D_REENTRANT C:/w64devkit/share/cmake-4.4/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_8465b.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=pentium4 -version -o C:\\Users\\nikhi\\AppData\\Local\\Temp\\ccHfgB6F.s]
         ignore line: [GNU C23 (GCC) version 16.2.0 (i686-w64-mingw32)]
         ignore line: [	compiled by GNU C version 16.2.0  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.4.1  isl version none]
         ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
@@ -1873,8 +1924,8 @@ events:
         ignore line: [ C:/w64devkit/lib/gcc/../../lib/gcc/i686-w64-mingw32/16.2.0/../../../../include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: 40c2076e1f249c4902f99069db8fe9b2]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj' '-c' '-mtune=generic' '-march=pentium4' '-dumpdir' 'CMakeFiles/cmTC_3a12c.dir/']
-        ignore line: [ C:/w64devkit/bin/as.exe -v -o CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj C:\\Users\\nikhi\\AppData\\Local\\Temp\\ccSMUtlQ.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj' '-c' '-mtune=generic' '-march=pentium4' '-dumpdir' 'CMakeFiles/cmTC_8465b.dir/']
+        ignore line: [ C:/w64devkit/bin/as.exe -v -o CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj C:\\Users\\nikhi\\AppData\\Local\\Temp\\ccHfgB6F.s]
         ignore line: [GNU assembler version 2.47 (i686-w64-mingw32) using BFD version (GNU Binutils) 2.47.20260726]
         ignore line: [COMPILER_PATH=C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/]
         ignore line: [C:/w64devkit/bin/../libexec/gcc/]
@@ -1883,8 +1934,8 @@ events:
         ignore line: [C:/w64devkit/bin/../lib/gcc/]
         ignore line: [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/]
         ignore line: [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj' '-c' '-mtune=generic' '-march=pentium4' '-dumpdir' 'CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.']
-        ignore line: [[2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\w64devkit\\bin\\gcc.exe  -v -Wl -v CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj -o cmTC_3a12c.exe -Wl --out-implib libcmTC_3a12c.dll.a -Wl --major-image-version 0 --minor-image-version 0   && cd ."]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj' '-c' '-mtune=generic' '-march=pentium4' '-dumpdir' 'CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.']
+        ignore line: [[2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && C:\\w64devkit\\bin\\gcc.exe  -v -Wl -v CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj -o cmTC_8465b.exe -Wl --out-implib libcmTC_8465b.dll.a -Wl --major-image-version 0 --minor-image-version 0   && cd ."]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=C:\\w64devkit\\bin\\gcc.exe]
         ignore line: [COLLECT_LTO_WRAPPER=C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/lto-wrapper.exe]
@@ -1900,15 +1951,15 @@ events:
         ignore line: [C:/w64devkit/bin/../lib/gcc/]
         ignore line: [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/]
         ignore line: [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_3a12c.exe' '-mtune=generic' '-march=pentium4' '-dumpdir' 'cmTC_3a12c.']
-        link line: [ C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/collect2.exe --sysroot=C:/w64devkit/bin/../../w64devkit -m i386pe -Bdynamic -o cmTC_3a12c.exe C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0 -LC:/w64devkit/bin/../lib/gcc -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_3a12c.dll.a --major-image-version 0 --minor-image-version 0 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_8465b.exe' '-mtune=generic' '-march=pentium4' '-dumpdir' 'cmTC_8465b.']
+        link line: [ C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/collect2.exe --sysroot=C:/w64devkit/bin/../../w64devkit -m i386pe -Bdynamic -o cmTC_8465b.exe C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0 -LC:/w64devkit/bin/../lib/gcc -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_8465b.dll.a --major-image-version 0 --minor-image-version 0 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o]
           arg [C:/w64devkit/bin/../libexec/gcc/i686-w64-mingw32/16.2.0/collect2.exe] ==> ignore
           arg [--sysroot=C:/w64devkit/bin/../../w64devkit] ==> ignore
           arg [-m] ==> ignore
           arg [i386pe] ==> ignore
           arg [-Bdynamic] ==> search dynamic
           arg [-o] ==> ignore
-          arg [cmTC_3a12c.exe] ==> ignore
+          arg [cmTC_8465b.exe] ==> ignore
           arg [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o] ==> obj [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o]
           arg [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o] ==> obj [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o]
           arg [-LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0] ==> dir [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0]
@@ -1916,9 +1967,9 @@ events:
           arg [-LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib] ==> dir [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib]
           arg [-LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../..] ==> dir [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../..]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj] ==> ignore
+          arg [CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj] ==> ignore
           arg [--out-implib] ==> ignore
-          arg [libcmTC_3a12c.dll.a] ==> ignore
+          arg [libcmTC_8465b.dll.a] ==> ignore
           arg [--major-image-version] ==> ignore
           arg [0] ==> ignore
           arg [--minor-image-version] ==> ignore
@@ -1940,9 +1991,9 @@ events:
           arg [-lkernel32] ==> lib [kernel32]
           arg [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o] ==> obj [C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o]
         ignore line: [collect2 version 16.2.0]
-        link line: [C:/w64devkit/bin/ld.exe --sysroot=C:/w64devkit/bin/../../w64devkit -m i386pe -Bdynamic -o cmTC_3a12c.exe C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0 -LC:/w64devkit/bin/../lib/gcc -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_3a12c.dll.a --major-image-version 0 --minor-image-version 0 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o] ==> linker [C:/w64devkit/bin/ld.exe]
-        link line: [C:/w64devkit/bin/ld.exe --sysroot=C:/w64devkit/bin/../../w64devkit -m i386pe -Bdynamic -o cmTC_3a12c.exe C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0 -LC:/w64devkit/bin/../lib/gcc -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_3a12c.dll.a --major-image-version 0 --minor-image-version 0 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o] ==> linker architecture flags [-m;i386pe]
-        ignore line: [C:/w64devkit/bin/ld.exe --sysroot=C:/w64devkit/bin/../../w64devkit -m i386pe -Bdynamic -o cmTC_3a12c.exe C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0 -LC:/w64devkit/bin/../lib/gcc -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_3a12c.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_3a12c.dll.a --major-image-version 0 --minor-image-version 0 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o]
+        link line: [C:/w64devkit/bin/ld.exe --sysroot=C:/w64devkit/bin/../../w64devkit -m i386pe -Bdynamic -o cmTC_8465b.exe C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0 -LC:/w64devkit/bin/../lib/gcc -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_8465b.dll.a --major-image-version 0 --minor-image-version 0 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o] ==> linker [C:/w64devkit/bin/ld.exe]
+        link line: [C:/w64devkit/bin/ld.exe --sysroot=C:/w64devkit/bin/../../w64devkit -m i386pe -Bdynamic -o cmTC_8465b.exe C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0 -LC:/w64devkit/bin/../lib/gcc -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_8465b.dll.a --major-image-version 0 --minor-image-version 0 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o] ==> linker architecture flags [-m;i386pe]
+        ignore line: [C:/w64devkit/bin/ld.exe --sysroot=C:/w64devkit/bin/../../w64devkit -m i386pe -Bdynamic -o cmTC_8465b.exe C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib/crt2.o C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtbegin.o -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0 -LC:/w64devkit/bin/../lib/gcc -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../../../lib -LC:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/../../.. -v CMakeFiles/cmTC_8465b.dir/CMakeCCompilerABI.c.obj --out-implib libcmTC_8465b.dll.a --major-image-version 0 --minor-image-version 0 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 -lpthread -ladvapi32 -lshell32 -luser32 -lkernel32 -lmingw32 -lgcc -lmingwex -lmsvcrt -lkernel32 C:/w64devkit/bin/../lib/gcc/i686-w64-mingw32/16.2.0/crtend.o]
         linker tool for 'C': C:/w64devkit/bin/ld.exe -m;i386pe
         remove lib [msvcrt]
         remove lib [msvcrt]
