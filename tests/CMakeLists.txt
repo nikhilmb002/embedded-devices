@@ -7,3 +7,7 @@ enable_testing()
 add_executable(test_ssd1306 test_ssd1306.c)
 target_link_libraries(test_ssd1306 edev_mock edev_ssd1306)
 add_test(NAME ssd1306 COMMAND test_ssd1306)
+
+add_executable(test_mpu6050 test_mpu6050.c)
+target_link_libraries(test_mpu6050 edev_mock edev_mpu6050 m)
+add_test(NAME mpu6050 COMMAND test_mpu6050)
