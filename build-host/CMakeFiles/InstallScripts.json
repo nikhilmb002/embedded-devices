@@ -1,8 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"C:/pico/embedded-devices/build-host/cmake_install.cmake",
-		"C:/pico/embedded-devices/build-host/tests/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
