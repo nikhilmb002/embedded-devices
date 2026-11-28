@@ -12,6 +12,7 @@ option(EDEV_BUILD_TESTS    "Build host unit tests" OFF)
 # ---- Portable core: no hardware dependencies ----
 add_library(edev_core STATIC
     src/bus/i2c_dev.c
+    src/bus/spi_dev.c
     src/bus/edev_delay.c
 )
 target_include_directories(edev_core PUBLIC include)
@@ -26,6 +27,17 @@ if(TARGET pico_stdlib)
         edev_core
         pico_stdlib
         hardware_i2c
+    )
+
+    # SPI hardware backend. Separate library so I2C-only users do not need SPI.
+    add_library(edev_backend_pico_spi STATIC
+        src/backends/pico/spi_hw.c
+    )
+    target_include_directories(edev_backend_pico_spi PUBLIC include)
+    target_link_libraries(edev_backend_pico_spi PUBLIC
+        edev_core
+        pico_stdlib
+        hardware_spi
     )
 
     # WS2812 LED backend (PIO). Separate library so I2C-only users do not need PIO.
