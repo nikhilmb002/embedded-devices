@@ -49,3 +49,9 @@ add_library(edev_gfx STATIC
 )
 target_include_directories(edev_gfx PUBLIC include)
 target_link_libraries(edev_gfx PUBLIC edev_core)
+
+add_library(edev_fusion STATIC
+    src/fusion/fusion.c
+)
+target_include_directories(edev_fusion PUBLIC include)
+target_link_libraries(edev_fusion PUBLIC m)
