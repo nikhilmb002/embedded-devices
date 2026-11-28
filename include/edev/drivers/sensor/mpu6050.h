@@ -169,4 +169,17 @@ typedef struct {
  * Returns EDEV_OK if the test ran (check the flags for pass/fail). */
 int mpu6050_self_test(mpu6050_t *m, mpu6050_selftest_t *result);
 
+/* Bypass: connect the aux bus to the main bus. The magnetometer then appears at its own
+ * address on the Pico's I2C bus. The chip's own master is turned off. */
+int mpu6050_bypass(mpu6050_t *m, bool enable);
+
+/* Master mode: the chip reads 'len' (1..15) bytes from slave 'addr' starting at 'reg'
+ * every sample, into EXT_SENS_DATA. */
+int mpu6050_aux_read_setup(mpu6050_t *m, uint8_t addr, uint8_t reg, uint8_t len);
+int mpu6050_aux_disable(mpu6050_t *m);
+
+/* Read the bytes collected from the slave (len <= 24). */
+int mpu6050_aux_read_data(mpu6050_t *m, uint8_t *buf, uint8_t len);
+
+
 #endif /* EDEV_MPU6050_H */
