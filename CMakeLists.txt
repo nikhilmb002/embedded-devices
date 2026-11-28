@@ -55,3 +55,8 @@ add_library(edev_fusion STATIC
 )
 target_include_directories(edev_fusion PUBLIC include)
 target_link_libraries(edev_fusion PUBLIC m)
+
+if(EDEV_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()

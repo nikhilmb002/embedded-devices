@@ -1,0 +1,9 @@
+add_library(edev_mock STATIC ../src/backends/host_mock/i2c_mock.c)
+target_include_directories(edev_mock PUBLIC ../include)
+target_link_libraries(edev_mock PUBLIC edev_core)
+
+enable_testing()
+
+add_executable(test_ssd1306 test_ssd1306.c)
+target_link_libraries(test_ssd1306 edev_mock edev_ssd1306)
+add_test(NAME ssd1306 COMMAND test_ssd1306)
