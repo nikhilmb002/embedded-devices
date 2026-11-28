@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.0
+- MPU6050/MPU6500 driver: variant detection, range/DLPF/sample-rate config, burst read, temperature
+- MPU6050: software calibration, interrupts, motion/free-fall/zero-motion, FIFO, power modes, self-test
+- MPU6050: aux I2C master and bypass mode (experimental)
+- Complementary filter for pitch and roll (`edev_fusion`)
+- Host mock I2C backend and `edev_delay` hook
+- Host tests run with ctest (SSD1306, MPU6050)
+- GitHub Actions CI
+
 ## v0.2.0
 - gfx layer: canvas interface, lines, rectangles, circles
 - 5x7 font, `gfx_draw_string`, `gfx_text_width`, `gfx_printf`
