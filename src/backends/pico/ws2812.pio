@@ -1,0 +1,26 @@
+; WS2812 bit-banging on one PIO state machine.
+; One bit = T1 + T2 + T3 PIO cycles. Run the state machine at
+; 800 kHz * (T1 + T2 + T3) = 8 MHz.
+;
+;   bit 1: line high for T1 + T2 cycles (7), low for T3 (3)
+;   bit 0: line high for T1 cycles (2),      low for T2 + T3 (8)
+;
+; The OSR is shifted left with autopull at 8 bits, so each byte is pushed
+; into the FIFO as (byte << 24).
+
+.program ws2812
+.side_set 1
+
+.define public T1 2
+.define public T2 5
+.define public T3 3
+
+.wrap_target
+bitloop:
+    out x, 1        side 0 [T3 - 1]     ; take the next bit, line low
+    jmp !x do_zero  side 1 [T1 - 1]     ; line high; branch on the bit
+do_one:
+    jmp bitloop     side 1 [T2 - 1]     ; a one stays high
+do_zero:
+    nop             side 0 [T2 - 1]     ; a zero goes low
+.wrap
