@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.5.0 (2026-11-29)
 - SPI bus layer (`bus_spi`, `spi_dev`), Pico SPI backend, host mock and flash simulator
 - W25Q32 SPI NOR flash driver: JEDEC ID, read, page program, erase, status, power-down, reset
 - Host tests for SPI and W25Q32
