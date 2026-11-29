@@ -2,9 +2,9 @@
 
 ![build](https://github.com/nikhilmb002/embedded-devices/actions/workflows/build.yml/badge.svg)
 
-Portable embedded device drivers (I2C now; SPI and CAN planned) with
-swappable hardware backends. Drivers never include MCU headers, so the
-same driver code can run on hardware, bit-banged buses, or a PC mock.
+Portable embedded device drivers (I2C and single-wire LEDs now; SPI and CAN
+planned) with swappable hardware backends. Drivers never include MCU headers,
+so the same driver code can run on hardware, bit-banged buses, or a PC mock.
 
 ## Features (SSD1306 128x64 OLED over I2C)
 
@@ -31,20 +31,26 @@ See `docs/benchmarks.md` for measured flush timings.
 - Aux I2C master and bypass mode (experimental)
 - Complementary filter for pitch and roll (`edev_fusion`)
 
+## Features (WS2812 / WS2811 RGB LEDs, single wire)
+
+- Single-wire LED bus layer (`bus_led`), Pico PIO backend (800 kHz) and host mock
+- 8-bit RGB per LED, any strip length (caller-provided frame buffer)
+- Wire order selectable (GRB, RGB, BRG, BGR, GBR, RBG)
+- Global brightness, packed-color helper, 8-bit HSV to RGB
+
 ## Architecture
 
 ```
 Application
     |
-gfx (shapes, text, bitmaps)  -- draws through a canvas
+gfx (shapes, text, bitmaps) -- draws through a canvas
     |
-Chip driver (ssd1306, mpu6050)
-    |
-i2c_dev (bus + address, register helpers)
-    |
-bus_i2c (ops table)
-    |
-Backend (Pico hardware I2C  |  host mock for PC tests)
+Chip drivers
+  ssd1306, mpu6050                 ws2812
+    |                                |
+  i2c_dev + bus_i2c (ops table)    bus_led (ops table: write, latch)
+    |                                |
+  Pico hardware I2C | host mock    Pico PIO | host mock
 ```
 
 ## Status
@@ -53,10 +59,12 @@ Backend (Pico hardware I2C  |  host mock for PC tests)
 |---|---|---|
 | SSD1306 128x64 | I2C | experimental (tested on Pico 2) |
 | gfx (shapes, text, bitmaps) | none | experimental |
-| MPU6050 / MPU6500 | I2C | experimental (host-tested) |
+| MPU6050 / MPU6500 | I2C | experimental (host-tested, tested on Pico 2) |
 | Complementary filter | none | experimental |
+| WS2812 / WS2811 | 1-wire (PIO) | experimental (host-tested, tested on Pico 2) |
 | Pico hardware I2C backend | I2C | experimental |
-| Host mock I2C backend | none | experimental |
+| Pico PIO LED backend | 1-wire (PIO) | experimental |
+| Host mock backends (I2C, LED) | none | experimental |
 
 ## Quick start (Pico SDK project)
 
@@ -70,11 +78,13 @@ In `CMakeLists.txt`, after `pico_sdk_init()`:
 add_subdirectory(external/embedded-devices)
 
 target_link_libraries(my_app
-    pico_stdlib edev_core edev_backend_pico edev_ssd1306 edev_gfx
-    edev_mpu6050 edev_fusion)
+    pico_stdlib edev_core edev_backend_pico edev_backend_pico_led
+    edev_ssd1306 edev_gfx edev_mpu6050 edev_fusion edev_ws2812)
 ```
 
-In your code:
+Link only the libraries you use.
+
+In your code (I2C devices):
 
 ```c
 #include "edev/backends/pico/i2c_hw.h"
@@ -100,12 +110,31 @@ mpu6050_init(&imu, &bus, 0x68);
 mpu6050_read(&imu, &d);   /* d.ax/ay/az, d.gx/gy/gz, d.temp_c */
 ```
 
+In your code (WS2812 LEDs):
+
+```c
+#include "edev/backends/pico/led_pio.h"
+#include "edev/drivers/led/ws2812.h"
+
+static edev_led_bus_t      led_bus;
+static edev_pico_led_pio_t led_pio;
+static ws2812_t            strip;
+static uint8_t             led_frame[WS2812_FRAME_BYTES(8)];
+
+edev_pico_led_pio_init(&led_bus, &led_pio, pio0, 16, 800000);
+ws2812_init(&strip, &led_bus, led_frame, 8, WS2812_ORDER_GRB);
+ws2812_set_brightness(&strip, 32);
+ws2812_set_pixel(&strip, 0, 255, 0, 0);   /* LED 0 red */
+ws2812_show(&strip);
+```
+
 Notes: `gfx_printf` output is limited to 63 characters. Hardware I2C at
 1 MHz is outside the SSD1306 datasheet; 400 kHz is the recommended speed.
+`ws2812_show()` blocks for about 350 us after the data to latch the LEDs.
 
 ## Testing
 
-Drivers are tested on the PC against a mock I2C bus, with no hardware attached:
+Drivers are tested on the PC against mock buses, with no hardware attached:
 
 ```powershell
 cmake -S . -B build-host -G Ninja -DEDEV_BUILD_TESTS=ON
@@ -114,6 +143,7 @@ ctest --test-dir build-host --output-on-failure
 ```
 
 The same tests run on GitHub Actions for every push and pull request.
+The Pico backends need the Pico SDK and are tested on hardware.
 
 ## Icons
 
@@ -124,7 +154,8 @@ committed, so users do not need Python.
 ## Examples and docs
 
 - `examples/ssd1306_demo` - runs every feature in a loop
-- `docs/wiring` - pin tables
+- `examples/ws2812_demo` - rainbow on a WS2812 strip
+- `docs/wiring/` - pin tables: `pico2_ssd1306.md`, `pico2_mpu6050.md`, `pico2_ws2812.md`
 - `docs/benchmarks.md` - flush timings at 400 kHz and 1 MHz
 
 ## Roadmap

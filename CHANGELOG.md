@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.0
+- WS2812 / WS2811 driver: 8-bit RGB, selectable wire order, global brightness, HSV helper
+- Single-wire LED bus layer (`bus_led`), Pico PIO backend (800 kHz) and host mock
+- `ws2812_demo` example, tested on Pico 2
+- Host tests for WS2812 (3 tests registered)
+- Wiring docs for MPU6050 and WS2812
+
 ## v0.3.0
 - MPU6050/MPU6500 driver: variant detection, range/DLPF/sample-rate config, burst read, temperature
 - MPU6050: software calibration, interrupts, motion/free-fall/zero-motion, FIFO, power modes, self-test
