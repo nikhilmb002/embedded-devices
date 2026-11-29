@@ -205,6 +205,27 @@ int main(void) {
     CHECK(w25q32_power_down(&flash) == EDEV_OK);
     CHECK(w25q32_wake(&flash) == EDEV_OK);
 
+    /* ---- log ring ---- */
+    flash_sim_init(&bus, &sim);
+    w25q32_init(&flash, &bus, 7);
+    uint32_t logbase = 0x40000;
+    size_t logsize = 2 * W25Q32_SECTOR_SIZE;
+    CHECK(w25q32_log_clear(&flash, logbase, logsize) == EDEV_OK);
+    uint8_t rec1[3] = { 0xAA, 0xBB, 0xCC };
+    uint8_t rec2[2] = { 0x11, 0x22 };
+    CHECK(w25q32_log_append(&flash, logbase, logsize, rec1, 3) == EDEV_OK);
+    CHECK(w25q32_log_append(&flash, logbase, logsize, rec2, 2) == EDEV_OK);
+    size_t cnt = 0;
+    CHECK(w25q32_log_count(&flash, logbase, logsize, &cnt) == EDEV_OK);
+    CHECK(cnt == 2);
+    uint8_t rbuf[4];
+    size_t rl = sizeof(rbuf);
+    CHECK(w25q32_log_read(&flash, logbase, logsize, 0, rbuf, &rl) == EDEV_OK);
+    CHECK(rl == 3 && rbuf[0] == 0xAA && rbuf[1] == 0xBB && rbuf[2] == 0xCC);
+    rl = sizeof(rbuf);
+    CHECK(w25q32_log_read(&flash, logbase, logsize, 1, rbuf, &rl) == EDEV_OK);
+    CHECK(rl == 2 && rbuf[0] == 0x11 && rbuf[1] == 0x22);
+
     /* ---- key/value store ---- */
     flash_sim_init(&bus, &sim);
     w25q32_init(&flash, &bus, 7);

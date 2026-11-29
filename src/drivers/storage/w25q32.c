@@ -581,3 +581,128 @@ int w25q32_kv_delete(w25q32_t *f, uint32_t base, const char *key,
     if (r != EDEV_OK) return r;
     return w25q32_write(f, base, scratch_4096, W25Q32_SECTOR_SIZE);
 }
+
+/* ---- Log ring helpers ---- */
+static int log_find_append(w25q32_t *f, uint32_t base, size_t nsec,
+                           uint32_t *sec_out, size_t *off_out) {
+    for (size_t s = 0; s < nsec; s++) {
+        uint32_t sbase = base + (uint32_t)s * W25Q32_SECTOR_SIZE;
+        size_t off = 0;
+        while (off + 2 <= W25Q32_SECTOR_SIZE) {
+            uint8_t hdr[2];
+            int r = w25q32_read(f, sbase + (uint32_t)off, hdr, 2);
+            if (r != EDEV_OK) return r;
+            if (hdr[0] == 0xFF && hdr[1] == 0xFF) {
+                *sec_out = (uint32_t)s;
+                *off_out = off;
+                return EDEV_OK;
+            }
+            uint16_t len = (uint16_t)hdr[0] | ((uint16_t)hdr[1] << 8);
+            if (len == 0 || len > W25Q32_SECTOR_SIZE - 2 || off + 2 + len > W25Q32_SECTOR_SIZE) break;
+            off += 2 + len;
+        }
+    }
+    /* All sectors full: erase sector 0 and wrap. */
+    int r = w25q32_erase_sector(f, base);
+    if (r != EDEV_OK) return r;
+    *sec_out = 0;
+    *off_out = 0;
+    return EDEV_OK;
+}
+
+int w25q32_log_append(w25q32_t *f, uint32_t base, size_t size,
+                      const void *data, size_t len) {
+    if (!f || !data || len == 0 || len > W25Q32_SECTOR_SIZE - 2) return EDEV_ERR_INVAL;
+    if (base % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+    if (size < 2 * W25Q32_SECTOR_SIZE || size % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+
+    size_t nsec = size / W25Q32_SECTOR_SIZE;
+    uint32_t sec = 0;
+    size_t off = 0;
+    int r = log_find_append(f, base, nsec, &sec, &off);
+    if (r != EDEV_OK) return r;
+
+    if (off + 2 + len > W25Q32_SECTOR_SIZE) {
+        uint32_t next = (sec + 1) % (uint32_t)nsec;
+        r = w25q32_erase_sector(f, base + next * W25Q32_SECTOR_SIZE);
+        if (r != EDEV_OK) return r;
+        sec = next;
+        off = 0;
+    }
+
+    uint32_t addr = base + sec * W25Q32_SECTOR_SIZE + (uint32_t)off;
+    uint8_t hdr[2] = { (uint8_t)(len & 0xFF), (uint8_t)((len >> 8) & 0xFF) };
+    r = w25q32_write(f, addr, hdr, 2);
+    if (r != EDEV_OK) return r;
+    return w25q32_write(f, addr + 2, data, len);
+}
+
+int w25q32_log_count(w25q32_t *f, uint32_t base, size_t size, size_t *count) {
+    if (!f || !count) return EDEV_ERR_INVAL;
+    if (base % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+    if (size < 2 * W25Q32_SECTOR_SIZE || size % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+
+    size_t nsec = size / W25Q32_SECTOR_SIZE;
+    size_t total = 0;
+    for (size_t s = 0; s < nsec; s++) {
+        uint32_t sbase = base + (uint32_t)s * W25Q32_SECTOR_SIZE;
+        size_t off = 0;
+        while (off + 2 <= W25Q32_SECTOR_SIZE) {
+            uint8_t hdr[2];
+            int r = w25q32_read(f, sbase + (uint32_t)off, hdr, 2);
+            if (r != EDEV_OK) return r;
+            if (hdr[0] == 0xFF && hdr[1] == 0xFF) break;
+            uint16_t len = (uint16_t)hdr[0] | ((uint16_t)hdr[1] << 8);
+            if (len == 0 || len > W25Q32_SECTOR_SIZE - 2 || off + 2 + len > W25Q32_SECTOR_SIZE) break;
+            total++;
+            off += 2 + len;
+        }
+    }
+    *count = total;
+    return EDEV_OK;
+}
+
+int w25q32_log_read(w25q32_t *f, uint32_t base, size_t size, size_t index,
+                    void *buf, size_t *len) {
+    if (!f || !buf || !len) return EDEV_ERR_INVAL;
+    if (base % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+    if (size < 2 * W25Q32_SECTOR_SIZE || size % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+
+    size_t nsec = size / W25Q32_SECTOR_SIZE;
+    size_t idx = 0;
+    for (size_t s = 0; s < nsec; s++) {
+        uint32_t sbase = base + (uint32_t)s * W25Q32_SECTOR_SIZE;
+        size_t off = 0;
+        while (off + 2 <= W25Q32_SECTOR_SIZE) {
+            uint8_t hdr[2];
+            int r = w25q32_read(f, sbase + (uint32_t)off, hdr, 2);
+            if (r != EDEV_OK) return r;
+            if (hdr[0] == 0xFF && hdr[1] == 0xFF) break;
+            uint16_t rlen = (uint16_t)hdr[0] | ((uint16_t)hdr[1] << 8);
+            if (rlen == 0 || rlen > W25Q32_SECTOR_SIZE - 2 || off + 2 + rlen > W25Q32_SECTOR_SIZE) break;
+            if (idx == index) {
+                if (*len < rlen) { *len = rlen; return EDEV_ERR_INVAL; }
+                r = w25q32_read(f, sbase + (uint32_t)off + 2, buf, rlen);
+                if (r != EDEV_OK) return r;
+                *len = rlen;
+                return EDEV_OK;
+            }
+            idx++;
+            off += 2 + rlen;
+        }
+    }
+    return EDEV_ERR_NACK;
+}
+
+int w25q32_log_clear(w25q32_t *f, uint32_t base, size_t size) {
+    if (!f) return EDEV_ERR_INVAL;
+    if (base % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+    if (size < 2 * W25Q32_SECTOR_SIZE || size % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+
+    size_t nsec = size / W25Q32_SECTOR_SIZE;
+    for (size_t s = 0; s < nsec; s++) {
+        int r = w25q32_erase_sector(f, base + (uint32_t)s * W25Q32_SECTOR_SIZE);
+        if (r != EDEV_OK) return r;
+    }
+    return EDEV_OK;
+}

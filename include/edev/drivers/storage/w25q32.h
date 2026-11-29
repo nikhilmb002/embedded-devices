@@ -83,4 +83,15 @@ int w25q32_kv_get(w25q32_t *f, uint32_t base, const char *key,
 int w25q32_kv_delete(w25q32_t *f, uint32_t base, const char *key,
                      uint8_t *scratch_4096);
 
+/* ---- Simple append-only flash log (ring of 4 KB sectors) ----
+   base/size must be sector-aligned; size >= 2 sectors. Records are
+   [len:u16 LE][data]. When a sector fills, the next sector is erased and
+   used; when the whole region fills, sector 0 is erased and logging wraps. */
+int w25q32_log_append(w25q32_t *f, uint32_t base, size_t size,
+                      const void *data, size_t len);
+int w25q32_log_count(w25q32_t *f, uint32_t base, size_t size, size_t *count);
+int w25q32_log_read(w25q32_t *f, uint32_t base, size_t size, size_t index,
+                    void *buf, size_t *len);
+int w25q32_log_clear(w25q32_t *f, uint32_t base, size_t size);
+
 #endif /* EDEV_W25Q32_H */
