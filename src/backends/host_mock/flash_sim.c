@@ -40,6 +40,7 @@ static void process_write_byte(flash_sim_t *s, uint8_t b) {
 
         switch (b) {
             case W25Q32_CMD_WRITE_ENABLE:
+            case W25Q32_CMD_VOLATILE_SR_WRITE_EN:
                 if (s->busy_polls == 0) s->wel = true;
                 break;
             case W25Q32_CMD_WRITE_DISABLE:

@@ -112,5 +112,98 @@ int main(void) {
     w25q32_erase_sector(&flash, 0);
     CHECK(w25q32_is_erased(&flash, 0, 100) == EDEV_OK);
 
+    /* ---- clean slate for remaining feature tests ---- */
+    flash_sim_init(&bus, &sim);
+    w25q32_init(&flash, &bus, 7);
+
+    /* ---- fast read ---- */
+    w25q32_erase_sector(&flash, 0);
+    uint8_t fpat[32];
+    for (int i = 0; i < 32; i++) fpat[i] = (uint8_t)(i + 5);
+    w25q32_write(&flash, 10, fpat, 32);
+    uint8_t frbuf[32];
+    CHECK(w25q32_fast_read(&flash, 10, frbuf, 32) == EDEV_OK);
+    for (int i = 0; i < 32; i++) CHECK(frbuf[i] == fpat[i]);
+
+    /* ---- manufacturer/device id ---- */
+    uint8_t mid = 0, did = 0;
+    CHECK(w25q32_read_mfg_device_id(&flash, &mid, &did) == EDEV_OK);
+    CHECK(mid == W25Q32_JEDEC_MFG);
+
+    /* ---- SFDP read (sim returns 0xFF) ---- */
+    uint8_t sfdp[4];
+    CHECK(w25q32_read_sfdp(&flash, 0, sfdp, sizeof(sfdp)) == EDEV_OK);
+
+    /* ---- status registers 2/3 and volatile write ---- */
+    CHECK(w25q32_write_status(&flash, 0, 0x02, 0x04, true) == EDEV_OK);
+    uint8_t sr2 = 0, sr3 = 0;
+    CHECK(w25q32_read_status2(&flash, &sr2) == EDEV_OK);
+    CHECK(w25q32_read_status3(&flash, &sr3) == EDEV_OK);
+    CHECK(sr2 == 0x02);
+    CHECK(sr3 == 0x04);
+
+    /* ---- software reset restores erased state ---- */
+    w25q32_erase_sector(&flash, 0);
+    uint8_t one[1] = { 0x55 };
+    w25q32_write(&flash, 0, one, 1);
+    CHECK(w25q32_software_reset(&flash) == EDEV_OK);
+    uint8_t after[1];
+    CHECK(w25q32_read(&flash, 0, after, 1) == EDEV_OK);
+    CHECK(after[0] == 0xFF);
+
+    /* ---- suspend / resume commands ---- */
+    CHECK(w25q32_suspend(&flash) == EDEV_OK);
+    CHECK(w25q32_resume(&flash) == EDEV_OK);
+
+    /* ---- security registers ---- */
+    CHECK(w25q32_erase_security_register(&flash, 1, 0) == EDEV_OK);
+    uint8_t sec[4] = { 0x11, 0x22, 0x33, 0x44 };
+    CHECK(w25q32_program_security_register(&flash, 1, 0, sec, 4) == EDEV_OK);
+    uint8_t secr[4];
+    CHECK(w25q32_read_security_register(&flash, 1, 0, secr, 4) == EDEV_OK);
+    for (int i = 0; i < 4; i++) CHECK(secr[i] == sec[i]);
+
+    /* ---- block protect (no protection bits) + lock status register ---- */
+    CHECK(w25q32_set_block_protect(&flash, 0, false, false, false) == EDEV_OK);
+    uint8_t sr1 = 0;
+    CHECK(w25q32_read_status1(&flash, &sr1) == EDEV_OK);
+    CHECK((sr1 & W25Q32_SR1_BP_MASK) == 0);
+    CHECK(w25q32_lock_status_register(&flash, true) == EDEV_OK);
+    uint8_t sr2l = 0;
+    CHECK(w25q32_read_status2(&flash, &sr2l) == EDEV_OK);
+    CHECK((sr2l & W25Q32_SR2_SRL) == W25Q32_SR2_SRL);
+
+    /* ---- write_verify ---- */
+    w25q32_erase_sector(&flash, 0);
+    uint8_t wv[8] = { 1,2,3,4,5,6,7,8 };
+    CHECK(w25q32_write_verify(&flash, 0, wv, 8) == EDEV_OK);
+
+    /* ---- update (read-modify-write) ---- */
+    uint8_t scratch[4096];
+    uint8_t upd[2] = { 0xAA, 0xBB };
+    CHECK(w25q32_update(&flash, 2, upd, 2, scratch) == EDEV_OK);
+    uint8_t got[2];
+    CHECK(w25q32_read(&flash, 2, got, 2) == EDEV_OK);
+    CHECK(got[0] == 0xAA && got[1] == 0xBB);
+    /* unchanged bytes preserved */
+    CHECK(w25q32_read(&flash, 0, got, 1) == EDEV_OK);
+    CHECK(got[0] == 1);
+
+    /* ---- block erase 32K / 64K ---- */
+    CHECK(w25q32_erase_block32(&flash, 0) == EDEV_OK);
+    CHECK(w25q32_is_erased(&flash, 0, 100) == EDEV_OK);
+    CHECK(w25q32_erase_block64(&flash, 0x10000) == EDEV_OK);
+    CHECK(w25q32_is_erased(&flash, 0x10000, 100) == EDEV_OK);
+
+    /* ---- chip erase ---- */
+    uint8_t nz[1] = { 0x42 };
+    w25q32_write(&flash, 5000, nz, 1);
+    CHECK(w25q32_erase_chip(&flash) == EDEV_OK);
+    CHECK(w25q32_is_erased(&flash, 5000, 1) == EDEV_OK);
+
+    /* ---- power-down / wake round trip (opcodes) ---- */
+    CHECK(w25q32_power_down(&flash) == EDEV_OK);
+    CHECK(w25q32_wake(&flash) == EDEV_OK);
+
     return TEST_SUMMARY();
 }
