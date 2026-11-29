@@ -14,6 +14,10 @@ typedef struct {
     uint16_t       pga;
     uint16_t       drate;
     uint16_t       mode;
+    uint16_t       comp_mode;
+    uint16_t       comp_pol;
+    uint16_t       comp_latch;
+    uint16_t       comp_que;
     uint16_t       config;   /* cached config register */
 } ads1115_t;
 
@@ -36,6 +40,17 @@ int ads1115_read_channel(ads1115_t *a, uint16_t mux, uint16_t pga,
 
 /* Comparator thresholds (raw ADC codes). */
 int ads1115_set_thresholds(ads1115_t *a, int16_t lo, int16_t hi);
+
+/* Comparator configuration (mode/pol/latch/que). Writes config register. */
+int ads1115_set_comparator(ads1115_t *a, uint16_t mode, uint16_t pol,
+                           uint16_t latch, uint16_t que);
+
+/* Continuous mode: configure and start continuous conversions. */
+int ads1115_start_continuous(ads1115_t *a, uint16_t mux, uint16_t pga,
+                             uint16_t drate);
+
+/* Read the latest conversion (continuous or single-shot). */
+int ads1115_read_conversion(ads1115_t *a, int16_t *raw);
 
 /* Voltage scale for the current PGA (FSR / 32768). */
 float ads1115_lsb_volts(const ads1115_t *a);

@@ -54,6 +54,23 @@ int main(void) {
     mock.fail_next = true;
     CHECK(ads1115_read_raw(&adc, &raw) == EDEV_ERR_NACK);
 
+    /* comparator config writes config register */
+    CHECK(ads1115_set_comparator(&adc, ADS1115_COMP_TRADITIONAL, ADS1115_COMP_POL_HIGH,
+                                 ADS1115_COMP_LATCH, ADS1115_COMP_QUE_2) == EDEV_OK);
+
+    /* continuous mode start writes config (OS=0) */
+    mock.regs[ADS1115_REG_CONFIG]     = 0x00;
+    mock.regs[ADS1115_REG_CONFIG + 1] = 0x00;
+    CHECK(ads1115_start_continuous(&adc, ADS1115_MUX_SINGLE_0, ADS1115_PGA_2_048V,
+                                   ADS1115_DR_128SPS) == EDEV_OK);
+
+    /* read_conversion alias */
+    mock.regs[ADS1115_REG_CONVERSION]     = 0x56;
+    mock.regs[ADS1115_REG_CONVERSION + 1] = 0x78;
+    int16_t c_raw = 0;
+    CHECK(ads1115_read_conversion(&adc, &c_raw) == EDEV_OK);
+    CHECK(c_raw == 0x5678);
+
     /* arg checks */
     CHECK(ads1115_read_raw(NULL, &raw) == EDEV_ERR_INVAL);
     CHECK(ads1115_read_raw(&adc, NULL) == EDEV_ERR_INVAL);
