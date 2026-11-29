@@ -28,3 +28,7 @@ add_test(NAME spi_dev COMMAND test_spi_dev)
 add_executable(test_w25q32 test_w25q32.c)
 target_link_libraries(test_w25q32 edev_mock edev_w25q32)
 add_test(NAME w25q32 COMMAND test_w25q32)
+
+add_executable(test_ads1115 test_ads1115.c)
+target_link_libraries(test_ads1115 edev_mock edev_ads1115)
+add_test(NAME ads1115 COMMAND test_ads1115)
