@@ -1,4 +1,5 @@
 #include "edev/drivers/storage/w25q32.h"
+#include "edev/edev_delay.h"
 #include <string.h>
 
 static uint32_t security_base(uint8_t reg) {
