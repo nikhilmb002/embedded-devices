@@ -138,7 +138,9 @@ static void process_write_byte(flash_sim_t *s, uint8_t b) {
             break;
         }
         case W25Q32_CMD_WRITE_SR1:
-            s->status1 = b;
+            if (s->id_idx == 0) s->status1 = b;
+            else if (s->id_idx == 1) s->status2 = b;
+            s->id_idx++;
             break;
         case W25Q32_CMD_WRITE_SR2:
             s->status2 = b;
