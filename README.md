@@ -38,6 +38,14 @@ See `docs/benchmarks.md` for measured flush timings.
 - Wire order selectable (GRB, RGB, BRG, BGR, GBR, RBG)
 - Global brightness, packed-color helper, 8-bit HSV to RGB
 
+## Features (ADS1115 16-bit I2C ADC)
+
+- 4 single-ended or differential channels
+- Programmable gain amplifier (±0.256 V .. ±6.144 V)
+- Data rates up to 860 SPS, single-shot and continuous modes
+- Comparator with thresholds, polarity, latch and queue
+- Voltage scaling helper
+
 ## Features (W25Q32 SPI NOR flash)
 
 - SPI bus layer (`bus_spi`), Pico hardware backend and host mock/flash simulator
@@ -70,7 +78,8 @@ Chip drivers
 | MPU6050 / MPU6500 | I2C | experimental (host-tested, tested on Pico 2) |
 | Complementary filter | none | experimental |
 | WS2812 / WS2811 | 1-wire (PIO) | experimental (host-tested, tested on Pico 2) |
-| W25Q32 SPI NOR flash | SPI | experimental (host-tested) |
+| W25Q32 SPI NOR flash | SPI | experimental (host-tested, tested on Pico 2) |
+| ADS1115 16-bit ADC | I2C | experimental (host-tested, tested on Pico 2) |
 | Pico hardware I2C backend | I2C | experimental |
 | Pico hardware SPI backend | SPI | experimental |
 | Pico PIO LED backend | 1-wire (PIO) | experimental |
@@ -89,7 +98,7 @@ add_subdirectory(external/embedded-devices)
 
 target_link_libraries(my_app
     pico_stdlib edev_core edev_backend_pico edev_backend_pico_led edev_backend_pico_spi
-    edev_ssd1306 edev_gfx edev_mpu6050 edev_fusion edev_ws2812 edev_w25q32)
+    edev_ssd1306 edev_gfx edev_mpu6050 edev_fusion edev_ws2812 edev_w25q32 edev_ads1115)
 ```
 
 Link only the libraries you use.
