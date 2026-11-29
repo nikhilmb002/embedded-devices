@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- SPI bus layer (`bus_spi`, `spi_dev`), Pico SPI backend, host mock and flash simulator
+- W25Q32 SPI NOR flash driver: JEDEC ID, read, page program, erase, status, power-down, reset
+- Host tests for SPI and W25Q32
+- Wiring docs for W25Q32
+
 ## v0.4.0
 - WS2812 / WS2811 driver: 8-bit RGB, selectable wire order, global brightness, HSV helper
 - Single-wire LED bus layer (`bus_led`), Pico PIO backend (800 kHz) and host mock

@@ -38,6 +38,14 @@ See `docs/benchmarks.md` for measured flush timings.
 - Wire order selectable (GRB, RGB, BRG, BGR, GBR, RBG)
 - Global brightness, packed-color helper, 8-bit HSV to RGB
 
+## Features (W25Q32 SPI NOR flash)
+
+- SPI bus layer (`bus_spi`), Pico hardware backend and host mock/flash simulator
+- JEDEC ID, unique ID, SFDP read
+- Read, page program (auto page-split write), sector/block/chip erase, erase_range
+- Status registers, block protect, security registers, suspend/resume
+- Power-down/wake, software reset, write_verify, read-modify-write update helper
+
 ## Architecture
 
 ```
@@ -46,11 +54,11 @@ Application
 gfx (shapes, text, bitmaps) -- draws through a canvas
     |
 Chip drivers
-  ssd1306, mpu6050                 ws2812
-    |                                |
-  i2c_dev + bus_i2c (ops table)    bus_led (ops table: write, latch)
-    |                                |
-  Pico hardware I2C | host mock    Pico PIO | host mock
+  ssd1306, mpu6050                 ws2812          w25q32
+    |                                |               |
+  i2c_dev + bus_i2c (ops table)    bus_led         bus_spi + spi_dev
+    |                                |               |
+  Pico hardware I2C | host mock    Pico PIO | mock  Pico SPI | host mock
 ```
 
 ## Status
@@ -62,9 +70,11 @@ Chip drivers
 | MPU6050 / MPU6500 | I2C | experimental (host-tested, tested on Pico 2) |
 | Complementary filter | none | experimental |
 | WS2812 / WS2811 | 1-wire (PIO) | experimental (host-tested, tested on Pico 2) |
+| W25Q32 SPI NOR flash | SPI | experimental (host-tested) |
 | Pico hardware I2C backend | I2C | experimental |
+| Pico hardware SPI backend | SPI | experimental |
 | Pico PIO LED backend | 1-wire (PIO) | experimental |
-| Host mock backends (I2C, LED) | none | experimental |
+| Host mock backends (I2C, SPI, LED) | none | experimental |
 
 ## Quick start (Pico SDK project)
 
@@ -78,8 +88,8 @@ In `CMakeLists.txt`, after `pico_sdk_init()`:
 add_subdirectory(external/embedded-devices)
 
 target_link_libraries(my_app
-    pico_stdlib edev_core edev_backend_pico edev_backend_pico_led
-    edev_ssd1306 edev_gfx edev_mpu6050 edev_fusion edev_ws2812)
+    pico_stdlib edev_core edev_backend_pico edev_backend_pico_led edev_backend_pico_spi
+    edev_ssd1306 edev_gfx edev_mpu6050 edev_fusion edev_ws2812 edev_w25q32)
 ```
 
 Link only the libraries you use.
