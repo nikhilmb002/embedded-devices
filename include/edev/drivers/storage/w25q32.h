@@ -72,4 +72,15 @@ int w25q32_erase_security_register(w25q32_t *f, uint8_t reg, uint32_t addr);
 int w25q32_is_erased(w25q32_t *f, uint32_t addr, size_t len);
 int w25q32_update(w25q32_t *f, uint32_t addr, const uint8_t *data, size_t len, uint8_t *scratch_4096);
 
+/* ---- Simple sector-backed key/value store (one 4 KB sector) ----
+   Records are [key_len:u8][val_len:u16 LE][key][value]. A 0xFF key_len marks
+   the end of used space. The caller supplies a 4096-byte scratch buffer for
+   set/delete (which rewrite the whole sector). */
+int w25q32_kv_set(w25q32_t *f, uint32_t base, const char *key,
+                   const void *value, size_t len, uint8_t *scratch_4096);
+int w25q32_kv_get(w25q32_t *f, uint32_t base, const char *key,
+                   void *value, size_t *len);
+int w25q32_kv_delete(w25q32_t *f, uint32_t base, const char *key,
+                     uint8_t *scratch_4096);
+
 #endif /* EDEV_W25Q32_H */

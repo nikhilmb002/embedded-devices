@@ -205,5 +205,35 @@ int main(void) {
     CHECK(w25q32_power_down(&flash) == EDEV_OK);
     CHECK(w25q32_wake(&flash) == EDEV_OK);
 
+    /* ---- key/value store ---- */
+    flash_sim_init(&bus, &sim);
+    w25q32_init(&flash, &bus, 7);
+    uint32_t kvbase = 0x30000;
+    /* erase sector first */
+    w25q32_erase_sector(&flash, kvbase);
+    uint8_t kvscratch[4096];
+    const char *k = "temp";
+    uint8_t val[2] = { 0x12, 0x34 };
+    CHECK(w25q32_kv_set(&flash, kvbase, k, val, 2, kvscratch) == EDEV_OK);
+    uint8_t gotv[2];
+    size_t gotl = sizeof(gotv);
+    CHECK(w25q32_kv_get(&flash, kvbase, k, gotv, &gotl) == EDEV_OK);
+    CHECK(gotl == 2 && gotv[0] == 0x12 && gotv[1] == 0x34);
+    /* update */
+    uint8_t val2[1] = { 0x99 };
+    CHECK(w25q32_kv_set(&flash, kvbase, k, val2, 1, kvscratch) == EDEV_OK);
+    size_t gotl2 = sizeof(gotv);
+    CHECK(w25q32_kv_get(&flash, kvbase, k, gotv, &gotl2) == EDEV_OK);
+    CHECK(gotl2 == 1 && gotv[0] == 0x99);
+    /* missing key */
+    size_t ml = 4;
+    uint8_t mv[4];
+    CHECK(w25q32_kv_get(&flash, kvbase, "nope", mv, &ml) == EDEV_ERR_NACK);
+    /* delete */
+    CHECK(w25q32_kv_delete(&flash, kvbase, k, kvscratch) == EDEV_OK);
+    size_t dl = 4;
+    uint8_t dv[4];
+    CHECK(w25q32_kv_get(&flash, kvbase, k, dv, &dl) == EDEV_ERR_NACK);
+
     return TEST_SUMMARY();
 }

@@ -473,3 +473,111 @@ int w25q32_update(w25q32_t *f, uint32_t addr, const uint8_t *data, size_t len, u
     }
     return EDEV_OK;
 }
+
+int w25q32_kv_set(w25q32_t *f, uint32_t base, const char *key,
+                   const void *value, size_t len, uint8_t *scratch_4096) {
+    if (!f || !key || !value || !scratch_4096) return EDEV_ERR_INVAL;
+    if (base % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+    size_t kl = strlen(key);
+    if (kl == 0 || kl > 255) return EDEV_ERR_INVAL;
+    if (len > 65535) return EDEV_ERR_INVAL;
+
+    int r = w25q32_read(f, base, scratch_4096, W25Q32_SECTOR_SIZE);
+    if (r != EDEV_OK) return r;
+
+    /* Rebuild in place: drop the matching key. */
+    size_t ooff = 0;
+    size_t off = 0;
+    while (off + 3 <= W25Q32_SECTOR_SIZE && scratch_4096[off] != 0xFF) {
+        uint8_t rkl = scratch_4096[off];
+        if (rkl == 0) break;
+        uint16_t rvl = (uint16_t)scratch_4096[off + 1] | ((uint16_t)scratch_4096[off + 2] << 8);
+        if (off + 3 + rkl + rvl > W25Q32_SECTOR_SIZE) break;
+        int same = (strlen(key) == rkl) && (memcmp(scratch_4096 + off + 3, key, rkl) == 0);
+        if (!same) {
+            if (ooff + 3 + rkl + rvl > W25Q32_SECTOR_SIZE) break;
+            if (ooff != off) memmove(scratch_4096 + ooff, scratch_4096 + off, 3 + rkl + rvl);
+            ooff += 3 + rkl + rvl;
+        }
+        off += 3 + rkl + rvl;
+    }
+    memset(scratch_4096 + ooff, 0xFF, W25Q32_SECTOR_SIZE - ooff);
+
+    /* Append new record. */
+    size_t need = 3 + kl + len;
+    if (ooff + need > W25Q32_SECTOR_SIZE) return EDEV_ERR_INVAL;
+    scratch_4096[ooff] = (uint8_t)kl;
+    scratch_4096[ooff + 1] = (uint8_t)(len & 0xFF);
+    scratch_4096[ooff + 2] = (uint8_t)((len >> 8) & 0xFF);
+    memcpy(scratch_4096 + ooff + 3, key, kl);
+    memcpy(scratch_4096 + ooff + 3 + kl, value, len);
+    ooff += need;
+    memset(scratch_4096 + ooff, 0xFF, W25Q32_SECTOR_SIZE - ooff);
+
+    r = w25q32_erase_sector(f, base);
+    if (r != EDEV_OK) return r;
+    return w25q32_write(f, base, scratch_4096, W25Q32_SECTOR_SIZE);
+}
+
+int w25q32_kv_get(w25q32_t *f, uint32_t base, const char *key,
+                   void *value, size_t *len) {
+    if (!f || !key || !len) return EDEV_ERR_INVAL;
+    if (base % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+
+    uint8_t sec[W25Q32_SECTOR_SIZE];
+    int r = w25q32_read(f, base, sec, W25Q32_SECTOR_SIZE);
+    if (r != EDEV_OK) return r;
+
+    size_t off = 0;
+    while (off + 3 <= W25Q32_SECTOR_SIZE && sec[off] != 0xFF) {
+        uint8_t kl = sec[off];
+        if (kl == 0) break;
+        uint16_t vl = (uint16_t)sec[off + 1] | ((uint16_t)sec[off + 2] << 8);
+        if (off + 3 + kl + vl > W25Q32_SECTOR_SIZE) break;
+        if (strlen(key) == kl && memcmp(sec + off + 3, key, kl) == 0) {
+            if (value && *len >= vl) {
+                memcpy(value, sec + off + 3 + kl, vl);
+            } else if (value) {
+                *len = vl;
+                return EDEV_ERR_INVAL;
+            }
+            *len = vl;
+            return EDEV_OK;
+        }
+        off += 3 + kl + vl;
+    }
+    return EDEV_ERR_NACK; /* not found */
+}
+
+int w25q32_kv_delete(w25q32_t *f, uint32_t base, const char *key,
+                     uint8_t *scratch_4096) {
+    if (!f || !key || !scratch_4096) return EDEV_ERR_INVAL;
+    if (base % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+
+    int r = w25q32_read(f, base, scratch_4096, W25Q32_SECTOR_SIZE);
+    if (r != EDEV_OK) return r;
+
+    size_t ooff = 0;
+    size_t off = 0;
+    int found = 0;
+    while (off + 3 <= W25Q32_SECTOR_SIZE && scratch_4096[off] != 0xFF) {
+        uint8_t rkl = scratch_4096[off];
+        if (rkl == 0) break;
+        uint16_t rvl = (uint16_t)scratch_4096[off + 1] | ((uint16_t)scratch_4096[off + 2] << 8);
+        if (off + 3 + rkl + rvl > W25Q32_SECTOR_SIZE) break;
+        int same = (strlen(key) == rkl) && (memcmp(scratch_4096 + off + 3, key, rkl) == 0);
+        if (same) found = 1;
+        else {
+            if (ooff + 3 + rkl + rvl > W25Q32_SECTOR_SIZE) break;
+            if (ooff != off) memmove(scratch_4096 + ooff, scratch_4096 + off, 3 + rkl + rvl);
+            ooff += 3 + rkl + rvl;
+        }
+        off += 3 + rkl + rvl;
+    }
+    if (!found) return EDEV_ERR_NACK;
+    memset(scratch_4096 + ooff, 0xFF, W25Q32_SECTOR_SIZE - ooff);
+
+    r = w25q32_erase_sector(f, base);
+    if (r != EDEV_OK) return r;
+    return w25q32_write(f, base, scratch_4096, W25Q32_SECTOR_SIZE);
+}
