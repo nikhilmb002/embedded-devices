@@ -240,7 +240,6 @@ static int mock_transfer(edev_spi_bus_t *bus, const uint8_t *tx, uint8_t *rx, si
 static int mock_select(edev_spi_bus_t *bus, uint8_t cs, bool active) {
     (void)cs;
     flash_sim_t *s = bus->ctx;
-    if (s->fail_next) { s->fail_next = false; return EDEV_ERR_IO; }
     if (active) {
         s->cs_active = true;
         s->phase = 0;

@@ -31,12 +31,6 @@ int main(void) {
     CHECK(type == W25Q32_JEDEC_TYPE);
     CHECK(cap == W25Q32_JEDEC_CAP_32);
 
-    /* ---- wrong chip rejected ---- */
-    flash_sim_init(&bus, &sim);
-    sim.mem[0] = 0; /* keep flash sim; override JEDEC by monkey: use a separate? */
-    /* Simulate wrong manufacturer by corrupting first read? Instead test init failure
-       via capacity code path is not possible; check status default. */
-
     /* ---- read erased flash is 0xFF ---- */
     uint8_t buf[8];
     CHECK(w25q32_read(&flash, 0, buf, sizeof(buf)) == EDEV_OK);

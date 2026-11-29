@@ -55,7 +55,6 @@ static int mock_transfer(edev_spi_bus_t *bus, const uint8_t *tx, uint8_t *rx, si
 static int mock_select(edev_spi_bus_t *bus, uint8_t cs, bool active) {
     (void)cs;
     spi_mock_t *m = bus->ctx;
-    if (m->fail_next) { m->fail_next = false; return EDEV_ERR_IO; }
     m->cs_state = active ? 0 : 1;
     m->n_selects++;
     return EDEV_OK;
