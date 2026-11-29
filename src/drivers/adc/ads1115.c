@@ -2,7 +2,7 @@
 #include "edev/edev_delay.h"
 #include <string.h>
 
-static uint16_t pga_fsr(ads1115_pga_t pga) {
+static uint16_t pga_fsr(uint16_t pga) {
     switch (pga) {
         case ADS1115_PGA_6_144V: return 6144;
         case ADS1115_PGA_4_096V: return 4096;
@@ -49,8 +49,8 @@ int ads1115_init(ads1115_t *a, edev_i2c_bus_t *bus, uint8_t addr) {
     return EDEV_OK;
 }
 
-int ads1115_configure(ads1115_t *a, ads1115_mux_t mux, ads1115_pga_t pga,
-                      ads1115_drate_t drate, ads1115_mode_t mode) {
+int ads1115_configure(ads1115_t *a, uint16_t mux, uint16_t pga,
+                      uint16_t drate, uint16_t mode) {
     if (!a) return EDEV_ERR_INVAL;
     a->mux = mux;
     a->pga = pga;
@@ -103,8 +103,8 @@ int ads1115_read_voltage(ads1115_t *a, float *volts) {
     return EDEV_OK;
 }
 
-int ads1115_read_channel(ads1115_t *a, ads1115_mux_t mux, ads1115_pga_t pga,
-                         ads1115_drate_t drate, int16_t *raw) {
+int ads1115_read_channel(ads1115_t *a, uint16_t mux, uint16_t pga,
+                         uint16_t drate, int16_t *raw) {
     if (!a || !raw) return EDEV_ERR_INVAL;
     ads1115_configure(a, mux, pga, drate, ADS1115_MODE_SINGLE);
     int r = ads1115_trigger(a);
