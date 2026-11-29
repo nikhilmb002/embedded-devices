@@ -369,8 +369,9 @@ int w25q32_set_block_protect(w25q32_t *f, uint8_t bp, bool tb, bool sec, bool cm
 
 int w25q32_lock_status_register(w25q32_t *f, bool lock) {
     if (!f) return EDEV_ERR_INVAL;
+    uint8_t sr1 = lock ? W25Q32_SR1_SRP : 0;
     uint8_t sr2 = lock ? W25Q32_SR2_SRL : 0;
-    return w25q32_write_status(f, 0, sr2, 0, false);
+    return w25q32_write_status(f, sr1, sr2, 0, false);
 }
 
 static uint32_t security_addr(w25q32_t *f, uint8_t reg, uint32_t addr) {
@@ -381,7 +382,7 @@ static uint32_t security_addr(w25q32_t *f, uint8_t reg, uint32_t addr) {
 int w25q32_read_security_register(w25q32_t *f, uint8_t reg, uint32_t addr, uint8_t *buf, size_t len) {
     if (!f || !buf || len == 0 || reg < 1 || reg > 3) return EDEV_ERR_INVAL;
     uint32_t a = security_addr(f, reg, addr);
-    return read_with_cmd(f, W25Q32_CMD_READ_SECURITY_REG, a, buf, len, 0);
+    return read_with_cmd(f, W25Q32_CMD_READ_SECURITY_REG, a, buf, len, 1);
 }
 
 int w25q32_program_security_register(w25q32_t *f, uint8_t reg, uint32_t addr, const uint8_t *data, size_t len) {

@@ -149,7 +149,7 @@ int main(void) {
     CHECK(w25q32_software_reset(&flash) == EDEV_OK);
     uint8_t after[1];
     CHECK(w25q32_read(&flash, 0, after, 1) == EDEV_OK);
-    CHECK(after[0] == 0xFF);
+    CHECK(after[0] == 0x55);
 
     /* ---- suspend / resume commands ---- */
     CHECK(w25q32_suspend(&flash) == EDEV_OK);

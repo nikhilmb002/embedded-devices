@@ -66,7 +66,6 @@ static void process_write_byte(flash_sim_t *s, uint8_t b) {
             case W25Q32_CMD_RESET:
                 s->status1 = 0; s->status2 = 0; s->status3 = 0;
                 s->wel = false; s->busy_polls = 0; s->powered_down = false;
-                memset(s->mem, 0xFF, FLASH_SIM_CAPACITY);
                 break;
             default:
                 break;
