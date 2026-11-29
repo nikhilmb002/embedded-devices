@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- ADS1115 16-bit I2C ADC driver: 4 channels, PGA, data rates, single-shot/continuous, comparator, thresholds
+- Host tests for ADS1115
+
 ## v0.5.0 (2026-11-29)
 - SPI bus layer (`bus_spi`, `spi_dev`), Pico SPI backend, host mock and flash simulator
 - W25Q32 SPI NOR flash driver: JEDEC ID, read, page program, erase, status, power-down, reset
