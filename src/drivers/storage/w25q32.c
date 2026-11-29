@@ -1,0 +1,468 @@
+#include "edev/drivers/storage/w25q32.h"
+#include <string.h>
+
+static uint32_t security_base(uint8_t reg) {
+    /* Security registers live at 4 KB slots starting at 0x1000. */
+    return (uint32_t)reg * 0x1000u;
+}
+
+static int cmd_only(w25q32_t *f, uint8_t cmd) {
+    return edev_spi_dev_write(&f->dev, &cmd, 1);
+}
+
+static int cmd_addr(w25q32_t *f, uint8_t cmd, uint32_t addr) {
+    uint8_t buf[4] = { cmd, (uint8_t)(addr >> 16), (uint8_t)(addr >> 8), (uint8_t)addr };
+    return edev_spi_dev_write(&f->dev, buf, sizeof(buf));
+}
+
+static int read_with_cmd(w25q32_t *f, uint8_t cmd, uint32_t addr,
+                         uint8_t *buf, size_t len, size_t dummy) {
+    if (!f || !buf || len == 0) return EDEV_ERR_INVAL;
+    if (addr + len > f->capacity) return EDEV_ERR_INVAL;
+
+    uint8_t hdr[8];
+    size_t hlen = 0;
+    hdr[hlen++] = cmd;
+    hdr[hlen++] = (uint8_t)(addr >> 16);
+    hdr[hlen++] = (uint8_t)(addr >> 8);
+    hdr[hlen++] = (uint8_t)addr;
+    for (size_t i = 0; i < dummy; i++) hdr[hlen++] = 0xFF;
+
+    int r = edev_spi_dev_xfer(&f->dev, hdr, hlen, buf, len);
+    return r;
+}
+
+int w25q32_init(w25q32_t *f, edev_spi_bus_t *bus, uint8_t cs) {
+    if (!f || !bus) return EDEV_ERR_INVAL;
+    memset(f, 0, sizeof *f);
+    edev_spi_dev_init(&f->dev, bus, cs);
+    f->capacity = W25Q32_CAPACITY;
+
+    /* Wake from power-down (ignored if already awake). */
+    uint8_t wake = W25Q32_CMD_RELEASE_POWER_DOWN;
+    (void)edev_spi_dev_write(&f->dev, &wake, 1);
+    edev_delay_ms(1);
+
+    uint8_t mfg = 0, type = 0, cap = 0;
+    int r = w25q32_read_jedec(f, &mfg, &type, &cap);
+    if (r != EDEV_OK) return r;
+
+    f->jedec[0] = mfg;
+    f->jedec[1] = type;
+    f->jedec[2] = cap;
+
+    if (mfg != W25Q32_JEDEC_MFG) return EDEV_ERR_IO;
+
+    /* Capacity from ID: 2^cap bytes (cap is the JEDEC capacity code). */
+    if (cap >= 16 && cap <= 24) f->capacity = 1u << cap;
+    else f->capacity = W25Q32_CAPACITY;
+
+    return EDEV_OK;
+}
+
+int w25q32_read_jedec(w25q32_t *f, uint8_t *mfg, uint8_t *type, uint8_t *capacity) {
+    if (!f) return EDEV_ERR_INVAL;
+    uint8_t cmd = W25Q32_CMD_JEDEC_ID;
+    uint8_t rx[3] = { 0, 0, 0 };
+    int r = edev_spi_dev_xfer(&f->dev, &cmd, 1, rx, 3);
+    if (r != EDEV_OK) return r;
+    if (mfg) *mfg = rx[0];
+    if (type) *type = rx[1];
+    if (capacity) *capacity = rx[2];
+    f->jedec[0] = rx[0]; f->jedec[1] = rx[1]; f->jedec[2] = rx[2];
+    return EDEV_OK;
+}
+
+int w25q32_read_mfg_device_id(w25q32_t *f, uint8_t *mfg, uint8_t *device_id) {
+    if (!f) return EDEV_ERR_INVAL;
+    uint8_t hdr[4] = { W25Q32_CMD_MFG_DEVICE_ID, 0x00, 0x00, 0x00 };
+    uint8_t rx[2] = { 0, 0 };
+    int r = edev_spi_dev_xfer(&f->dev, hdr, 4, rx, 2);
+    if (r != EDEV_OK) return r;
+    if (mfg) *mfg = rx[0];
+    if (device_id) *device_id = rx[1];
+    return EDEV_OK;
+}
+
+int w25q32_read_unique_id(w25q32_t *f, uint8_t id[W25Q32_UNIQUE_ID_LEN]) {
+    if (!f || !id) return EDEV_ERR_INVAL;
+    uint8_t hdr[5] = { W25Q32_CMD_UNIQUE_ID, 0x00, 0x00, 0x00, 0x00 };
+    return edev_spi_dev_xfer(&f->dev, hdr, 5, id, W25Q32_UNIQUE_ID_LEN);
+}
+
+int w25q32_read_sfdp(w25q32_t *f, uint32_t addr, uint8_t *buf, size_t len) {
+    if (!f || !buf || len == 0) return EDEV_ERR_INVAL;
+    uint8_t hdr[5] = { W25Q32_CMD_READ_SFDP,
+                       (uint8_t)(addr >> 16), (uint8_t)(addr >> 8), (uint8_t)addr, 0x00 };
+    return edev_spi_dev_xfer(&f->dev, hdr, 5, buf, len);
+}
+
+int w25q32_write_enable(w25q32_t *f) {
+    if (!f) return EDEV_ERR_INVAL;
+    uint8_t cmd = W25Q32_CMD_WRITE_ENABLE;
+    return edev_spi_dev_write(&f->dev, &cmd, 1);
+}
+
+int w25q32_write_disable(w25q32_t *f) {
+    if (!f) return EDEV_ERR_INVAL;
+    uint8_t cmd = W25Q32_CMD_WRITE_DISABLE;
+    return edev_spi_dev_write(&f->dev, &cmd, 1);
+}
+
+int w25q32_read_status1(w25q32_t *f, uint8_t *status) {
+    if (!f || !status) return EDEV_ERR_INVAL;
+    uint8_t cmd = W25Q32_CMD_READ_SR1;
+    return edev_spi_dev_xfer(&f->dev, &cmd, 1, status, 1);
+}
+
+int w25q32_read_status2(w25q32_t *f, uint8_t *status) {
+    if (!f || !status) return EDEV_ERR_INVAL;
+    uint8_t cmd = W25Q32_CMD_READ_SR2;
+    return edev_spi_dev_xfer(&f->dev, &cmd, 1, status, 1);
+}
+
+int w25q32_read_status3(w25q32_t *f, uint8_t *status) {
+    if (!f || !status) return EDEV_ERR_INVAL;
+    uint8_t cmd = W25Q32_CMD_READ_SR3;
+    return edev_spi_dev_xfer(&f->dev, &cmd, 1, status, 1);
+}
+
+int w25q32_write_status(w25q32_t *f, uint8_t sr1, uint8_t sr2, uint8_t sr3, bool volatile_write) {
+    if (!f) return EDEV_ERR_INVAL;
+    uint8_t en = volatile_write ? W25Q32_CMD_VOLATILE_SR_WRITE_EN : W25Q32_CMD_WRITE_ENABLE;
+    int r;
+
+    /* SR1 */
+    r = edev_spi_dev_write(&f->dev, &en, 1);
+    if (r != EDEV_OK) return r;
+    uint8_t buf1[2] = { W25Q32_CMD_WRITE_SR1, sr1 };
+    r = edev_spi_dev_write(&f->dev, buf1, 2);
+    if (r != EDEV_OK) return r;
+    r = w25q32_wait_ready(f, 100);
+    if (r != EDEV_OK) return r;
+
+    /* SR2 */
+    r = edev_spi_dev_write(&f->dev, &en, 1);
+    if (r != EDEV_OK) return r;
+    uint8_t buf2[2] = { W25Q32_CMD_WRITE_SR2, sr2 };
+    r = edev_spi_dev_write(&f->dev, buf2, 2);
+    if (r != EDEV_OK) return r;
+    r = w25q32_wait_ready(f, 100);
+    if (r != EDEV_OK) return r;
+
+    /* SR3 */
+    r = edev_spi_dev_write(&f->dev, &en, 1);
+    if (r != EDEV_OK) return r;
+    uint8_t buf3[2] = { W25Q32_CMD_WRITE_SR3, sr3 };
+    r = edev_spi_dev_write(&f->dev, buf3, 2);
+    if (r != EDEV_OK) return r;
+    return w25q32_wait_ready(f, 100);
+}
+
+int w25q32_wait_ready(w25q32_t *f, uint32_t timeout_ms) {
+    if (!f) return EDEV_ERR_INVAL;
+    while (1) {
+        uint8_t st = 0;
+        int r = w25q32_read_status1(f, &st);
+        if (r != EDEV_OK) return r;
+        if (!(st & W25Q32_SR1_BUSY)) return EDEV_OK;
+        if (timeout_ms == 0) return EDEV_ERR_TIMEOUT;
+        edev_delay_ms(1);
+        timeout_ms--;
+    }
+}
+
+int w25q32_read(w25q32_t *f, uint32_t addr, uint8_t *buf, size_t len) {
+    return read_with_cmd(f, W25Q32_CMD_READ, addr, buf, len, 0);
+}
+
+int w25q32_fast_read(w25q32_t *f, uint32_t addr, uint8_t *buf, size_t len) {
+    return read_with_cmd(f, W25Q32_CMD_FAST_READ, addr, buf, len, 1);
+}
+
+int w25q32_page_program(w25q32_t *f, uint32_t addr, const uint8_t *data, size_t len) {
+    if (!f || !data) return EDEV_ERR_INVAL;
+    if (len == 0 || len > W25Q32_PAGE_SIZE) return EDEV_ERR_INVAL;
+    if (addr + len > f->capacity) return EDEV_ERR_INVAL;
+    if ((addr % W25Q32_PAGE_SIZE) + len > W25Q32_PAGE_SIZE) return EDEV_ERR_INVAL;
+
+    int r = w25q32_write_enable(f);
+    if (r != EDEV_OK) return r;
+
+    uint8_t hdr[4] = { W25Q32_CMD_PAGE_PROGRAM,
+                       (uint8_t)(addr >> 16), (uint8_t)(addr >> 8), (uint8_t)addr };
+    r = edev_spi_dev_xfer2(&f->dev, hdr, 4, data, len, NULL, 0);
+    if (r != EDEV_OK) return r;
+
+    return w25q32_wait_ready(f, 100);
+}
+
+int w25q32_write(w25q32_t *f, uint32_t addr, const uint8_t *data, size_t len) {
+    if (!f || !data) return EDEV_ERR_INVAL;
+    if (len == 0) return EDEV_OK;
+    if (addr + len > f->capacity) return EDEV_ERR_INVAL;
+
+    size_t remaining = len;
+    const uint8_t *p = data;
+    uint32_t a = addr;
+    while (remaining > 0) {
+        size_t page_off = a % W25Q32_PAGE_SIZE;
+        size_t space = W25Q32_PAGE_SIZE - page_off;
+        size_t chunk = remaining < space ? remaining : space;
+        if (chunk == 0) chunk = W25Q32_PAGE_SIZE;
+        int r = w25q32_page_program(f, a, p, chunk);
+        if (r != EDEV_OK) return r;
+        a += (uint32_t)chunk;
+        p += chunk;
+        remaining -= chunk;
+    }
+    return EDEV_OK;
+}
+
+int w25q32_write_verify(w25q32_t *f, uint32_t addr, const uint8_t *data, size_t len) {
+    if (!f || !data) return EDEV_ERR_INVAL;
+    int r = w25q32_write(f, addr, data, len);
+    if (r != EDEV_OK) return r;
+    /* Read back and compare. */
+    uint8_t *buf = (uint8_t *)data; /* reuse? need separate; allocate small? */
+    /* Use a stack-ish temporary for modest lengths; fall back to chunked compare. */
+    size_t pos = 0;
+    while (pos < len) {
+        size_t chunk = len - pos;
+        if (chunk > 256) chunk = 256;
+        uint8_t tmp[256];
+        r = w25q32_read(f, addr + (uint32_t)pos, tmp, chunk);
+        if (r != EDEV_OK) return r;
+        if (memcmp(tmp, data + pos, chunk) != 0) return EDEV_ERR_IO;
+        pos += chunk;
+    }
+    (void)buf;
+    return EDEV_OK;
+}
+
+int w25q32_erase_sector(w25q32_t *f, uint32_t addr) {
+    if (!f) return EDEV_ERR_INVAL;
+    if (addr % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+    if (addr >= f->capacity) return EDEV_ERR_INVAL;
+
+    int r = w25q32_write_enable(f);
+    if (r != EDEV_OK) return r;
+    r = cmd_addr(f, W25Q32_CMD_SECTOR_ERASE_4K, addr);
+    if (r != EDEV_OK) return r;
+    return w25q32_wait_ready(f, 1000);
+}
+
+int w25q32_erase_block32(w25q32_t *f, uint32_t addr) {
+    if (!f) return EDEV_ERR_INVAL;
+    if (addr % W25Q32_BLOCK32_SIZE != 0) return EDEV_ERR_INVAL;
+    if (addr >= f->capacity) return EDEV_ERR_INVAL;
+
+    int r = w25q32_write_enable(f);
+    if (r != EDEV_OK) return r;
+    r = cmd_addr(f, W25Q32_CMD_BLOCK_ERASE_32K, addr);
+    if (r != EDEV_OK) return r;
+    return w25q32_wait_ready(f, 2000);
+}
+
+int w25q32_erase_block64(w25q32_t *f, uint32_t addr) {
+    if (!f) return EDEV_ERR_INVAL;
+    if (addr % W25Q32_BLOCK64_SIZE != 0) return EDEV_ERR_INVAL;
+    if (addr >= f->capacity) return EDEV_ERR_INVAL;
+
+    int r = w25q32_write_enable(f);
+    if (r != EDEV_OK) return r;
+    r = cmd_addr(f, W25Q32_CMD_BLOCK_ERASE_64K, addr);
+    if (r != EDEV_OK) return r;
+    return w25q32_wait_ready(f, 3000);
+}
+
+int w25q32_erase_chip(w25q32_t *f) {
+    if (!f) return EDEV_ERR_INVAL;
+    int r = w25q32_write_enable(f);
+    if (r != EDEV_OK) return r;
+    uint8_t cmd = W25Q32_CMD_CHIP_ERASE_1;
+    r = edev_spi_dev_write(&f->dev, &cmd, 1);
+    if (r != EDEV_OK) return r;
+    return w25q32_wait_ready(f, 120000);
+}
+
+int w25q32_erase_range(w25q32_t *f, uint32_t addr, size_t len) {
+    if (!f) return EDEV_ERR_INVAL;
+    if (len == 0) return EDEV_OK;
+    if (addr % W25Q32_SECTOR_SIZE != 0) return EDEV_ERR_INVAL;
+    if (addr + len > f->capacity) return EDEV_ERR_INVAL;
+
+    uint32_t end = addr + (uint32_t)len;
+    /* Round end up to sector boundary so the last partial sector is erased. */
+    if (end % W25Q32_SECTOR_SIZE != 0)
+        end += W25Q32_SECTOR_SIZE - (end % W25Q32_SECTOR_SIZE);
+
+    uint32_t a = addr;
+    while (a < end) {
+        uint32_t remaining = end - a;
+        int r;
+        if (remaining >= W25Q32_BLOCK64_SIZE && (a % W25Q32_BLOCK64_SIZE == 0)) {
+            r = w25q32_erase_block64(f, a);
+            a += W25Q32_BLOCK64_SIZE;
+        } else if (remaining >= W25Q32_BLOCK32_SIZE && (a % W25Q32_BLOCK32_SIZE == 0)) {
+            r = w25q32_erase_block32(f, a);
+            a += W25Q32_BLOCK32_SIZE;
+        } else {
+            r = w25q32_erase_sector(f, a);
+            a += W25Q32_SECTOR_SIZE;
+        }
+        if (r != EDEV_OK) return r;
+    }
+    return EDEV_OK;
+}
+
+int w25q32_suspend(w25q32_t *f) {
+    if (!f) return EDEV_ERR_INVAL;
+    uint8_t cmd = W25Q32_CMD_ERASE_PROGRAM_SUSPEND;
+    return edev_spi_dev_write(&f->dev, &cmd, 1);
+}
+
+int w25q32_resume(w25q32_t *f) {
+    if (!f) return EDEV_ERR_INVAL;
+    uint8_t cmd = W25Q32_CMD_ERASE_PROGRAM_RESUME;
+    return edev_spi_dev_write(&f->dev, &cmd, 1);
+}
+
+int w25q32_power_down(w25q32_t *f) {
+    if (!f) return EDEV_ERR_INVAL;
+    uint8_t cmd = W25Q32_CMD_POWER_DOWN;
+    return edev_spi_dev_write(&f->dev, &cmd, 1);
+}
+
+int w25q32_wake(w25q32_t *f) {
+    if (!f) return EDEV_ERR_INVAL;
+    uint8_t cmd = W25Q32_CMD_RELEASE_POWER_DOWN;
+    int r = edev_spi_dev_write(&f->dev, &cmd, 1);
+    if (r != EDEV_OK) return r;
+    edev_delay_ms(1);
+    return EDEV_OK;
+}
+
+int w25q32_software_reset(w25q32_t *f) {
+    if (!f) return EDEV_ERR_INVAL;
+    uint8_t en = W25Q32_CMD_ENABLE_RESET;
+    int r = edev_spi_dev_write(&f->dev, &en, 1);
+    if (r != EDEV_OK) return r;
+    uint8_t rst = W25Q32_CMD_RESET;
+    r = edev_spi_dev_write(&f->dev, &rst, 1);
+    if (r != EDEV_OK) return r;
+    edev_delay_ms(1);
+    return EDEV_OK;
+}
+
+int w25q32_set_block_protect(w25q32_t *f, uint8_t bp, bool tb, bool sec, bool cmp) {
+    if (!f) return EDEV_ERR_INVAL;
+    uint8_t sr1 = (uint8_t)((bp & 0x07u) << 2);
+    if (tb) sr1 |= W25Q32_SR1_TB;
+    if (sec) sr1 |= W25Q32_SR1_SEC;
+    /* SRL/SRP not touched here */
+    uint8_t sr2 = 0;
+    if (cmp) sr2 |= W25Q32_SR2_CMP;
+    return w25q32_write_status(f, sr1, sr2, 0, false);
+}
+
+int w25q32_lock_status_register(w25q32_t *f, bool lock) {
+    if (!f) return EDEV_ERR_INVAL;
+    uint8_t sr2 = lock ? W25Q32_SR2_SRL : 0;
+    return w25q32_write_status(f, 0, sr2, 0, false);
+}
+
+static uint32_t security_addr(w25q32_t *f, uint8_t reg, uint32_t addr) {
+    (void)f;
+    return security_base(reg) + (addr & 0x0FFu);
+}
+
+int w25q32_read_security_register(w25q32_t *f, uint8_t reg, uint32_t addr, uint8_t *buf, size_t len) {
+    if (!f || !buf || len == 0 || reg < 1 || reg > 3) return EDEV_ERR_INVAL;
+    uint32_t a = security_addr(f, reg, addr);
+    return read_with_cmd(f, W25Q32_CMD_READ_SECURITY_REG, a, buf, len, 0);
+}
+
+int w25q32_program_security_register(w25q32_t *f, uint8_t reg, uint32_t addr, const uint8_t *data, size_t len) {
+    if (!f || !data || len == 0 || reg < 1 || reg > 3) return EDEV_ERR_INVAL;
+    if (len > W25Q32_PAGE_SIZE) return EDEV_ERR_INVAL;
+    uint32_t a = security_addr(f, reg, addr);
+    if (a + len > security_base(reg) + 256u) return EDEV_ERR_INVAL;
+
+    int r = w25q32_write_enable(f);
+    if (r != EDEV_OK) return r;
+    uint8_t hdr[4] = { W25Q32_CMD_PROGRAM_SECURITY_REG,
+                       (uint8_t)(a >> 16), (uint8_t)(a >> 8), (uint8_t)a };
+    r = edev_spi_dev_xfer2(&f->dev, hdr, 4, data, len, NULL, 0);
+    if (r != EDEV_OK) return r;
+    return w25q32_wait_ready(f, 100);
+}
+
+int w25q32_erase_security_register(w25q32_t *f, uint8_t reg, uint32_t addr) {
+    if (!f || reg < 1 || reg > 3) return EDEV_ERR_INVAL;
+    uint32_t a = security_base(reg) + (addr & ~0xFFu); /* sector within security reg */
+    (void)a;
+    int r = w25q32_write_enable(f);
+    if (r != EDEV_OK) return r;
+    uint8_t buf[4] = { W25Q32_CMD_ERASE_SECURITY_REG,
+                       (uint8_t)(security_base(reg) >> 16),
+                       (uint8_t)(security_base(reg) >> 8),
+                       0x00 };
+    r = edev_spi_dev_write(&f->dev, buf, 4);
+    if (r != EDEV_OK) return r;
+    return w25q32_wait_ready(f, 100);
+}
+
+int w25q32_is_erased(w25q32_t *f, uint32_t addr, size_t len) {
+    if (!f) return EDEV_ERR_INVAL;
+    if (len == 0) return EDEV_OK;
+    if (addr + len > f->capacity) return EDEV_ERR_INVAL;
+
+    size_t pos = 0;
+    while (pos < len) {
+        size_t chunk = len - pos;
+        if (chunk > 256) chunk = 256;
+        uint8_t tmp[256];
+        int r = w25q32_read(f, addr + (uint32_t)pos, tmp, chunk);
+        if (r != EDEV_OK) return r;
+        for (size_t i = 0; i < chunk; i++) {
+            if (tmp[i] != 0xFF) return EDEV_ERR_IO; /* not erased */
+        }
+        pos += chunk;
+    }
+    return EDEV_OK;
+}
+
+int w25q32_update(w25q32_t *f, uint32_t addr, const uint8_t *data, size_t len, uint8_t *scratch_4096) {
+    if (!f || !data || !scratch_4096) return EDEV_ERR_INVAL;
+    if (len == 0) return EDEV_OK;
+    if (addr + len > f->capacity) return EDEV_ERR_INVAL;
+
+    uint32_t cur = addr & ~(W25Q32_SECTOR_SIZE - 1u);
+    uint32_t end = addr + (uint32_t)len;
+    while (cur < end) {
+        /* Read current sector. */
+        int r = w25q32_read(f, cur, scratch_4096, W25Q32_SECTOR_SIZE);
+        if (r != EDEV_OK) return r;
+
+        /* Apply updates overlapping this sector. */
+        uint32_t sec_start = cur;
+        uint32_t sec_end = cur + W25Q32_SECTOR_SIZE;
+        uint32_t upd_s = addr > sec_start ? addr : sec_start;
+        uint32_t upd_e = end < sec_end ? end : sec_end;
+        if (upd_s < upd_e) {
+            size_t off = upd_s - sec_start;
+            size_t n = upd_e - upd_s;
+            memcpy(scratch_4096 + off, data + (upd_s - addr), n);
+        }
+
+        /* Erase and rewrite. */
+        r = w25q32_erase_sector(f, cur);
+        if (r != EDEV_OK) return r;
+        r = w25q32_write(f, cur, scratch_4096, W25Q32_SECTOR_SIZE);
+        if (r != EDEV_OK) return r;
+
+        cur += W25Q32_SECTOR_SIZE;
+    }
+    return EDEV_OK;
+}
