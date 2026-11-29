@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.6.0 (2026-11-29)
 - ADS1115 16-bit I2C ADC driver: 4 channels, PGA, data rates, single-shot/continuous, comparator, thresholds
 - Host tests for ADS1115
 
