@@ -218,13 +218,13 @@ int main(void) {
     size_t cnt = 0;
     CHECK(w25q32_log_count(&flash, logbase, logsize, &cnt) == EDEV_OK);
     CHECK(cnt == 2);
-    uint8_t rbuf[4];
-    size_t rl = sizeof(rbuf);
-    CHECK(w25q32_log_read(&flash, logbase, logsize, 0, rbuf, &rl) == EDEV_OK);
-    CHECK(rl == 3 && rbuf[0] == 0xAA && rbuf[1] == 0xBB && rbuf[2] == 0xCC);
-    rl = sizeof(rbuf);
-    CHECK(w25q32_log_read(&flash, logbase, logsize, 1, rbuf, &rl) == EDEV_OK);
-    CHECK(rl == 2 && rbuf[0] == 0x11 && rbuf[1] == 0x22);
+    uint8_t lbuf[4];
+    size_t rl = sizeof(lbuf);
+    CHECK(w25q32_log_read(&flash, logbase, logsize, 0, lbuf, &rl) == EDEV_OK);
+    CHECK(rl == 3 && lbuf[0] == 0xAA && lbuf[1] == 0xBB && lbuf[2] == 0xCC);
+    rl = sizeof(lbuf);
+    CHECK(w25q32_log_read(&flash, logbase, logsize, 1, lbuf, &rl) == EDEV_OK);
+    CHECK(rl == 2 && lbuf[0] == 0x11 && lbuf[1] == 0x22);
 
     /* ---- key/value store ---- */
     flash_sim_init(&bus, &sim);
