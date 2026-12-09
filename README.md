@@ -2,7 +2,7 @@
 
 ![build](https://github.com/nikhilmb002/embedded-devices/actions/workflows/build.yml/badge.svg)
 
-Portable embedded device drivers (I2C and single-wire LEDs now; SPI and CAN
+Portable embedded device drivers (I2C, SPI, 1-Wire and single-wire LEDs; CAN
 planned) with swappable hardware backends. Drivers never include MCU headers,
 so the same driver code can run on hardware, bit-banged buses, or a PC mock.
 
@@ -54,6 +54,16 @@ See `docs/benchmarks.md` for measured flush timings.
 - Status registers, block protect, security registers, suspend/resume
 - Power-down/wake, software reset, write_verify, read-modify-write update helper
 
+## Features (DS18B20 1-Wire temperature sensor)
+
+- 1-Wire bus layer (`bus_onewire`), Pico GPIO backend and host simulator
+- ROM read, MATCH/SKIP ROM and multi-drop search
+- 9- to 12-bit resolution, raw and degree-Celsius readings
+- Conversion start/wait, with parasite-power strong pull-up support
+- Alarm thresholds and alarm check
+- Scratchpad/EEPROM settings copy and recall
+- Power-supply detection (parasite vs external)
+
 ## Architecture
 
 ```
@@ -62,11 +72,11 @@ Application
 gfx (shapes, text, bitmaps) -- draws through a canvas
     |
 Chip drivers
-  ssd1306, mpu6050                 ws2812          w25q32
-    |                                |               |
-  i2c_dev + bus_i2c (ops table)    bus_led         bus_spi + spi_dev
-    |                                |               |
-  Pico hardware I2C | host mock    Pico PIO | mock  Pico SPI | host mock
+  ssd1306, mpu6050, ads1115      ws2812         w25q32           ds18b20
+        |                          |              |                 |
+  i2c_dev + bus_i2c            bus_led      bus_spi + spi_dev  bus_onewire
+        |                          |              |                 |
+  Pico I2C | host mock     Pico PIO | mock  Pico SPI | mock  Pico GPIO | mock
 ```
 
 ## Status
@@ -80,10 +90,12 @@ Chip drivers
 | WS2812 / WS2811 | 1-wire (PIO) | experimental (host-tested, tested on Pico 2) |
 | W25Q32 SPI NOR flash | SPI | experimental (host-tested, tested on Pico 2) |
 | ADS1115 16-bit ADC | I2C | experimental (host-tested, tested on Pico 2) |
+| DS18B20 temperature sensor | 1-Wire | experimental (host-tested, tested on Pico 2) |
 | Pico hardware I2C backend | I2C | experimental |
 | Pico hardware SPI backend | SPI | experimental |
 | Pico PIO LED backend | 1-wire (PIO) | experimental |
-| Host mock backends (I2C, SPI, LED) | none | experimental |
+| Pico GPIO 1-Wire backend | 1-Wire | experimental |
+| Host mock backends (I2C, SPI, LED, 1-Wire) | none | experimental |
 
 ## Quick start (Pico SDK project)
 
@@ -98,7 +110,8 @@ add_subdirectory(external/embedded-devices)
 
 target_link_libraries(my_app
     pico_stdlib edev_core edev_backend_pico edev_backend_pico_led edev_backend_pico_spi
-    edev_ssd1306 edev_gfx edev_mpu6050 edev_fusion edev_ws2812 edev_w25q32 edev_ads1115)
+    edev_backend_pico_onewire edev_ssd1306 edev_gfx edev_mpu6050 edev_fusion
+    edev_ws2812 edev_w25q32 edev_ads1115 edev_ds18b20)
 ```
 
 Link only the libraries you use.
@@ -147,9 +160,30 @@ ws2812_set_pixel(&strip, 0, 255, 0, 0);   /* LED 0 red */
 ws2812_show(&strip);
 ```
 
+In your code (DS18B20 temperature sensor):
+
+```c
+#include "edev/edev_delay.h"
+#include "edev/backends/pico/onewire_gpio.h"
+#include "edev/drivers/sensor/ds18b20.h"
+
+static edev_onewire_bus_t      wire;
+static edev_pico_onewire_gpio_t wire_gpio;
+static ds18b20_t               temp;
+
+edev_set_delay_fn(sleep_ms);              /* conversion wait uses ms delays */
+edev_pico_onewire_gpio_init(&wire, &wire_gpio, 15);   /* GP15 = DQ */
+ds18b20_init(&temp, &wire, NULL);         /* one sensor: SKIP ROM */
+
+float celsius;
+if (ds18b20_read_temperature(&temp, &celsius) == EDEV_OK)
+    printf("%.4f C\n", celsius);
+```
+
 Notes: `gfx_printf` output is limited to 63 characters. Hardware I2C at
 1 MHz is outside the SSD1306 datasheet; 400 kHz is the recommended speed.
 `ws2812_show()` blocks for about 350 us after the data to latch the LEDs.
+The DS18B20 data line needs a 4.7 kOhm pull-up to 3V3.
 
 ## Testing
 
@@ -174,7 +208,9 @@ committed, so users do not need Python.
 
 - `examples/ssd1306_demo` - runs every feature in a loop
 - `examples/ws2812_demo` - rainbow on a WS2812 strip
-- `docs/wiring/` - pin tables: `pico2_ssd1306.md`, `pico2_mpu6050.md`, `pico2_ws2812.md`
+- `examples/w25q32_demo` - JEDEC ID, unique ID, erase/write/read
+- `examples/ds18b20_demo` - periodic temperature readings
+- `docs/wiring/` - pin tables: `pico2_ssd1306.md`, `pico2_mpu6050.md`, `pico2_ws2812.md`, `pico2_w25q32.md`, `pico2_ads1115.md`, `pico2_ds18b20.md`
 - `docs/benchmarks.md` - flush timings at 400 kHz and 1 MHz
 
 ## Roadmap

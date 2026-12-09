@@ -13,6 +13,7 @@ option(EDEV_BUILD_TESTS    "Build host unit tests" OFF)
 add_library(edev_core STATIC
     src/bus/i2c_dev.c
     src/bus/spi_dev.c
+    src/bus/onewire_dev.c
     src/bus/edev_delay.c
 )
 target_include_directories(edev_core PUBLIC include)
@@ -54,6 +55,19 @@ if(TARGET pico_stdlib)
         hardware_pio
         hardware_clocks
     )
+
+    # 1-Wire GPIO backend. Separate library so users without 1-Wire devices
+    # do not pay for it.
+    add_library(edev_backend_pico_onewire STATIC
+        src/backends/pico/onewire_gpio.c
+    )
+    target_include_directories(edev_backend_pico_onewire PUBLIC include)
+    target_link_libraries(edev_backend_pico_onewire PUBLIC
+        edev_core
+        pico_stdlib
+        hardware_gpio
+        hardware_timer
+    )
 endif()
 
 # ---- Chip drivers: portable, depend only on edev_core ----
@@ -94,6 +108,10 @@ target_link_libraries(edev_w25q32 PUBLIC edev_core)
 add_library(edev_ads1115 STATIC src/drivers/adc/ads1115.c)
 target_include_directories(edev_ads1115 PUBLIC include)
 target_link_libraries(edev_ads1115 PUBLIC edev_core)
+
+add_library(edev_ds18b20 STATIC src/drivers/sensor/ds18b20.c)
+target_include_directories(edev_ds18b20 PUBLIC include)
+target_link_libraries(edev_ds18b20 PUBLIC edev_core)
 if(EDEV_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
