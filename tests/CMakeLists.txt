@@ -3,6 +3,7 @@ add_library(edev_mock STATIC
     ../src/backends/host_mock/spi_mock.c
     ../src/backends/host_mock/led_mock.c
     ../src/backends/host_mock/flash_sim.c
+    ../src/backends/host_mock/onewire_mock.c
 )
 target_include_directories(edev_mock PUBLIC ../include)
 target_link_libraries(edev_mock PUBLIC edev_core)
@@ -32,3 +33,7 @@ add_test(NAME w25q32 COMMAND test_w25q32)
 add_executable(test_ads1115 test_ads1115.c)
 target_link_libraries(test_ads1115 edev_mock edev_ads1115)
 add_test(NAME ads1115 COMMAND test_ads1115)
+
+add_executable(test_onewire test_onewire.c)
+target_link_libraries(test_onewire edev_mock)
+add_test(NAME onewire COMMAND test_onewire)

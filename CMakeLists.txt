@@ -13,6 +13,7 @@ option(EDEV_BUILD_TESTS    "Build host unit tests" OFF)
 add_library(edev_core STATIC
     src/bus/i2c_dev.c
     src/bus/spi_dev.c
+    src/bus/onewire_dev.c
     src/bus/edev_delay.c
 )
 target_include_directories(edev_core PUBLIC include)
@@ -53,6 +54,19 @@ if(TARGET pico_stdlib)
         pico_stdlib
         hardware_pio
         hardware_clocks
+    )
+
+    # 1-Wire GPIO backend. Separate library so users without 1-Wire devices
+    # do not pay for it.
+    add_library(edev_backend_pico_onewire STATIC
+        src/backends/pico/onewire_gpio.c
+    )
+    target_include_directories(edev_backend_pico_onewire PUBLIC include)
+    target_link_libraries(edev_backend_pico_onewire PUBLIC
+        edev_core
+        pico_stdlib
+        hardware_gpio
+        hardware_timer
     )
 endif()
 
