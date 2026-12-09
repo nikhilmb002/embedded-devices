@@ -105,7 +105,7 @@ static const edev_onewire_ops_t gpio_ops = {
 };
 
 int edev_pico_onewire_gpio_init(edev_onewire_bus_t *bus,
-                                edev_pico_onewire_gpio_t *ctx, uint pin) {
+                                edev_pico_onewire_gpio_t *ctx, unsigned pin) {
     if (!bus || !ctx) return EDEV_ERR_INVAL;
     if (pin >= NUM_BANK0_GPIOS) return EDEV_ERR_INVAL;
 

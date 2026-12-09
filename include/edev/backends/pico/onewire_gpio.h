@@ -7,7 +7,7 @@
 
 /* Backend state. The caller provides the storage; it must outlive the bus. */
 typedef struct {
-    uint pin;
+    unsigned pin;
     bool strong_pullup;
 } edev_pico_onewire_gpio_t;
 
@@ -17,6 +17,6 @@ typedef struct {
  * The internal pull-up is only a weak backup.
  */
 int edev_pico_onewire_gpio_init(edev_onewire_bus_t *bus,
-                                edev_pico_onewire_gpio_t *ctx, uint pin);
+                                edev_pico_onewire_gpio_t *ctx, unsigned pin);
 
 #endif /* EDEV_PICO_ONEWIRE_GPIO_H */
