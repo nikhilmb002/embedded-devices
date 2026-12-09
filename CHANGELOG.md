@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.0 (2026-12-09)
+- 1-Wire bus layer (`bus_onewire`, `onewire_dev`), Pico GPIO backend and host mock
+- DS18B20 temperature sensor driver: ROM read, multi-drop search, scratchpad, 9-12 bit resolution, alarms, power-supply detection, parasite-power conversion
+- Host tests for 1-Wire and DS18B20
+- Wiring docs and `ds18b20_demo` example
+
 ## v0.6.0 (2026-11-29)
 - ADS1115 16-bit I2C ADC driver: 4 channels, PGA, data rates, single-shot/continuous, comparator, thresholds
 - Host tests for ADS1115
