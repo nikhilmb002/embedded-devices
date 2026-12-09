@@ -10,9 +10,10 @@ Most DS18B20 packages use these pin names. A waterproof cable often uses
 red = VDD, black = GND and yellow/white = DQ.
 
 The data line is open-drain and needs a pull-up resistor. With one sensor,
-4.7 kOhm between DQ and 3V3 is typical. Long cables may need a lower value
-(for example 2.2 kOhm); check the signal with an oscilloscope if readings
-are unreliable.
+4.7 kOhm between DQ and 3V3 is typical. Any value from about 1 kOhm to 10 kOhm
+works for short wiring; long cables may need a lower value (for example
+2.2 kOhm). Many breakout modules already include the resistor, so check before
+adding another. Use an oscilloscope if readings are unreliable.
 
 ## Multiple sensors
 
