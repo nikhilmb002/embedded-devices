@@ -43,9 +43,15 @@ jobs:
           EDEV_TRACE_CAPTURE: build-host/examples/i2c_trace_demo/ads1115.ei2
           EDEV_TRACE_DEMO: build-host/examples/i2c_trace_demo/i2c_trace_demo
         run: node --test tools/trace-viewer/test_trace.cjs
+      - name: Test USB trace extraction
+        env:
+          EDEV_TRACE_DEMO: build-host/examples/i2c_trace_demo/i2c_trace_demo
+        run: python3 -B tools/test_capture_i2c_trace.py
 
   pico2-demo:
     runs-on: ubuntu-latest
+    env:
+      PICOTOOL_FETCH_FROM_GIT_PATH: ${{ runner.temp }}/picotool
     steps:
       - uses: actions/checkout@v4
       - name: Install tools
@@ -58,8 +64,17 @@ jobs:
         run: cmake -S examples/ssd1306_demo -B build-pico -G Ninja -DPICO_BOARD=pico2 -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk"
       - name: Build
         run: cmake --build build-pico
+      - name: Build ADS1115 USB trace capture
+        run: |
+          cmake -S examples/ads1115_trace_pico -B build-pico/ads1115-trace -G Ninja -DPICO_BOARD=pico2 -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk"
+          cmake --build build-pico/ads1115-trace --target ads1115_trace_pico
       - uses: actions/upload-artifact@v4
         with:
           name: ssd1306-demo-pico2
           path: build-pico/ssd1306_demo.uf2
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ads1115-trace-pico2
+          path: build-pico/ads1115-trace/ads1115_trace_pico.uf2
           if-no-files-found: error

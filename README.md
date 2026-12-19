@@ -20,6 +20,8 @@ so the same driver code can run on hardware, bit-banged buses, or a PC mock.
 - **Reproduce an I2C session.** The [record and replay guide](docs/i2c-trace.md)
   shows how to save and compare driver sessions, simulate a bus error, and
   replay the resulting scenario on a PC.
+- **Capture from Pico 2.** The [ADS1115 USB example](examples/ads1115_trace_pico/README.md)
+  records a real sensor session for the trace viewer and host replay demo.
 
 ## Features (SSD1306 128x64 OLED over I2C)
 

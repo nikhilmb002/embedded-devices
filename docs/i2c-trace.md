@@ -92,6 +92,12 @@ response to a bus result. They do not alter a physical bus or device.
 
 ## Capture on a board
 
+The [Pico 2 ADS1115 capture example](../examples/ads1115_trace_pico/README.md)
+records a real conversion on request over USB. It runs the same ADS1115
+operation as the host demo, so the resulting file can be replayed directly.
+
+### Add capture to another application
+
 Link `edev_i2c_trace` and include `edev/trace/i2c_trace.h`. Initialize your
 usual hardware bus, wrap it, and pass the wrapper to the driver before any
 device initialization.
@@ -122,13 +128,12 @@ xxd -r -p build-host/ads1115.hex > build-host/ads1115.ei2
 build-host/examples/i2c_trace_demo/i2c_trace_demo replay build-host/ads1115.ei2
 ```
 
-For this particular replay command, capture `ads1115_init` followed by one
-`ads1115_read_channel` at address `0x48`, on AIN0 at ±2.048 V and 128 SPS.
-Set the platform delay hook to `sleep_ms` on Pico 2 before sampling. A real
-ADC can require several status polls before the conversion is ready. Increase
-the entry and payload buffers if capture overflows, and keep only the encoded
-hex line in the file. The host demo accepts traces up to 16 entries, 64 payload
-bytes, and 256 encoded bytes. Increase its buffers if your session is larger.
+For this particular replay command, use the
+[`ads1115_trace_sample` operation](../examples/i2c_trace_demo/ads1115_sample.c)
+at address `0x48`, on AIN0 at ±2.048 V and 128 SPS. It polls readiness for
+up to 100 ms. Set the platform delay hook to `sleep_ms` on Pico 2 before
+sampling. The host demo accepts up to 205 transactions, 309 payload bytes,
+and 4096 encoded bytes, which cover this operation's polling limit.
 
 ## Replay contract
 

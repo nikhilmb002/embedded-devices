@@ -1,4 +1,4 @@
-#include "edev/drivers/adc/ads1115.h"
+#include "ads1115_sample.h"
 #include "edev/trace/i2c_trace.h"
 
 #include <stdio.h>
@@ -38,18 +38,9 @@ static int adc_read(edev_i2c_bus_t *bus, uint8_t address, uint8_t *data,
     return EDEV_OK;
 }
 
-static int sample(edev_i2c_bus_t *bus, int16_t *counts)
-{
-    ads1115_t adc;
-    int result = ads1115_init(&adc, bus, ADS1115_ADDR_GND);
-    if (result != EDEV_OK) return result;
-    return ads1115_read_channel(&adc, ADS1115_MUX_SINGLE_0, ADS1115_PGA_2_048V,
-                               ADS1115_DR_128SPS, counts);
-}
-
 static int save_trace(const edev_i2c_trace_t *trace, const char *path)
 {
-    uint8_t buffer[256];
+    uint8_t buffer[ADS1115_TRACE_FILE_CAPACITY];
     size_t size;
     int result = edev_i2c_trace_encode(trace, buffer, sizeof buffer, &size);
     if (result != EDEV_OK) return result;
@@ -63,7 +54,7 @@ static int save_trace(const edev_i2c_trace_t *trace, const char *path)
 
 static int load_trace(edev_i2c_trace_t *trace, const char *path)
 {
-    uint8_t buffer[256];
+    uint8_t buffer[ADS1115_TRACE_FILE_CAPACITY];
     FILE *file = fopen(path, "rb");
     if (!file) return EDEV_ERR_IO;
 
@@ -85,7 +76,7 @@ static int record(edev_i2c_trace_t *trace, const char *path, int16_t *counts)
     edev_i2c_recorder_t recorder;
 
     int result = edev_i2c_record_init(&bus, &recorder, &upstream, trace);
-    if (result == EDEV_OK) result = sample(&bus, counts);
+    if (result == EDEV_OK) result = ads1115_trace_sample(&bus, counts);
     if (result == EDEV_OK) result = save_trace(trace, path);
     return result;
 }
@@ -99,7 +90,7 @@ static int replay(edev_i2c_trace_t *trace, const char *path, int16_t *counts,
     if (result == EDEV_OK) result = edev_i2c_replay_init(&bus, &replay, trace);
     if (result != EDEV_OK) return result;
 
-    *sample_result = sample(&bus, counts);
+    *sample_result = ads1115_trace_sample(&bus, counts);
     if (!edev_i2c_replay_finished(&replay)) {
         fprintf(stderr, "Replay stopped at transaction %zu of %zu%s\n",
                 replay.next, trace->count, replay.mismatch ? " (mismatch)" : "");
@@ -127,12 +118,13 @@ int main(int argc, char **argv)
         }
     }
 
-    edev_i2c_trace_entry_t entries[16];
-    uint8_t payload[64];
+    edev_i2c_trace_entry_t entries[ADS1115_TRACE_ENTRIES];
+    uint8_t payload[ADS1115_TRACE_PAYLOAD];
     edev_i2c_trace_t trace;
     int16_t counts = 0;
     int sample_result = EDEV_OK;
-    int result = edev_i2c_trace_init(&trace, entries, 16, payload, sizeof payload);
+    int result = edev_i2c_trace_init(&trace, entries, ADS1115_TRACE_ENTRIES,
+                                     payload, sizeof payload);
     if (result == EDEV_OK) {
         result = recording
                  ? record(&trace, argv[2], &counts)

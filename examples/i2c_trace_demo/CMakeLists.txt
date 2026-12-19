@@ -1,4 +1,4 @@
-add_executable(i2c_trace_demo main.c)
+add_executable(i2c_trace_demo main.c ads1115_sample.c)
 target_link_libraries(i2c_trace_demo PRIVATE edev_i2c_trace edev_ads1115)
 
 set(trace_file "${CMAKE_CURRENT_BINARY_DIR}/ads1115.ei2")
