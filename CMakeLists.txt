@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.13)
 # Only declare the project when built standalone (e.g. host tests).
 # When added as a subdirectory of a Pico project, the parent owns project().
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-    project(embedded_devices C)
+    project(embedded_devices VERSION 0.8.0 LANGUAGES C)
 endif()
 
 option(EDEV_BUILD_EXAMPLES "Build examples" OFF)

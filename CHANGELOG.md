@@ -2,9 +2,17 @@
 
 ## Unreleased
 
+## v0.8.0 (2026-12-19)
+
+- Record, export, and replay I2C bus sessions. Includes a host ADS1115
+  demonstration and tests for transfer errors, mismatches, and full buffers.
 - Import the TI ADS1115 datasheet into a reviewable driver specification.
 - Add a vendor-independent I2C extraction workflow and generated readers
   checked against TI ADS1115 and NXP LM75B transactions.
+- Add a portable TMP117 temperature driver with host tests.
+- Make the SSD1306 Pico 2 example buildable from a clean checkout and
+  publish its UF2 as a CI artifact.
+- Document the driver contribution workflow and add the MIT license file.
 
 ## v0.7.0 (2026-12-09)
 - 1-Wire bus layer (`bus_onewire`, `onewire_dev`), Pico GPIO backend and host mock
