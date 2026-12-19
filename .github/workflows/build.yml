@@ -17,6 +17,13 @@ jobs:
         run: cmake --build build-host
       - name: Test
         run: ctest --test-dir build-host --output-on-failure
+      - name: Test generated driver
+        run: |
+          python3 tools/drivergen/generate.py tools/drivergen/ads1115.json build-host/generated
+          cc -std=c99 -Wall -Wextra -Werror -Iinclude -Itests -Ibuild-host/generated \
+            tools/drivergen/test_reader.c build-host/generated/edev_generated_ads1115.c \
+            src/bus/i2c_dev.c src/bus/edev_delay.c -o build-host/generated/test_reader
+          build-host/generated/test_reader
 
   pico2-demo:
     runs-on: ubuntu-latest

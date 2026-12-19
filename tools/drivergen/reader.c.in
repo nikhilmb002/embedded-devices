@@ -1,0 +1,30 @@
+#include "${name}.h"
+#include "edev/edev_delay.h"
+
+int ${name}_read(edev_i2c_dev_t *dev, uint32_t timeout_ms, int16_t *raw)
+{
+    if (!dev || !raw) return EDEV_ERR_INVAL;
+
+    const uint8_t config[] = { ${config_reg}, ${config_high}, ${config_low} };
+    int result = edev_i2c_dev_write(dev, config, sizeof config);
+    if (result != EDEV_OK) return result;
+
+    uint8_t bytes[2];
+    for (;;) {
+        result = edev_i2c_dev_read_regs(dev, ${config_reg}, bytes, sizeof bytes);
+        if (result != EDEV_OK) return result;
+        const uint16_t status = ((uint16_t)bytes[0] << 8) | bytes[1];
+        if (status & ${ready_mask}) break;
+        if (timeout_ms == 0) return EDEV_ERR_TIMEOUT;
+        --timeout_ms;
+        edev_delay_ms(1);
+    }
+
+    result = edev_i2c_dev_read_regs(dev, ${result_reg}, bytes, sizeof bytes);
+    if (result != EDEV_OK) return result;
+
+    const uint16_t value = ((uint16_t)bytes[0] << 8) | bytes[1];
+    const int32_t signed_value = (value & 0x8000u) ? (int32_t)value - 65536 : value;
+    *raw = (int16_t)signed_value;
+    return EDEV_OK;
+}

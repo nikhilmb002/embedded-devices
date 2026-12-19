@@ -1,0 +1,10 @@
+#ifndef ${guard}
+#define ${guard}
+
+#include "edev/bus/i2c_dev.h"
+
+/* Start one conversion and write raw only on success. After an immediate
+ * status check, wait up to timeout_ms using the edev delay hook. */
+int ${name}_read(edev_i2c_dev_t *dev, uint32_t timeout_ms, int16_t *raw);
+
+#endif

@@ -1,0 +1,19 @@
+{
+  "name": "ads1115",
+  "datasheet": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+  "reference": "SBAS444E, sections 7.4.2, 7.5, 8.1.1 and 8.1.2",
+  "config_register": 1,
+  "result_register": 0,
+  "ready_bit": 15,
+  "config_fields": {
+    "OS": {"lsb": 15, "width": 1, "value": 1},
+    "MUX": {"lsb": 12, "width": 3, "value": 4},
+    "PGA": {"lsb": 9, "width": 3, "value": 2},
+    "MODE": {"lsb": 8, "width": 1, "value": 1},
+    "DR": {"lsb": 5, "width": 3, "value": 4},
+    "COMP_MODE": {"lsb": 4, "width": 1, "value": 0},
+    "COMP_POL": {"lsb": 3, "width": 1, "value": 0},
+    "COMP_LAT": {"lsb": 2, "width": 1, "value": 0},
+    "COMP_QUE": {"lsb": 0, "width": 2, "value": 3}
+  }
+}
