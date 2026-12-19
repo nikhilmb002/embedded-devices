@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## v0.10.0 (2026-12-19)
+
+- Create I2C fault scenarios from recorded traces with simulated NACK,
+  timeout, or I/O errors. Export each scenario as an EI21 file or C fixture.
+- Verify expected errors in the ADS1115 replay demo and reject mismatched
+  or incomplete replay sessions.
+
 ## v0.9.0 (2026-12-19)
 
 - Open two I2C trace captures in a local browser and jump to their first
