@@ -24,8 +24,19 @@ int main(void) {
     CHECK(ads1115_read_config(&adc, &cfg) == EDEV_OK);
     CHECK(cfg == 0x8480);
 
-    /* trigger writes config with OS bit set */
+    /* TI SBAS444E section 8.1.2: AIN0, ±2.048 V, 128 SPS, single shot. */
+    CHECK(ads1115_configure(&adc, ADS1115_MUX_SINGLE_0, ADS1115_PGA_2_048V,
+                            ADS1115_DR_128SPS, ADS1115_MODE_SINGLE) == EDEV_OK);
+    int before_trigger = mock.n_writes;
     CHECK(ads1115_trigger(&adc) == EDEV_OK);
+    CHECK(mock.n_writes == before_trigger + 1);
+    const mock_write_t *trigger = &mock.log[before_trigger];
+    CHECK(trigger->addr == 0x48);
+    CHECK(!trigger->nostop);
+    CHECK(trigger->len == 3);
+    CHECK(trigger->data[0] == 0x01);
+    CHECK(trigger->data[1] == 0xC5);
+    CHECK(trigger->data[2] == 0x83);
 
     /* wait_ready sees OS=1 */
     mock.regs[ADS1115_REG_CONFIG]     = 0x80;
@@ -36,7 +47,12 @@ int main(void) {
     mock.regs[ADS1115_REG_CONVERSION]     = 0x12;
     mock.regs[ADS1115_REG_CONVERSION + 1] = 0x34;
     int16_t raw = 0;
+    int before_read = mock.n_writes;
     CHECK(ads1115_read_raw(&adc, &raw) == EDEV_OK);
+    CHECK(mock.n_writes == before_read + 1);
+    CHECK(mock.log[before_read].nostop);
+    CHECK(mock.log[before_read].len == 1);
+    CHECK(mock.log[before_read].data[0] == 0x00);
     CHECK(raw == 0x1234);
 
     /* read_channel convenience */
