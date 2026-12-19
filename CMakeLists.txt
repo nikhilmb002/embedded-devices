@@ -113,6 +113,10 @@ add_library(edev_ds18b20 STATIC src/drivers/sensor/ds18b20.c)
 target_include_directories(edev_ds18b20 PUBLIC include)
 target_link_libraries(edev_ds18b20 PUBLIC edev_core)
 
+add_library(edev_tmp117 STATIC src/drivers/sensor/tmp117.c)
+target_include_directories(edev_tmp117 PUBLIC include)
+target_link_libraries(edev_tmp117 PUBLIC edev_core)
+
 if(EDEV_BUILD_EXAMPLES AND NOT TARGET ssd1306_demo)
     if(NOT TARGET pico_stdlib)
         message(FATAL_ERROR "Pico examples require an initialized Pico SDK. Build from examples/ssd1306_demo or enable EDEV_BUILD_EXAMPLES in a Pico SDK project.")

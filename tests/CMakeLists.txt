@@ -42,3 +42,7 @@ add_test(NAME onewire COMMAND test_onewire)
 add_executable(test_ds18b20 test_ds18b20.c)
 target_link_libraries(test_ds18b20 edev_mock edev_ds18b20)
 add_test(NAME ds18b20 COMMAND test_ds18b20)
+
+add_executable(test_tmp117 test_tmp117.c)
+target_link_libraries(test_tmp117 edev_mock edev_tmp117)
+add_test(NAME tmp117 COMMAND test_tmp117)

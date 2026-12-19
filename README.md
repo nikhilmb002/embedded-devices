@@ -100,6 +100,7 @@ Chip drivers
 | W25Q32 SPI NOR flash | SPI | experimental (host-tested, tested on Pico 2) |
 | ADS1115 16-bit ADC | I2C | experimental (host-tested, tested on Pico 2) |
 | DS18B20 temperature sensor | 1-Wire | experimental (host-tested, tested on Pico 2) |
+| TMP117 temperature sensor | I2C | experimental (host-tested, Pico 2 hardware verification pending) |
 | Pico hardware I2C backend | I2C | experimental |
 | Pico hardware SPI backend | SPI | experimental |
 | Pico PIO LED backend | 1-wire (PIO) | experimental |
@@ -225,6 +226,7 @@ committed, so users do not need Python.
 - `examples/ds18b20_demo` - periodic temperature readings
 - `docs/wiring/` - pin tables: `pico2_ssd1306.md`, `pico2_mpu6050.md`, `pico2_ws2812.md`, `pico2_w25q32.md`, `pico2_ads1115.md`, `pico2_ds18b20.md`
 - `docs/benchmarks.md` - flush timings at 400 kHz and 1 MHz
+- [TMP117 wiring and first reading](docs/wiring/pico2_tmp117.md)
 
 ## Roadmap
 
