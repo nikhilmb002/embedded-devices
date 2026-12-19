@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.13)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    set(PICO_BOARD pico2 CACHE STRING "Pico board")
+    if(NOT PICO_SDK_PATH)
+        set(PICO_SDK_PATH "$ENV{PICO_SDK_PATH}")
+    endif()
+    if(NOT EXISTS "${PICO_SDK_PATH}/pico_sdk_init.cmake")
+        message(FATAL_ERROR "Set PICO_SDK_PATH to the Pico SDK checkout.")
+    endif()
+    include("${PICO_SDK_PATH}/pico_sdk_init.cmake")
+    project(ssd1306_example C CXX ASM)
+    pico_sdk_init()
+
+    add_executable(ssd1306_demo main.c)
+    add_subdirectory(../.. embedded-devices)
+else()
+    add_executable(ssd1306_demo main.c)
+endif()
+
+target_link_libraries(ssd1306_demo PRIVATE edev_backend_pico edev_ssd1306 edev_gfx)
+pico_add_extra_outputs(ssd1306_demo)
