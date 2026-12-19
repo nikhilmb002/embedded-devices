@@ -14,6 +14,10 @@ def integer(value, maximum, label):
 
 
 def substitutions(spec):
+    if "review" in spec:
+        review = spec["review"]
+        if review["status"] != "reviewed" or review["issues"] != []:
+            raise ValueError("complete the PDF specification review and resolve its issues before generating")
     name = spec["name"]
     if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", name):
         raise ValueError("name must be a lowercase C identifier starting with a letter")
