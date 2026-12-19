@@ -18,8 +18,8 @@ so the same driver code can run on hardware, bit-banged buses, or a PC mock.
   drafts a register operation from a datasheet and generates C from the
   reviewed specification. Host tests cover the TI ADS1115 and NXP LM75B.
 - **Reproduce an I2C session.** The [record and replay guide](docs/i2c-trace.md)
-  shows how to save a driver session, compare it in the browser, and rerun it
-  on a PC.
+  shows how to save and compare driver sessions, simulate a bus error, and
+  replay the resulting scenario on a PC.
 
 ## Features (SSD1306 128x64 OLED over I2C)
 

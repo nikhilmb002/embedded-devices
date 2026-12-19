@@ -90,7 +90,8 @@ static int record(edev_i2c_trace_t *trace, const char *path, int16_t *counts)
     return result;
 }
 
-static int replay(edev_i2c_trace_t *trace, const char *path, int16_t *counts)
+static int replay(edev_i2c_trace_t *trace, const char *path, int16_t *counts,
+                  int *sample_result)
 {
     edev_i2c_bus_t bus;
     edev_i2c_replay_t replay;
@@ -98,31 +99,44 @@ static int replay(edev_i2c_trace_t *trace, const char *path, int16_t *counts)
     if (result == EDEV_OK) result = edev_i2c_replay_init(&bus, &replay, trace);
     if (result != EDEV_OK) return result;
 
-    result = sample(&bus, counts);
+    *sample_result = sample(&bus, counts);
     if (!edev_i2c_replay_finished(&replay)) {
         fprintf(stderr, "Replay stopped at transaction %zu of %zu%s\n",
                 replay.next, trace->count, replay.mismatch ? " (mismatch)" : "");
         return EDEV_ERR_IO;
     }
-    return result;
+    return EDEV_OK;
 }
 
 int main(int argc, char **argv)
 {
-    if (argc != 3 || (strcmp(argv[1], "record") != 0 && strcmp(argv[1], "replay") != 0)) {
-        fprintf(stderr, "Usage: i2c_trace_demo record|replay TRACE_FILE\n");
+    const bool recording = argc == 3 && strcmp(argv[1], "record") == 0;
+    const bool replaying = (argc == 3 || argc == 4) && strcmp(argv[1], "replay") == 0;
+    if (!recording && !replaying) {
+        fprintf(stderr, "Usage: i2c_trace_demo record TRACE_FILE | replay TRACE_FILE [nack|timeout|io]\n");
         return 1;
+    }
+    int expected = EDEV_OK;
+    if (argc == 4) {
+        if (strcmp(argv[3], "nack") == 0) expected = EDEV_ERR_NACK;
+        else if (strcmp(argv[3], "timeout") == 0) expected = EDEV_ERR_TIMEOUT;
+        else if (strcmp(argv[3], "io") == 0) expected = EDEV_ERR_IO;
+        else {
+            fprintf(stderr, "Expected error must be nack, timeout, or io\n");
+            return 1;
+        }
     }
 
     edev_i2c_trace_entry_t entries[16];
     uint8_t payload[64];
     edev_i2c_trace_t trace;
     int16_t counts = 0;
+    int sample_result = EDEV_OK;
     int result = edev_i2c_trace_init(&trace, entries, 16, payload, sizeof payload);
     if (result == EDEV_OK) {
-        result = strcmp(argv[1], "record") == 0
+        result = recording
                  ? record(&trace, argv[2], &counts)
-                 : replay(&trace, argv[2], &counts);
+                 : replay(&trace, argv[2], &counts, &sample_result);
     }
 
     if (result != EDEV_OK) {
@@ -130,7 +144,16 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    printf("%s: %zu transactions, ADS1115 AIN0 = %d counts\n",
-           argv[1], trace.count, (int)counts);
+    if (sample_result != expected) {
+        fprintf(stderr, "ADS1115 returned %d, expected %d\n", sample_result, expected);
+        return 1;
+    }
+    if (expected != EDEV_OK) {
+        printf("replay: %zu transactions, ADS1115 returned expected %s (%d)\n",
+               trace.count, argv[3], expected);
+    } else {
+        printf("%s: %zu transactions, ADS1115 AIN0 = %d counts\n",
+               argv[1], trace.count, (int)counts);
+    }
     return 0;
 }

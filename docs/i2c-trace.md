@@ -60,6 +60,36 @@ Use the name in the downloaded header for your own capture. After decoding,
 initialize the replay bus with `edev_i2c_replay_init`, run the driver operation,
 and check both the expected driver result and `edev_i2c_replay_finished`.
 
+## Reproduce a bus failure
+
+Select a successful transaction from the reference capture and open
+**Simulate a bus error**. Choose NACK, Timeout, or I/O error. **End the
+scenario** keeps the trace up to and including that transaction. Use this
+when the driver should return an error immediately. **Keep later transactions**
+is useful when the application continues with the same remaining transfers.
+A driver that changes its transfer sequence after a fault needs a matching
+fixture for that path.
+
+The viewer creates a separate **Fault scenario** and compares it with the
+reference. It preserves the original files and any comparison trace you
+already opened. Export the scenario as an `.ei2` file for the host demo
+or a C fixture for your own tests.
+
+To try an ADS1115 timeout, load the built-in example, select reference
+transaction **5**, choose **Timeout**, and end the scenario there. Click
+**Export EI21** and place the exported file in your build directory. Then
+verify the handwritten driver returns the expected error:
+
+```sh
+build-host/examples/i2c_trace_demo/i2c_trace_demo replay build-host/ads1115-reference-t5-timeout.ei2 timeout
+```
+
+Expect five consumed transactions and error `-2`. The demo also accepts
+`nack` or `io` as the expected error. An incomplete replay or a mismatched
+transfer fails the command even when the mismatch returns the same error
+code as the simulated fault. These scenarios exercise the software’s
+response to a bus result. They do not alter a physical bus or device.
+
 ## Capture on a board
 
 Link `edev_i2c_trace` and include `edev/trace/i2c_trace.h`. Initialize your

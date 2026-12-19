@@ -17,7 +17,7 @@
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--text); font-size: 15px; }
 a { color: var(--teal); text-underline-offset: .24em; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button {
     border: 1px solid var(--line);
     border-radius: 7px;
@@ -53,7 +53,7 @@ h1 { margin: 0; font-size: clamp(2.35rem, 6vw, 3.9rem); line-height: 1.05; lette
 .primary:hover:not(:disabled) { background: #a0f2e5; }
 
 .inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 1.5rem; }
-.input-card, .difference, .transactions {
+.input-card, .difference, .transactions, .fault-editor {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 11px;
@@ -74,6 +74,29 @@ input::file-selector-button:hover { border-color: var(--teal); }
 .file-info { display: flex; min-height: 1.65rem; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .55rem; }
 .file-info span { min-width: 0; overflow-wrap: anywhere; color: var(--muted); font-size: .84rem; }
 .small { font-size: .76rem; padding: .28rem .55rem; }
+
+.fault-editor { margin-bottom: 1.5rem; padding: .9rem 1.15rem; }
+.fault-editor summary { cursor: pointer; font-weight: 650; }
+.fault-editor form { margin-top: 1rem; }
+.fault-controls {
+    display: grid;
+    grid-template-columns: minmax(9rem, .75fr) 1fr 1.25fr auto;
+    align-items: end;
+    gap: .8rem;
+}
+.fault-controls label { display: grid; gap: .3rem; font-size: .84rem; }
+.fault-controls input, .fault-controls select {
+    width: 100%;
+    min-height: 2.6rem;
+    padding: .45rem .65rem;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--text);
+}
+.fault-help, .fault-status { margin: .75rem 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.fault-status { color: var(--amber); }
+#fault-clear { margin-top: .6rem; }
 
 .notice {
     padding: .85rem 1rem;
@@ -101,9 +124,14 @@ h2 { margin: 0; font-size: 1.1rem; font-weight: 700; }
 .section-head { padding: 1.15rem; }
 .section-head > div:first-child { min-width: 0; }
 .view-actions, .switch, .page-controls > div { display: flex; gap: .5rem; }
+.view-actions { flex-wrap: wrap; }
 .switch { gap: 0; }
-.switch button:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-.switch button:last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.switch button { border-radius: 0; }
+.switch button + button { margin-left: -1px; }
+.switch button:first-child { border-radius: 7px 0 0 7px; }
+.switch button:last-child, .switch:has(#show-scenario[hidden]) #show-comparison {
+    border-radius: 0 7px 7px 0;
+}
 .switch button[aria-pressed=true] { background: #20403d; border-color: #52887f; color: var(--teal); }
 .table-wrap { overflow: auto; }
 table { width: 100%; min-width: 710px; border-collapse: collapse; text-align: left; font-size: .88rem; }
@@ -115,6 +143,15 @@ tbody tr:hover { background: #20313e; }
 td.payload { white-space: normal; min-width: 12rem; overflow-wrap: anywhere; }
 td.register { color: #e1e9f1; }
 .row-num, .bus-end { color: var(--muted); }
+.row-fault {
+    padding: 0 .12rem;
+    border-color: transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
 .read { color: var(--teal); }
 .write { color: var(--blue); }
 .ok { color: var(--teal); }
@@ -127,11 +164,15 @@ footer a { margin-left: .45rem; }
 
 @media (max-width: 850px) {
     .section-head { align-items: flex-start; flex-direction: column; }
+    .fault-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
     .container { width: calc(100% - 2rem); }
     .hero { align-items: flex-start; flex-direction: column; }
     .inputs { grid-template-columns: 1fr; }
     .difference-main { align-items: flex-start; flex-direction: column; }
-    .view-actions { flex-wrap: wrap; }
+}
+@media (max-width: 420px) {
+    .fault-controls { grid-template-columns: 1fr; }
+    .switch button { padding-inline: .55rem; }
 }
