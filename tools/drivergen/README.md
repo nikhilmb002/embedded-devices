@@ -1,12 +1,93 @@
-# I2C ADC driver generator
+# I2C driver generator
 
-This prototype generates a single-shot reader for an ADC with a 16-bit,
-big-endian configuration register, an active-high ready bit, and a 16-bit
-signed conversion register. The [ADS1115 specification](ads1115.json) selects
-AIN0, a ±2.048 V range, and 128 samples per second. Edit it against the
-[ADS1115 reference](../../docs/ads1115-reference.md) before regenerating.
+The generic workflow produces portable C for a reviewed register-based I2C
+operation. Start with a device datasheet and describe the operation you want.
+The same extraction instructions and C generator work across manufacturers.
 
-## Import the TI datasheet
+## Extract a draft from a PDF
+
+Install Python 3.9 or later and `pdftotext` (`poppler-utils` on Ubuntu and
+Debian). Download a text-based datasheet and identify the PDF pages that cover
+the device address, register, bus transaction, and output units. Use page
+numbers shown in the PDF viewer, counting the first page as 1.
+
+For example, download the [NXP LM75B datasheet](https://www.nxp.com/docs/en/data-sheet/LM75B.pdf)
+and run this command from the repository root. Replace `/path/to/LM75B.pdf`
+with the file you downloaded.
+
+```sh
+mkdir -p build-host
+python3 -B tools/drivergen/extract_i2c.py /path/to/LM75B.pdf build-host/lm75b-prompt.txt \
+  --name lm75b \
+  --operation "Read temperature in degC at 0x48 after the first reading is discarded" \
+  --pages 7-9,13,15 --prompt-only
+```
+
+Give the prompt to a model of your choice and save its JSON response as
+`build-host/lm75b-response.json`. Then import the response for review.
+
+```sh
+python3 -B tools/drivergen/extract_i2c.py /path/to/LM75B.pdf build-host/lm75b-draft.json \
+  --name lm75b \
+  --operation "Read temperature in degC at 0x48 after the first reading is discarded" \
+  --pages 7-9,13,15 --response build-host/lm75b-response.json
+```
+
+You can also combine extraction and import by replacing `--response ...`
+with `--extractor COMMAND [ARGS...]` as the last option. The command receives
+the prompt on standard input and must return a single JSON object on standard
+output. For a local [Ollama model](https://docs.ollama.com/), the option is
+`--extractor ollama run YOUR_MODEL --format json --hidethinking --nowordwrap`.
+Model output quality varies. Use a model that can follow the required format
+and read the selected pages together. With a hosted model, use only documents
+you are allowed to share with that service.
+
+## Review, generate, and test
+
+Review the values and citations against the PDF, resolve `review.issues`,
+and check any startup assumptions under `notes`. Save a reviewed copy with
+`review.status` set to `"reviewed"` and `review.issues` set to `[]`.
+The generator requires the reviewed status and validates the operation before
+writing C. An independent bus transaction test is still needed to check its
+behavior.
+
+```sh
+python3 -B tools/drivergen/generate.py build-host/lm75b-reviewed.json build-host/generic
+```
+
+The `edev-i2c-v1` format supports a 7-bit device address, optional byte writes
+and bounded register polls, and one final register read. Reads use a one-byte
+pointer and a repeated start. Register values may be 1–4 bytes, big- or
+little-endian, and the result may be a signed or unsigned bit field. The C
+interface returns raw counts in an `int64_t` and supplies a scale function
+and a default-address macro. The application selects the bus backend and
+supplies the device handle. Callers using polling on hardware must install
+the platform delay hook.
+
+The checked examples are the [TI ADS1115](specs/ads1115.json) single-shot
+conversion and the [NXP LM75B](specs/lm75b.json) temperature read. Generate
+both into the same output directory and run the independent host test:
+
+```sh
+python3 -B tools/drivergen/generate.py tools/drivergen/specs/ads1115.json build-host/generic
+python3 -B tools/drivergen/generate.py tools/drivergen/specs/lm75b.json build-host/generic
+cc -std=c99 -Wall -Wextra -Werror -Iinclude -Itests -Ibuild-host/generic \
+  tools/drivergen/test_i2c_reader.c build-host/generic/edev_generated_ads1115.c \
+  build-host/generic/edev_generated_lm75b.c src/bus/i2c_dev.c src/bus/edev_delay.c \
+  -o build-host/generic/test_i2c_reader
+build-host/generic/test_i2c_reader
+```
+
+This version covers text-based PDFs and the register operations above.
+Protocols with different read framing, multi-byte register pointers, or
+custom read sequences require extensions to the specification.
+
+## ADS1115-specific workflow
+
+The original deterministic importer and its [ADS1115 specification](ads1115.json)
+remain available. They select AIN0, a ±2.048 V range, and 128 samples per second.
+See the [ADS1115 reference](../../docs/ads1115-reference.md) for the expected
+transactions.
 
 Install `pdftotext` (`poppler-utils` on Ubuntu and Debian) and download the
 [TI ADS1115 datasheet](https://www.ti.com/lit/ds/symlink/ads1115.pdf). The importer
@@ -27,7 +108,7 @@ copy with `review.status` set to `"reviewed"` and `review.issues` set to `[]`.
 python3 tools/drivergen/generate.py build-host/ads1115-reviewed.json build-host/generated
 ```
 
-## Generate from the included specification
+### Generate from the included ADS1115 specification
 
 If you already have a reviewed specification, you can run the generator
 directly. The repository includes one for the same ADS1115 configuration.
@@ -36,7 +117,7 @@ directly. The repository includes one for the same ADS1115 configuration.
 python3 tools/drivergen/generate.py tools/drivergen/ads1115.json build-host/generated
 ```
 
-## Verify the generated code
+### Verify the ADS1115-specific output
 
 Compile and run the independent transaction check for the configuration above.
 
@@ -52,7 +133,3 @@ linked to `edev_backend_pico`. Initialize an `edev_i2c_dev_t` at address `0x48`
 on the Pico I2C bus, set the `edev` delay hook to `sleep_ms`, and call
 `edev_generated_ads1115_read(&dev, 100, &raw)`. Use the same wiring and
 hardware checks as for the handwritten driver.
-
-The PDF importer is specific to the ADS1115 and this single-shot
-configuration. Scanned PDFs and other device or document layouts require a
-separate extraction workflow.

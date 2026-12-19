@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Import the TI ADS1115 datasheet into a reviewable driver specification.
+- Add a vendor-independent I2C extraction workflow and generated readers
+  checked against TI ADS1115 and NXP LM75B transactions.
 
 ## v0.7.0 (2026-12-09)
 - 1-Wire bus layer (`bus_onewire`, `onewire_dev`), Pico GPIO backend and host mock

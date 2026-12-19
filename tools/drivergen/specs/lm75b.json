@@ -1,0 +1,13 @@
+{
+  "format": "edev-i2c-v1",
+  "name": "lm75b",
+  "address": {"value": 72, "pages": [7]},
+  "steps": [
+    {"kind": "read", "register": 0, "width": 2, "byte_order": "big", "lsb": 5, "bits": 11, "signed": true, "pages": [7, 9, 15]}
+  ],
+  "scale": {"numerator": 1, "denominator": 8, "unit": "degC", "pages": [9]},
+  "notes": [
+    {"text": "A2, A1 and A0 are tied to GND. Use the factory normal operating mode. The application must discard the first temperature reading after power-up.", "pages": [7, 8]}
+  ],
+  "review": {"status": "reviewed", "issues": []}
+}

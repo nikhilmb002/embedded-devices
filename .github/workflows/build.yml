@@ -20,11 +20,21 @@ jobs:
       - name: Test generated driver
         run: |
           python3 -B tools/drivergen/test_import_ads1115.py
+          python3 -B tools/drivergen/test_i2c_spec.py
           python3 tools/drivergen/generate.py tools/drivergen/ads1115.json build-host/generated
           cc -std=c99 -Wall -Wextra -Werror -Iinclude -Itests -Ibuild-host/generated \
             tools/drivergen/test_reader.c build-host/generated/edev_generated_ads1115.c \
             src/bus/i2c_dev.c src/bus/edev_delay.c -o build-host/generated/test_reader
           build-host/generated/test_reader
+      - name: Test generic I2C drivers
+        run: |
+          python3 -B tools/drivergen/generate.py tools/drivergen/specs/ads1115.json build-host/generic
+          python3 -B tools/drivergen/generate.py tools/drivergen/specs/lm75b.json build-host/generic
+          cc -std=c99 -Wall -Wextra -Werror -Iinclude -Itests -Ibuild-host/generic \
+            tools/drivergen/test_i2c_reader.c build-host/generic/edev_generated_ads1115.c \
+            build-host/generic/edev_generated_lm75b.c src/bus/i2c_dev.c src/bus/edev_delay.c \
+            -o build-host/generic/test_i2c_reader
+          build-host/generic/test_i2c_reader
 
   pico2-demo:
     runs-on: ubuntu-latest
