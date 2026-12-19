@@ -6,6 +6,15 @@ Portable embedded device drivers (I2C, SPI, 1-Wire and single-wire LEDs; CAN
 planned) with swappable hardware backends. Drivers never include MCU headers,
 so the same driver code can run on hardware, bit-banged buses, or a PC mock.
 
+## Get started
+
+- **Run on Pico 2.** Build and flash the [SSD1306 OLED demo](examples/ssd1306_demo/README.md).
+  It cycles through shapes, text, icons, scrolling, and partial screen updates.
+- **Run without hardware.** Follow the [host test commands](#testing) to test
+  the drivers against simulated buses.
+- **Use in your firmware.** See the [Pico SDK integration](#quick-start-pico-sdk-project)
+  to select and link the drivers you need.
+
 ## Features (SSD1306 128x64 OLED over I2C)
 
 - Framebuffer driver: init, clear, set_pixel, flush
@@ -97,9 +106,13 @@ Chip drivers
 | Pico GPIO 1-Wire backend | 1-Wire | experimental |
 | Host mock backends (I2C, SPI, LED, 1-Wire) | none | experimental |
 
+CI runs the host test suite and builds the SSD1306 demo for Pico 2. The
+firmware build does not run on a physical board in CI. The status table records
+hardware testing separately.
+
 ## Quick start (Pico SDK project)
 
-```powershell
+```sh
 git submodule add https://github.com/nikhilmb002/embedded-devices.git external/embedded-devices
 ```
 
@@ -109,12 +122,12 @@ In `CMakeLists.txt`, after `pico_sdk_init()`:
 add_subdirectory(external/embedded-devices)
 
 target_link_libraries(my_app
-    pico_stdlib edev_core edev_backend_pico edev_backend_pico_led edev_backend_pico_spi
-    edev_backend_pico_onewire edev_ssd1306 edev_gfx edev_mpu6050 edev_fusion
-    edev_ws2812 edev_w25q32 edev_ads1115 edev_ds18b20)
+    edev_backend_pico edev_ssd1306 edev_gfx)
 ```
 
-Link only the libraries you use.
+This links the OLED example. Add `edev_mpu6050` to use the IMU snippet below,
+`edev_backend_pico_led` and `edev_ws2812` for the LED snippet, or
+`edev_backend_pico_onewire` and `edev_ds18b20` for the temperature snippet.
 
 In your code (I2C devices):
 
@@ -189,7 +202,7 @@ The DS18B20 data line needs a 4.7 kOhm pull-up to 3V3.
 
 Drivers are tested on the PC against mock buses, with no hardware attached:
 
-```powershell
+```sh
 cmake -S . -B build-host -G Ninja -DEDEV_BUILD_TESTS=ON
 cmake --build build-host
 ctest --test-dir build-host --output-on-failure
@@ -219,4 +232,4 @@ Bit-bang I2C, SPI, CAN (MCP2515).
 
 ## License
 
-MIT
+[MIT](LICENSE)
