@@ -50,8 +50,6 @@ jobs:
 
   pico2-demo:
     runs-on: ubuntu-latest
-    env:
-      PICOTOOL_FETCH_FROM_GIT_PATH: ${{ runner.temp }}/picotool
     steps:
       - uses: actions/checkout@v4
       - name: Install tools
@@ -59,7 +57,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build gcc g++ gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib
       - name: Get Pico SDK
-        run: git clone --depth 1 --branch 2.3.1 --recurse-submodules https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+        run: |
+          git clone --depth 1 --branch 2.3.1 --recurse-submodules https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          printf 'PICOTOOL_FETCH_FROM_GIT_PATH=%s/picotool\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Configure
         run: cmake -S examples/ssd1306_demo -B build-pico -G Ninja -DPICO_BOARD=pico2 -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk"
       - name: Build
