@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Import the TI ADS1115 datasheet into a reviewable driver specification.
+
 ## v0.7.0 (2026-12-09)
 - 1-Wire bus layer (`bus_onewire`, `onewire_dev`), Pico GPIO backend and host mock
 - DS18B20 temperature sensor driver: ROM read, multi-drop search, scratchpad, 9-12 bit resolution, alarms, power-supply detection, parasite-power conversion

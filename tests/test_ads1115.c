@@ -24,7 +24,7 @@ int main(void) {
     CHECK(ads1115_read_config(&adc, &cfg) == EDEV_OK);
     CHECK(cfg == 0x8480);
 
-    /* TI SBAS444E section 8.1.2: AIN0, ±2.048 V, 128 SPS, single shot. */
+    /* TI SBAS444E section 8.1.3: AIN0, ±2.048 V, 128 SPS, single shot. */
     CHECK(ads1115_configure(&adc, ADS1115_MUX_SINGLE_0, ADS1115_PGA_2_048V,
                             ADS1115_DR_128SPS, ADS1115_MODE_SINGLE) == EDEV_OK);
     int before_trigger = mock.n_writes;

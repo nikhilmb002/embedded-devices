@@ -2,8 +2,8 @@
 
 This example reads AIN0 in single-shot mode at 128 samples per second using the
 ±2.048 V range. The [TI ADS111x datasheet, SBAS444E](https://www.ti.com/lit/ds/symlink/ads1115.pdf)
-covers address selection and transactions in section 7.5 and the two registers
-used below in sections 8.1.1 and 8.1.2.
+covers address selection and transactions in section 7.5. Sections 8.1.1
+through 8.1.3 cover the address pointer, conversion, and configuration registers.
 
 | Operation at address `0x48` | Expected bus data |
 |---|---|

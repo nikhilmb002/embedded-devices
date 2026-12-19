@@ -1,7 +1,7 @@
 {
   "name": "ads1115",
   "datasheet": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
-  "reference": "SBAS444E, sections 7.4.2, 7.5, 8.1.1 and 8.1.2",
+  "reference": "SBAS444E, sections 7.4.2, 7.5 and 8.1.1 through 8.1.3",
   "config_register": 1,
   "result_register": 0,
   "ready_bit": 15,

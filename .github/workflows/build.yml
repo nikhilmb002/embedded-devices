@@ -19,6 +19,7 @@ jobs:
         run: ctest --test-dir build-host --output-on-failure
       - name: Test generated driver
         run: |
+          python3 -B tools/drivergen/test_import_ads1115.py
           python3 tools/drivergen/generate.py tools/drivergen/ads1115.json build-host/generated
           cc -std=c99 -Wall -Wextra -Werror -Iinclude -Itests -Ibuild-host/generated \
             tools/drivergen/test_reader.c build-host/generated/edev_generated_ads1115.c \
