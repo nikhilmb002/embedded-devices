@@ -14,9 +14,9 @@ so the same driver code can run on hardware, bit-banged buses, or a PC mock.
   the drivers against simulated buses.
 - **Use in your firmware.** See the [Pico SDK integration](#quick-start-pico-sdk-project)
   to select and link the drivers you need.
-- **Try driver generation.** The [I2C ADC prototype](tools/drivergen/README.md)
-  drafts an ADS1115 specification from the TI PDF, then generates C from the
-  reviewed specification and checks its bus transactions on a PC.
+- **Try driver generation.** The [I2C workflow](tools/drivergen/README.md)
+  drafts a register operation from a datasheet and generates C from the
+  reviewed specification. Host tests cover the TI ADS1115 and NXP LM75B.
 
 ## Features (SSD1306 128x64 OLED over I2C)
 

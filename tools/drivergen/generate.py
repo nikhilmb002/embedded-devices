@@ -1,4 +1,4 @@
-"""Generate a single-shot reader for a big-endian, 16-bit I2C ADC."""
+"""Generate a portable C reader for a reviewed I2C specification."""
 
 import argparse
 import json
@@ -6,11 +6,7 @@ import re
 from pathlib import Path
 from string import Template
 
-
-def integer(value, maximum, label):
-    if type(value) is not int or not 0 <= value <= maximum:
-        raise ValueError(f"{label} must be an integer between 0 and {maximum}")
-    return value
+from i2c_spec import FORMAT, integer, render
 
 
 def substitutions(spec):
@@ -59,15 +55,22 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     try:
-        values = substitutions(json.loads(args.spec.read_text(encoding="utf-8")))
-        template_dir = Path(__file__).resolve().parent
-        generated = {}
-        for extension in ("c", "h"):
-            template = (template_dir / f"reader.{extension}.in").read_text(encoding="utf-8")
-            generated[extension] = Template(template).substitute(values)
+        spec = json.loads(args.spec.read_text(encoding="utf-8"))
+        if spec.get("format") == FORMAT:
+            name, generated = render(spec)
+        elif "format" in spec:
+            raise ValueError(f"unsupported format {spec['format']!r}")
+        else:
+            values = substitutions(spec)
+            name = values["name"]
+            template_dir = Path(__file__).resolve().parent
+            generated = {}
+            for extension in ("c", "h"):
+                template = (template_dir / f"reader.{extension}.in").read_text(encoding="utf-8")
+                generated[extension] = Template(template).substitute(values)
         args.output.mkdir(parents=True, exist_ok=True)
         for extension, output in generated.items():
-            (args.output / f"{values['name']}.{extension}").write_text(output, encoding="utf-8")
+            (args.output / f"{name}.{extension}").write_text(output, encoding="utf-8")
     except (AttributeError, KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(1, f"drivergen: {error}\n")
 

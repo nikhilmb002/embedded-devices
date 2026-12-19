@@ -1,0 +1,15 @@
+{
+  "format": "edev-i2c-v1",
+  "name": "ads1115",
+  "address": {"value": 72, "pages": [20]},
+  "steps": [
+    {"kind": "write", "bytes": [1, 197, 131], "pages": [21, 25, 26]},
+    {"kind": "poll", "register": 1, "width": 2, "byte_order": "big", "mask": 32768, "equals": 32768, "pages": [21, 25]},
+    {"kind": "read", "register": 0, "width": 2, "byte_order": "big", "lsb": 0, "bits": 16, "signed": true, "pages": [21, 24]}
+  ],
+  "scale": {"numerator": 1, "denominator": 16000, "unit": "V", "pages": [15]},
+  "notes": [
+    {"text": "ADDR is tied to GND. This operation selects AIN0, the ±2.048 V range, 128 SPS and single-shot mode with the comparator disabled.", "pages": [20, 25, 26]}
+  ],
+  "review": {"status": "reviewed", "issues": []}
+}
