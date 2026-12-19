@@ -2,6 +2,10 @@
   "format": "edev-i2c-v1",
   "name": "ads1115",
   "address": {"value": 72, "pages": [20]},
+  "registers": [
+    {"address": 0, "name": "Conversion", "pages": [24]},
+    {"address": 1, "name": "Config", "pages": [25]}
+  ],
   "steps": [
     {"kind": "write", "bytes": [1, 197, 131], "pages": [21, 25, 26]},
     {"kind": "poll", "register": 1, "width": 2, "byte_order": "big", "mask": 32768, "equals": 32768, "pages": [21, 25]},

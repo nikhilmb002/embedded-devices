@@ -23,6 +23,43 @@ The replay command opens the file and runs the same handwritten ADS1115
 driver calls. A session from a Pico running those calls can replace the
 simulated recording.
 
+## Inspect and compare captures
+
+Open [the I²C Trace Viewer](../tools/trace-viewer/index.html) in a modern web
+browser. It processes files on the computer where the browser runs. Use
+**Load ADS1115 example** to try a pair of simulated captures, or load your
+own `.ei2` files as the reference and comparison.
+
+For register labels, load a reviewed `edev-i2c-v1` spec such as
+[ADS1115](../tools/drivergen/specs/ads1115.json) or
+[LM75B](../tools/drivergen/specs/lm75b.json). The optional `registers` list
+gives the register pointer, datasheet name, and PDF pages. The spec's I2C
+address should match the address used in the capture. Read rows inherit a
+label from a successful, one-byte pointer write immediately before the
+read with no STOP between them. Hover over a register label to see its
+address and page citations.
+
+The comparison shows the first difference in transaction order, including
+read data and returned errors. A change in a live sensor reading can be a
+valid difference. The tool compares exact bytes and does not use timestamps.
+
+To preserve a reproducible session, select its **Reference** or **Comparison**
+view and use **Export C fixture**. Include the downloaded header in a host
+test, then initialize trace storage and decode the byte array:
+
+```c
+#include "edev_ads1115_reference_trace.h"
+#include "edev/trace/i2c_trace.h"
+
+/* trace is initialized with edev_i2c_trace_init and caller-owned storage. */
+int result = edev_i2c_trace_decode(&trace, edev_ads1115_reference_trace,
+                                   sizeof edev_ads1115_reference_trace);
+```
+
+Use the name in the downloaded header for your own capture. After decoding,
+initialize the replay bus with `edev_i2c_replay_init`, run the driver operation,
+and check both the expected driver result and `edev_i2c_replay_finished`.
+
 ## Capture on a board
 
 Link `edev_i2c_trace` and include `edev/trace/i2c_trace.h`. Initialize your

@@ -2,6 +2,9 @@
   "format": "edev-i2c-v1",
   "name": "lm75b",
   "address": {"value": 72, "pages": [7]},
+  "registers": [
+    {"address": 0, "name": "Temperature", "pages": [9]}
+  ],
   "steps": [
     {"kind": "read", "register": 0, "width": 2, "byte_order": "big", "lsb": 5, "bits": 11, "signed": true, "pages": [7, 9, 15]}
   ],
