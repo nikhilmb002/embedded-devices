@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## v0.11.0 (2026-12-19)
+
+- Build Pico 2 firmware that captures an ADS1115 conversion over USB and
+  publishes its UF2 through CI.
+- Save EI21 captures from a serial port or log and replay them with the host
+  demo. The Pico and host examples share the same sampling routine.
+
 ## v0.10.0 (2026-12-19)
 
 - Create I2C fault scenarios from recorded traces with simulated NACK,
