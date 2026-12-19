@@ -46,3 +46,7 @@ add_test(NAME ds18b20 COMMAND test_ds18b20)
 add_executable(test_tmp117 test_tmp117.c)
 target_link_libraries(test_tmp117 edev_mock edev_tmp117)
 add_test(NAME tmp117 COMMAND test_tmp117)
+
+add_executable(test_i2c_trace test_i2c_trace.c)
+target_link_libraries(test_i2c_trace edev_i2c_trace)
+add_test(NAME i2c_trace COMMAND test_i2c_trace)

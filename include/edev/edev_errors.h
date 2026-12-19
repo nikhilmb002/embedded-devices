@@ -9,5 +9,6 @@
 #define EDEV_ERR_INVAL     -3   /* bad argument (NULL, wrong length) */
 #define EDEV_ERR_IO        -4   /* other bus or hardware failure */
 #define EDEV_ERR_NOSUPPORT -5   /* backend does not implement this operation */
+#define EDEV_ERR_NOSPACE   -6   /* caller-provided storage is too small */
 
 #endif /* EDEV_ERRORS_H */

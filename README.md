@@ -17,6 +17,8 @@ so the same driver code can run on hardware, bit-banged buses, or a PC mock.
 - **Try driver generation.** The [I2C workflow](tools/drivergen/README.md)
   drafts a register operation from a datasheet and generates C from the
   reviewed specification. Host tests cover the TI ADS1115 and NXP LM75B.
+- **Reproduce an I2C session.** The [record and replay guide](docs/i2c-trace.md)
+  shows how to save a driver session and rerun it on a PC.
 
 ## Features (SSD1306 128x64 OLED over I2C)
 

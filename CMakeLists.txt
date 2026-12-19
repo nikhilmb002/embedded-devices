@@ -18,6 +18,9 @@ add_library(edev_core STATIC
 )
 target_include_directories(edev_core PUBLIC include)
 
+add_library(edev_i2c_trace STATIC src/trace/i2c_trace.c)
+target_link_libraries(edev_i2c_trace PUBLIC edev_core)
+
 # ---- Pico hardware backends: only when the Pico SDK is present ----
 if(TARGET pico_stdlib)
     add_library(edev_backend_pico STATIC
@@ -127,5 +130,6 @@ endif()
 if(EDEV_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
+    add_subdirectory(examples/i2c_trace_demo)
 endif()
 
