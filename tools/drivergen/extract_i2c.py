@@ -73,6 +73,10 @@ Required JSON keys and shapes:
   operation in review.issues.
 - "review": {{"status":"draft","issues":[unresolved details as strings]}}
 
+Optional "registers": [{{"address":integer register pointer,"name":"datasheet name","pages":[...]}}].
+This labels transactions in the trace viewer. Include only names supported
+by a supplied page. The address here is a register pointer, not an I2C target.
+
 --- START DATASHEET TEXT ---
 {reference}
 --- END DATASHEET TEXT ---

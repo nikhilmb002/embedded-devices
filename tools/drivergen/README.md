@@ -64,6 +64,11 @@ and a default-address macro. The application selects the bus backend and
 supplies the device handle. Callers using polling on hardware must install
 the platform delay hook.
 
+Specifications can add a `registers` list for the
+[trace viewer](../../docs/i2c-trace.md#inspect-and-compare-captures). Each
+entry gives a one-byte register pointer in `address`, a datasheet `name`,
+and 1-based PDF `pages`. These labels do not change the generated C.
+
 The checked examples are the [TI ADS1115](specs/ads1115.json) single-shot
 conversion and the [NXP LM75B](specs/lm75b.json) temperature read. Generate
 both into the same output directory and run the independent host test:

@@ -35,6 +35,13 @@ jobs:
             build-host/generic/edev_generated_lm75b.c src/bus/i2c_dev.c src/bus/edev_delay.c \
             -o build-host/generic/test_i2c_reader
           build-host/generic/test_i2c_reader
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test trace viewer
+        env:
+          EDEV_TRACE_CAPTURE: build-host/examples/i2c_trace_demo/ads1115.ei2
+        run: node --test tools/trace-viewer/test_trace.cjs
 
   pico2-demo:
     runs-on: ubuntu-latest

@@ -30,7 +30,10 @@ def validate_pages(pages, label, allowed_pages=None):
 
 
 def validate_spec(spec, allowed_pages=None):
-    validate_fields(spec, ("format", "name", "address", "steps", "scale", "notes", "review"), "specification")
+    fields = ("format", "name", "address", "steps", "scale", "notes", "review")
+    if isinstance(spec, dict) and "registers" in spec:
+        fields += ("registers",)
+    validate_fields(spec, fields, "specification")
     if spec["format"] != FORMAT:
         raise ValueError(f"expected format {FORMAT}")
     name = spec["name"]
@@ -41,6 +44,8 @@ def validate_spec(spec, allowed_pages=None):
     validate_fields(address, ("value", "pages"), "address")
     integer(address["value"], 0x77, "I2C address", 0x08)
     validate_pages(address["pages"], "address", allowed_pages)
+    if "registers" in spec:
+        validate_registers(spec["registers"], allowed_pages)
 
     steps = spec["steps"]
     if not isinstance(steps, list) or not 1 <= len(steps) <= MAX_STEPS:
@@ -72,6 +77,22 @@ def validate_spec(spec, allowed_pages=None):
         not isinstance(issue, str) or not issue.strip() for issue in review["issues"]
     ):
         raise ValueError("review issues must be a list of nonempty strings")
+
+
+def validate_registers(registers, allowed_pages):
+    if not isinstance(registers, list) or len(registers) > 256:
+        raise ValueError("registers must be a list of at most 256 register names")
+    used = set()
+    for register in registers:
+        validate_fields(register, ("address", "name", "pages"), "register name")
+        address = integer(register["address"], 255, "register address")
+        if address in used:
+            raise ValueError(f"register address {address} has more than one name")
+        name = register["name"]
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 _./()-]{0,63}", name):
+            raise ValueError("register name must be a short label from the datasheet")
+        validate_pages(register["pages"], "register name", allowed_pages)
+        used.add(address)
 
 
 def validate_step(step, index, final, allowed_pages):

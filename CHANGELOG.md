@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## v0.9.0 (2026-12-19)
+
+- Open two I2C trace captures in a local browser and jump to their first
+  differing transaction.
+- Label transfers using named registers and PDF citations from reviewed
+  device specifications.
+- Export a capture as a C fixture for replay and regression tests.
+
 ## v0.8.0 (2026-12-19)
 
 - Record, export, and replay I2C bus sessions. Includes a host ADS1115

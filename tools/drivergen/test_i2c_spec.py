@@ -39,6 +39,15 @@ class GenericI2CTest(unittest.TestCase):
         spec = review_draft(response, "lm75b", (7, 8, 9))
         self.assertIn("outside the supplied pages", spec["review"]["issues"][0])
 
+    def test_register_names_are_optional_metadata_and_require_unique_addresses(self):
+        spec = json.loads((SPECS / "ads1115.json").read_text(encoding="utf-8"))
+        with_names = render(spec)
+        registers = spec.pop("registers")
+        self.assertEqual(render(spec), with_names)
+        spec["registers"] = [registers[0], registers[0]]
+        with self.assertRaisesRegex(ValueError, "more than one name"):
+            render(spec)
+
     def test_unresolved_or_invalid_cannot_generate(self):
         response = (SPECS / "ads1115.json").read_text(encoding="utf-8")
         spec = json.loads(response)

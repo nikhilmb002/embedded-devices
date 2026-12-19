@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>I²C Trace Viewer · Embedded Devices</title>
+    <link rel="stylesheet" href="viewer.css">
+    <script defer src="trace.js"></script>
+    <script defer src="viewer.js"></script>
+</head>
+<body>
+    <header class="banner">
+        <div class="container hero">
+            <div>
+                <p class="project">embedded-devices</p>
+                <h1>I²C Trace Viewer</h1>
+                <p>Inspect captures, compare runs, and export a trace for replay in your tests.</p>
+            </div>
+            <button type="button" id="load-demo" class="primary">Load ADS1115 example</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="inputs" aria-label="Trace and register specification files">
+            <div class="input-card">
+                <label for="reference-input">Reference trace</label>
+                <input type="file" id="reference-input" accept=".ei2,application/octet-stream" aria-describedby="reference-file">
+                <div class="file-info"><span id="reference-file">Choose an EI21 capture</span><button type="button" id="reference-clear" class="small" hidden>Clear</button></div>
+            </div>
+            <div class="input-card">
+                <label for="comparison-input">Comparison trace</label>
+                <input type="file" id="comparison-input" accept=".ei2,application/octet-stream" aria-describedby="comparison-file">
+                <div class="file-info"><span id="comparison-file">Optional second capture</span><button type="button" id="comparison-clear" class="small" hidden>Clear</button></div>
+            </div>
+            <div class="input-card">
+                <label for="register-input">Reviewed register specification</label>
+                <input type="file" id="register-input" accept=".json,application/json" aria-describedby="register-file">
+                <div class="file-info"><span id="register-file">Optional edev-i2c-v1 JSON</span><button type="button" id="register-clear" class="small" hidden>Clear</button></div>
+            </div>
+        </section>
+
+        <p id="notice" class="notice" role="alert" hidden></p>
+
+        <section id="difference" class="difference" aria-labelledby="difference-title" aria-live="polite" hidden>
+            <div class="difference-main">
+                <div><h2 id="difference-title"></h2><p id="difference-detail"></p></div>
+                <button type="button" id="jump-difference" hidden>Show transaction</button>
+            </div>
+            <dl id="difference-values" class="difference-values" hidden>
+                <div><dt>Reference</dt><dd id="diff-reference"></dd></div>
+                <div><dt>Comparison</dt><dd id="diff-comparison"></dd></div>
+            </dl>
+        </section>
+
+        <section class="transactions" aria-labelledby="transactions-title">
+            <header class="section-head">
+                <div><h2 id="transactions-title">Transactions</h2><p id="trace-summary" aria-live="polite">Load a capture or open the ADS1115 example.</p></div>
+                <div id="view-actions" class="view-actions" hidden>
+                    <div class="switch" role="group" aria-label="Visible capture">
+                        <button type="button" id="show-reference" aria-pressed="true">Reference</button>
+                        <button type="button" id="show-comparison" aria-pressed="false">Comparison</button>
+                    </div>
+                    <button type="button" id="export-fixture">Export C fixture</button>
+                </div>
+            </header>
+            <div id="table-wrap" class="table-wrap" tabindex="0" aria-label="Scrollable transaction table" hidden>
+                <table>
+                    <thead><tr><th scope="col">#</th><th scope="col">Transfer</th><th scope="col">Address</th><th scope="col">Register</th><th scope="col">Bus end</th><th scope="col">Bytes</th><th scope="col">Result</th><th scope="col">Payload</th></tr></thead>
+                    <tbody id="trace-rows"></tbody>
+                </table>
+            </div>
+            <div id="page-controls" class="page-controls" hidden>
+                <span id="page-status" aria-live="polite"></span>
+                <div><button type="button" id="previous-page">Previous</button><button type="button" id="next-page">Next</button></div>
+            </div>
+        </section>
+        <footer>Files are processed in this browser. <a href="../../docs/i2c-trace.md">Trace format and replay guide</a></footer>
+    </main>
+</body>
+</html>
