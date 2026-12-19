@@ -73,6 +73,32 @@ const I2cTrace = (() => {
         return null;
     }
 
+    function injectFault(bytes, index, result, keepRemaining = false) {
+        if (result !== -1 && result !== -2 && result !== -4) {
+            throw new Error("Choose NACK, Timeout, or I/O error.");
+        }
+        const entries = parseTrace(bytes);
+        if (!Number.isInteger(index) || index < 0 || index >= entries.length) {
+            throw new Error("Choose a transaction from the reference trace.");
+        }
+        const entry = entries[index];
+        if (entry.result !== 0) throw new Error("Choose a successful reference transaction.");
+
+        let start = FILE_HEADER;
+        for (let i = 0; i < index; ++i) start += ENTRY_HEADER + entries[i].payload.length;
+        const payloadStart = start + ENTRY_HEADER;
+        const end = keepRemaining ? bytes.length : payloadStart + entry.payload.length;
+        const omitted = entry.read ? entry.payload.length : 0;
+        const scenario = new Uint8Array(end - omitted);
+        scenario.set(bytes.subarray(0, payloadStart));
+        scenario.set(bytes.subarray(payloadStart + omitted, end), payloadStart);
+
+        const header = new DataView(scenario.buffer);
+        header.setUint32(4, keepRemaining ? entries.length : index + 1, true);
+        header.setInt32(start + 2, result, true);
+        return scenario;
+    }
+
     function readRegisterMap(spec) {
         if (spec?.format !== "edev-i2c-v1" || spec.review?.status !== "reviewed"
             || !Array.isArray(spec.review.issues) || spec.review.issues.length !== 0) {
@@ -136,7 +162,10 @@ const I2cTrace = (() => {
         };
     }
 
-    return { MAX_BYTES, parseTrace, firstDifference, readRegisterMap, registerAt, makeFixture, hex, addressText, resultText };
+    return {
+        MAX_BYTES, parseTrace, firstDifference, injectFault, readRegisterMap,
+        registerAt, makeFixture, hex, addressText, resultText,
+    };
 })();
 
 if (typeof module !== "undefined" && module.exports) module.exports = I2cTrace;

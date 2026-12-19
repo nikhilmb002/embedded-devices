@@ -66,6 +66,39 @@ test("reports the first difference, including added transfers and failed reads",
     });
 });
 
+test("injects a failed read, omits its payload, and can end at the fault", () => {
+    const original = data.slice();
+    const scenario = trace.injectFault(data, 1, -2);
+    const entries = trace.parseTrace(scenario);
+    assert.equal(entries.length, 2);
+    assert.equal(entries[1].result, -2);
+    assert.equal(entries[1].length, 2);
+    assert.equal(entries[1].payload.length, 0);
+    assert.deepEqual(trace.firstDifference(trace.parseTrace(data), entries), {
+        index: 1, field: "result", reference: 0, comparison: -2,
+    });
+    assert.deepEqual(data, original);
+});
+
+test("retains later transfers when selected and preserves a failed write's payload", () => {
+    const original = trace.parseTrace(data);
+    const read = trace.parseTrace(trace.injectFault(data, 1, -4, true));
+    assert.equal(read.length, 3);
+    assert.equal(read[1].result, -4);
+    assert.deepEqual(read[2], original[2]);
+    const write = trace.parseTrace(trace.injectFault(data, 0, -1, true));
+    assert.equal(write[0].result, -1);
+    assert.deepEqual(write[0].payload, original[0].payload);
+    assert.deepEqual(write.slice(1), original.slice(1));
+});
+
+test("fault injection rejects unsupported results, out-of-range indices, and failed targets", () => {
+    assert.throws(() => trace.injectFault(data, 0, 0), /Choose NACK/);
+    assert.throws(() => trace.injectFault(data, 3, -1), /Choose a transaction/);
+    assert.throws(() => trace.injectFault(data, NaN, -1), /Choose a transaction/);
+    assert.throws(() => trace.injectFault(data, 2, -1), /successful reference/);
+});
+
 test("labels only reviewed registers at the expected bus address", () => {
     const ads = JSON.parse(readFileSync(path.join(__dirname, "../drivergen/specs/ads1115.json"), "utf-8"));
     const entries = trace.parseTrace(data);
@@ -120,6 +153,36 @@ int main(void)
         execFileSync("cc", ["-std=c99", "-Wall", "-Wextra", "-Werror", "-I", path.join(root, "include"),
             testC, path.join(root, "src/trace/i2c_trace.c"), "-o", executable]);
         execFileSync(executable);
+    } finally {
+        rmSync(dir, { recursive: true, force: true });
+    }
+});
+
+const demo = process.env.EDEV_TRACE_DEMO;
+test("the ADS1115 replay demo returns the injected errors and rejects a replay mismatch", { skip: !realCapture || !demo }, () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "edev-fault-"));
+    try {
+        const bytes = readFileSync(realCapture);
+        const scenario = path.join(dir, "fault.ei2");
+        const cases = [
+            [4, -2, "timeout"],  // Status read after the conversion starts.
+            [2, -1, "nack"],     // Write to start the conversion.
+            [0, -4, "io"],      // Register pointer write during initialization.
+        ];
+        for (const [index, result, name] of cases) {
+            writeFileSync(scenario, trace.injectFault(bytes, index, result));
+            assert.match(execFileSync(demo, ["replay", scenario, name], { encoding: "utf-8" }),
+                new RegExp(`ADS1115 returned expected ${name}`));
+        }
+        const wrongPointer = trace.injectFault(bytes, 0, -4);
+        wrongPointer[18] ^= 1;
+        writeFileSync(scenario, wrongPointer);
+        assert.throws(() => execFileSync(demo, ["replay", scenario, "io"], { stdio: "pipe" }),
+            error => error.status === 1 && error.stderr.includes("mismatch"));
+
+        writeFileSync(scenario, trace.injectFault(bytes, 4, -2, true));
+        assert.throws(() => execFileSync(demo, ["replay", scenario, "timeout"], { stdio: "pipe" }),
+            error => error.status === 1 && error.stderr.includes("Replay stopped"));
     } finally {
         rmSync(dir, { recursive: true, force: true });
     }

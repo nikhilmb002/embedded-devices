@@ -42,6 +42,34 @@
 
         <p id="notice" class="notice" role="alert" hidden></p>
 
+        <details id="fault-editor" class="fault-editor" hidden>
+            <summary>Simulate a bus error</summary>
+            <form id="fault-form">
+                <div class="fault-controls">
+                    <label for="fault-transaction">Reference transaction
+                        <input id="fault-transaction" type="number" min="1" step="1" required>
+                    </label>
+                    <label for="fault-result">Bus result
+                        <select id="fault-result">
+                            <option value="-1">NACK</option>
+                            <option value="-2">Timeout</option>
+                            <option value="-4">I/O error</option>
+                        </select>
+                    </label>
+                    <label for="fault-suffix">After the fault
+                        <select id="fault-suffix">
+                            <option value="stop">End the scenario</option>
+                            <option value="keep">Keep later transactions</option>
+                        </select>
+                    </label>
+                    <button type="submit">Create scenario</button>
+                </div>
+                <p class="fault-help">Use a successful reference transaction. End the scenario when the driver should return the error immediately.</p>
+                <p id="fault-status" class="fault-status" role="status" hidden></p>
+                <button type="button" id="fault-clear" class="small" hidden>Clear scenario</button>
+            </form>
+        </details>
+
         <section id="difference" class="difference" aria-labelledby="difference-title" aria-live="polite" hidden>
             <div class="difference-main">
                 <div><h2 id="difference-title"></h2><p id="difference-detail"></p></div>
@@ -49,7 +77,7 @@
             </div>
             <dl id="difference-values" class="difference-values" hidden>
                 <div><dt>Reference</dt><dd id="diff-reference"></dd></div>
-                <div><dt>Comparison</dt><dd id="diff-comparison"></dd></div>
+                <div><dt id="comparison-label">Comparison</dt><dd id="diff-comparison"></dd></div>
             </dl>
         </section>
 
@@ -60,7 +88,9 @@
                     <div class="switch" role="group" aria-label="Visible capture">
                         <button type="button" id="show-reference" aria-pressed="true">Reference</button>
                         <button type="button" id="show-comparison" aria-pressed="false">Comparison</button>
+                        <button type="button" id="show-scenario" aria-pressed="false" hidden>Fault scenario</button>
                     </div>
+                    <button type="button" id="export-scenario" hidden>Export EI21</button>
                     <button type="button" id="export-fixture">Export C fixture</button>
                 </div>
             </header>
