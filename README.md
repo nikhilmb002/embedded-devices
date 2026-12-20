@@ -22,6 +22,8 @@ so the same driver code can run on hardware, bit-banged buses, or a PC mock.
   replay the resulting scenario on a PC.
 - **Capture from Pico 2.** The [ADS1115 USB example](examples/ads1115_trace_pico/README.md)
   records a real sensor session for the trace viewer and host replay demo.
+- **Capture from ESP32-S3.** The [ESP-IDF ADS1115 example](examples/ads1115_trace_esp32s3/README.md)
+  runs the same capture over native USB Serial/JTAG.
 
 ## Features (SSD1306 128x64 OLED over I2C)
 
@@ -110,14 +112,14 @@ Chip drivers
 | DS18B20 temperature sensor | 1-Wire | experimental (host-tested, tested on Pico 2) |
 | TMP117 temperature sensor | I2C | experimental (host-tested, Pico 2 hardware verification pending) |
 | Pico hardware I2C backend | I2C | experimental |
+| ESP-IDF hardware I2C backend | I2C | experimental (host-tested, builds for ESP32-S3) |
 | Pico hardware SPI backend | SPI | experimental |
 | Pico PIO LED backend | 1-wire (PIO) | experimental |
 | Pico GPIO 1-Wire backend | 1-Wire | experimental |
 | Host mock backends (I2C, SPI, LED, 1-Wire) | none | experimental |
 
-CI runs the host test suite and builds the SSD1306 demo for Pico 2. The
-firmware build does not run on a physical board in CI. The status table records
-hardware testing separately.
+CI runs the host test suite and builds the SSD1306 demo for Pico 2 and the
+ADS1115 capture examples for Pico 2 and ESP32-S3.
 
 ## Quick start (Pico SDK project)
 

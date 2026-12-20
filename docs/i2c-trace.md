@@ -92,9 +92,10 @@ response to a bus result. They do not alter a physical bus or device.
 
 ## Capture on a board
 
-The [Pico 2 ADS1115 capture example](../examples/ads1115_trace_pico/README.md)
-records a real conversion on request over USB. It runs the same ADS1115
-operation as the host demo, so the resulting file can be replayed directly.
+The ADS1115 capture examples for [Pico 2](../examples/ads1115_trace_pico/README.md)
+and [ESP32-S3](../examples/ads1115_trace_esp32s3/README.md) record a conversion
+on request over USB. Both run the same ADS1115 operation as the host demo,
+so the resulting files can be replayed with the same tool.
 
 ### Add capture to another application
 
