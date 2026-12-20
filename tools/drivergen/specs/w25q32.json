@@ -1,0 +1,32 @@
+{
+  "format": "edev-spi-v1",
+  "name": "w25q32",
+  "chip_select": "active-low-per-operation",
+  "operations": [
+    {
+      "name": "read_jedec",
+      "opcode": 159,
+      "address": null,
+      "dummy_cycles": 0,
+      "read_length": 3,
+      "pages": [48]
+    },
+    {
+      "name": "read_status1",
+      "opcode": 5,
+      "address": null,
+      "dummy_cycles": 0,
+      "read_length": 1,
+      "pages": [24]
+    },
+    {
+      "name": "fast_read",
+      "opcode": 11,
+      "address": {"bytes": 3, "byte_order": "big", "limit": 4194304},
+      "dummy_cycles": 8,
+      "read_length": null,
+      "pages": [4, 28]
+    }
+  ],
+  "review": {"status": "reviewed", "issues": []}
+}

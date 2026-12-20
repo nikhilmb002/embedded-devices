@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## v0.15.0 (2026-12-20)
+
+- Generate byte-oriented SPI read functions, including W25Q32JV JEDEC ID,
+  status register, and fast flash reads.
+- Validate SPI transactions against independent fixtures and compare the
+  W25Q32 drivers on the host simulator. Save the verified C and header
+  from the same validation command.
+
 ## v0.14.0 (2026-12-20)
 
 - Replay the Pico 2 and ESP32-S3 ADS1115 captures with both drivers and

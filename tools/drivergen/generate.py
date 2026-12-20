@@ -1,4 +1,4 @@
-"""Generate a portable C reader for a reviewed I2C specification."""
+"""Generate a portable C reader for a reviewed I2C or SPI specification."""
 
 import argparse
 import json
@@ -7,6 +7,7 @@ from pathlib import Path
 from string import Template
 
 from i2c_spec import BURST_FORMAT, FORMAT, integer, render
+from spi_spec import FORMAT as SPI_FORMAT, render as render_spi
 
 
 def substitutions(spec):
@@ -58,6 +59,8 @@ def main():
         spec = json.loads(args.spec.read_text(encoding="utf-8"))
         if spec.get("format") in (FORMAT, BURST_FORMAT):
             name, generated = render(spec)
+        elif spec.get("format") == SPI_FORMAT:
+            name, generated = render_spi(spec)
         elif "format" in spec:
             raise ValueError(f"unsupported format {spec['format']!r}")
         else:
