@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from string import Template
 
-from i2c_spec import FORMAT, integer, render
+from i2c_spec import BURST_FORMAT, FORMAT, integer, render
 
 
 def substitutions(spec):
@@ -56,7 +56,7 @@ def main():
     args = parser.parse_args()
     try:
         spec = json.loads(args.spec.read_text(encoding="utf-8"))
-        if spec.get("format") == FORMAT:
+        if spec.get("format") in (FORMAT, BURST_FORMAT):
             name, generated = render(spec)
         elif "format" in spec:
             raise ValueError(f"unsupported format {spec['format']!r}")

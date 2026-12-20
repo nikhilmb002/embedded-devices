@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## v0.14.0 (2026-12-20)
+
+- Replay the Pico 2 and ESP32-S3 ADS1115 captures with both drivers and
+  build a selectable generated-driver variant of the ESP32-S3 firmware.
+- Validate reviewed device specifications with one command that generates,
+  compiles, and replays the C driver against independent fixtures.
+- Extract and generate multi-field I2C burst reads, with a 14-byte MPU6050
+  example, and document the evidence for each supported generated driver.
+
 ## v0.13.0 (2026-12-20)
 
 - Build an ESP32-S3 temperature example that generates its LM75B driver from

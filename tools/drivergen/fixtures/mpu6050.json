@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "timeout_ms": 0,
+      "transactions": [
+        {"address": 104, "op": "write", "nostop": true, "result": "ok", "bytes": [59], "length": 1},
+        {"address": 104, "op": "read", "nostop": false, "result": "ok", "bytes": [64, 0, 192, 0, 127, 255, 128, 0, 18, 52, 255, 255, 0, 1], "length": 14}
+      ],
+      "expected": {"accel_x": 16384, "accel_y": -16384, "accel_z": 32767, "temperature": -32768, "gyro_x": 4660, "gyro_y": -1, "gyro_z": 1}
+    },
+    {
+      "timeout_ms": 0,
+      "transactions": [
+        {"address": 104, "op": "write", "nostop": true, "result": "ok", "bytes": [59], "length": 1},
+        {"address": 104, "op": "read", "nostop": false, "result": "nack", "bytes": [], "length": 14}
+      ],
+      "expected_error": "nack"
+    }
+  ]
+}

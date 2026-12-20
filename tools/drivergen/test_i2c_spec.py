@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from extract_i2c import extraction_prompt, pdf_pages, review_draft, selected_pages
-from i2c_spec import render
+from i2c_spec import BURST_FORMAT, render
 
 
 SPECS = Path(__file__).with_name("specs")
@@ -47,6 +47,30 @@ class GenericI2CTest(unittest.TestCase):
         spec["registers"] = [registers[0], registers[0]]
         with self.assertRaisesRegex(ValueError, "more than one name"):
             render(spec)
+
+    def test_burst_review_and_bounds(self):
+        response = (SPECS / "mpu6050.json").read_text(encoding="utf-8")
+        pages = {page: "register description" for page in (29, 30, 31, 40, 45)}
+        prompt = extraction_prompt("mpu6050", "Read raw motion data", pages, burst=True)
+        self.assertIn(BURST_FORMAT, prompt)
+        self.assertNotIn('"scale"', prompt)
+        draft = review_draft(response, "mpu6050", pages, BURST_FORMAT)
+        self.assertEqual(draft["review"], {"status": "draft", "issues": []})
+        draft["review"]["status"] = "reviewed"
+        _, files = render(draft)
+        self.assertIn("uint8_t bytes[14]", files["c"])
+        self.assertIn("int64_t gyro_z;", files["h"])
+        last = draft["steps"][-1]["fields"][-1]
+        last["offset"] = 13
+        with self.assertRaisesRegex(ValueError, "gyro_z width"):
+            render(draft)
+        last["offset"] = 12
+        last["name"] = "accel_x"
+        with self.assertRaisesRegex(ValueError, "duplicate burst field"):
+            render(draft)
+        last["name"] = "int"
+        with self.assertRaisesRegex(ValueError, "reserved in C"):
+            render(draft)
 
     def test_unresolved_or_invalid_cannot_generate(self):
         response = (SPECS / "ads1115.json").read_text(encoding="utf-8")

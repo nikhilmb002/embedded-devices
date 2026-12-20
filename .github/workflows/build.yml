@@ -35,6 +35,11 @@ jobs:
             build-host/generic/edev_generated_lm75b.c src/bus/i2c_dev.c src/bus/edev_delay.c \
             -o build-host/generic/test_i2c_reader
           build-host/generic/test_i2c_reader
+      - name: Verify reviewed specs against independent fixtures
+        run: |
+          for spec in tools/drivergen/specs/*.json; do
+            python3 -B tools/drivergen/validate.py "$spec" || exit
+          done
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -86,8 +91,13 @@ jobs:
         include:
           - example: ads1115_trace_esp32s3
             artifact: ads1115-trace-esp32s3
+            command: idf.py build
+          - example: ads1115_trace_esp32s3
+            artifact: ads1115-generated-esp32s3
+            command: idf.py -D EDEV_ADS1115_GENERATED=ON build
           - example: lm75b_generated_esp32s3
             artifact: lm75b-generated-esp32s3
+            command: idf.py build
     steps:
       - uses: actions/checkout@v4
       - name: Build ESP32-S3 example
@@ -96,6 +106,7 @@ jobs:
           esp_idf_version: v6.1.1
           target: esp32s3
           path: examples/${{ matrix.example }}
+          command: ${{ matrix.command }}
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}

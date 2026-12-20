@@ -23,7 +23,11 @@ void ads1115_trace_capture(edev_i2c_bus_t *hardware_bus)
     }
 
     int16_t counts;
+#ifdef EDEV_ADS1115_GENERATED
+    result = ads1115_generated_sample(&bus, &counts);
+#else
     result = ads1115_trace_sample(&bus, &counts);
+#endif
     if (result == EDEV_OK) {
         printf("ADS1115 AIN0: %d counts, %.5f V (%u transactions)\n",
                (int)counts, (double)counts / 16000.0, (unsigned)trace.count);
