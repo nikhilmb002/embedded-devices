@@ -50,3 +50,8 @@ add_test(NAME tmp117 COMMAND test_tmp117)
 add_executable(test_i2c_trace test_i2c_trace.c)
 target_link_libraries(test_i2c_trace edev_i2c_trace)
 add_test(NAME i2c_trace COMMAND test_i2c_trace)
+
+add_executable(test_espidf_i2c test_espidf_i2c.c ../src/backends/esp_idf/i2c_master.c)
+target_include_directories(test_espidf_i2c PRIVATE espidf_stub)
+target_link_libraries(test_espidf_i2c edev_core)
+add_test(NAME espidf_i2c COMMAND test_espidf_i2c)

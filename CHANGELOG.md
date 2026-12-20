@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## v0.12.0 (2026-12-20)
+
+- Add an ESP-IDF backend for synchronous I2C devices with repeated START
+  register reads.
+- Build an ESP32-S3 example that captures ADS1115 conversions over native USB
+  and replays them with the existing host tool.
+
 ## v0.11.1 (2026-12-20)
 
 - Emit the USB trace marker and hex payload on the same line so the serial

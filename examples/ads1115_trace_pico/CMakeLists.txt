@@ -16,7 +16,11 @@ endif()
 
 add_subdirectory(../.. embedded-devices)
 
-add_executable(ads1115_trace_pico main.c ../i2c_trace_demo/ads1115_sample.c)
+add_executable(ads1115_trace_pico
+    main.c
+    ../i2c_trace_demo/ads1115_sample.c
+    ../i2c_trace_demo/ads1115_capture.c
+)
 target_include_directories(ads1115_trace_pico PRIVATE ../i2c_trace_demo)
 target_link_libraries(ads1115_trace_pico PRIVATE edev_backend_pico edev_ads1115 edev_i2c_trace)
 pico_enable_stdio_usb(ads1115_trace_pico 1)

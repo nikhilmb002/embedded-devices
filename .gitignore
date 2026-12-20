@@ -1,4 +1,5 @@
 
 build-host/
 build-pico/
+build-esp32/
 tools/drivergen/__pycache__/
