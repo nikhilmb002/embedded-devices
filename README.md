@@ -24,6 +24,8 @@ so the same driver code can run on hardware, bit-banged buses, or a PC mock.
   records a real sensor session for the trace viewer and host replay demo.
 - **Capture from ESP32-S3.** The [ESP-IDF ADS1115 example](examples/ads1115_trace_esp32s3/README.md)
   runs the same capture over native USB Serial/JTAG.
+- **Run a generated driver on ESP32-S3.** The [LM75B example](examples/lm75b_generated_esp32s3/README.md)
+  builds a temperature reader directly from a reviewed device specification.
 
 ## Features (SSD1306 128x64 OLED over I2C)
 
@@ -118,8 +120,9 @@ Chip drivers
 | Pico GPIO 1-Wire backend | 1-Wire | experimental |
 | Host mock backends (I2C, SPI, LED, 1-Wire) | none | experimental |
 
-CI runs the host test suite and builds the SSD1306 demo for Pico 2 and the
-ADS1115 capture examples for Pico 2 and ESP32-S3.
+CI runs the host test suite and builds the SSD1306 demo for Pico 2, the
+ADS1115 capture examples for Pico 2 and ESP32-S3, and the generated LM75B
+example for ESP32-S3.
 
 ## Quick start (Pico SDK project)
 

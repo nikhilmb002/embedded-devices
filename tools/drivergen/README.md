@@ -83,6 +83,10 @@ cc -std=c99 -Wall -Wextra -Werror -Iinclude -Itests -Ibuild-host/generic \
 build-host/generic/test_i2c_reader
 ```
 
+The [ESP32-S3 LM75B example](../../examples/lm75b_generated_esp32s3/README.md)
+generates the same LM75B reader during the firmware build and runs it over
+hardware I2C.
+
 This version covers text-based PDFs and the register operations above.
 Protocols with different read framing, multi-byte register pointers, or
 custom read sequences require extensions to the specification.
