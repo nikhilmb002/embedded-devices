@@ -81,20 +81,27 @@ jobs:
 
   esp32s3-demo:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - example: ads1115_trace_esp32s3
+            artifact: ads1115-trace-esp32s3
+          - example: lm75b_generated_esp32s3
+            artifact: lm75b-generated-esp32s3
     steps:
       - uses: actions/checkout@v4
-      - name: Build ADS1115 USB trace capture
+      - name: Build ESP32-S3 example
         uses: espressif/esp-idf-ci-action@v1
         with:
           esp_idf_version: v6.1.1
           target: esp32s3
-          path: examples/ads1115_trace_esp32s3
+          path: examples/${{ matrix.example }}
       - uses: actions/upload-artifact@v4
         with:
-          name: ads1115-trace-esp32s3
+          name: ${{ matrix.artifact }}
           path: |
-            examples/ads1115_trace_esp32s3/build/ads1115_trace_esp32s3.bin
-            examples/ads1115_trace_esp32s3/build/bootloader/bootloader.bin
-            examples/ads1115_trace_esp32s3/build/partition_table/partition-table.bin
-            examples/ads1115_trace_esp32s3/build/flash_args
+            examples/${{ matrix.example }}/build/${{ matrix.example }}.bin
+            examples/${{ matrix.example }}/build/bootloader/bootloader.bin
+            examples/${{ matrix.example }}/build/partition_table/partition-table.bin
+            examples/${{ matrix.example }}/build/flash_args
           if-no-files-found: error
