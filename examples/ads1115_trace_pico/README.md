@@ -55,6 +55,9 @@ file in the [trace viewer](../../tools/trace-viewer/index.html) with the
 to see the configuration write and conversion reads. A real session can
 contain more status polls than the seven-transaction simulation.
 
+One Pico 2 bench capture with AIN0 grounded recorded 19 transactions and
+replayed the same result of -5 counts (about -0.31 mV).
+
 If the firmware reports a driver error, it still exports the completed
 transactions. Use `replay TRACE_FILE nack`, `timeout`, or `io` if you expect
 that specific error. Replay also checks that the driver consumed the entire
