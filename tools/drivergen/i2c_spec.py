@@ -4,7 +4,19 @@ import re
 
 
 FORMAT = "edev-i2c-v1"
+BURST_FORMAT = "edev-i2c-v2"
 MAX_STEPS = 16
+MAX_BURST = 32
+C_RESERVED_FIELDS = set("""
+auto break case char const continue default do double else enum extern float for goto if int
+long register return short signed sizeof static struct switch typedef union unsigned void volatile
+while bool true false
+""".split())
+
+
+def validate_name(name, label):
+    if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,62}", name):
+        raise ValueError(f"{label} must be a lowercase C identifier starting with a letter")
 
 
 def integer(value, maximum, label, minimum=0):
@@ -30,15 +42,16 @@ def validate_pages(pages, label, allowed_pages=None):
 
 
 def validate_spec(spec, allowed_pages=None):
-    fields = ("format", "name", "address", "steps", "scale", "notes", "review")
+    burst = isinstance(spec, dict) and spec.get("format") == BURST_FORMAT
+    fields = ("format", "name", "address", "steps", "notes", "review")
+    if not burst:
+        fields += ("scale",)
     if isinstance(spec, dict) and "registers" in spec:
         fields += ("registers",)
     validate_fields(spec, fields, "specification")
-    if spec["format"] != FORMAT:
-        raise ValueError(f"expected format {FORMAT}")
-    name = spec["name"]
-    if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,62}", name):
-        raise ValueError("name must be a lowercase C identifier starting with a letter")
+    if spec["format"] not in (FORMAT, BURST_FORMAT):
+        raise ValueError(f"expected format {FORMAT} or {BURST_FORMAT}")
+    validate_name(spec["name"], "name")
 
     address = spec["address"]
     validate_fields(address, ("value", "pages"), "address")
@@ -50,16 +63,12 @@ def validate_spec(spec, allowed_pages=None):
     steps = spec["steps"]
     if not isinstance(steps, list) or not 1 <= len(steps) <= MAX_STEPS:
         raise ValueError(f"steps must contain between 1 and {MAX_STEPS} operations")
-    for index, step in enumerate(steps):
+    for index, step in enumerate(steps[:-1] if burst else steps):
         validate_step(step, index, index == len(steps) - 1, allowed_pages)
-
-    scale = spec["scale"]
-    validate_fields(scale, ("numerator", "denominator", "unit", "pages"), "scale")
-    integer(scale["numerator"], 2**31 - 1, "scale numerator", -(2**31) + 1)
-    integer(scale["denominator"], 2**31 - 1, "scale denominator", 1)
-    if not isinstance(scale["unit"], str) or not re.fullmatch(r"[A-Za-z0-9%./_-]{1,32}", scale["unit"]):
-        raise ValueError("scale unit must be a short ASCII unit such as V, degC or counts")
-    validate_pages(scale["pages"], "scale", allowed_pages)
+    if burst:
+        validate_burst(steps[-1], allowed_pages)
+    else:
+        validate_scale(spec["scale"], allowed_pages)
 
     if not isinstance(spec["notes"], list):
         raise ValueError("notes must be a list")
@@ -77,6 +86,47 @@ def validate_spec(spec, allowed_pages=None):
         not isinstance(issue, str) or not issue.strip() for issue in review["issues"]
     ):
         raise ValueError("review issues must be a list of nonempty strings")
+
+
+def validate_scale(scale, allowed_pages):
+    validate_fields(scale, ("numerator", "denominator", "unit", "pages"), "scale")
+    integer(scale["numerator"], 2**31 - 1, "scale numerator", -(2**31) + 1)
+    integer(scale["denominator"], 2**31 - 1, "scale denominator", 1)
+    if not isinstance(scale["unit"], str) or not re.fullmatch(r"[A-Za-z0-9%./_-]{1,32}", scale["unit"]):
+        raise ValueError("scale unit must be a short ASCII unit such as V, degC or counts")
+    validate_pages(scale["pages"], "scale", allowed_pages)
+
+
+def validate_burst(step, allowed_pages):
+    validate_fields(step, ("kind", "register", "width", "fields", "pages"), "final burst")
+    if step["kind"] != "burst":
+        raise ValueError("use write or poll steps followed by one final burst")
+    size = integer(step["width"], MAX_BURST, "burst width", 1)
+    integer(step["register"], 256 - size, "burst start register")
+    validate_pages(step["pages"], "burst", allowed_pages)
+    fields = step["fields"]
+    if not isinstance(fields, list) or not 1 <= len(fields) <= MAX_BURST:
+        raise ValueError(f"burst must contain between 1 and {MAX_BURST} fields")
+    names = set()
+    for field in fields:
+        validate_fields(field, ("name", "offset", "width", "byte_order", "lsb", "bits", "signed", "pages"),
+                        "burst field")
+        name = field["name"]
+        validate_name(name, "burst field name")
+        if name in C_RESERVED_FIELDS:
+            raise ValueError(f"burst field {name} is reserved in C")
+        if name in names:
+            raise ValueError(f"duplicate burst field {name}")
+        names.add(name)
+        offset = integer(field["offset"], size - 1, f"{name} offset")
+        width = integer(field["width"], min(4, size - offset), f"{name} width", 1)
+        if field["byte_order"] not in ("big", "little"):
+            raise ValueError(f"{name} byte order must be big or little")
+        lsb = integer(field["lsb"], width * 8 - 1, f"{name} least significant bit")
+        integer(field["bits"], width * 8 - lsb, f"{name} field width", 1)
+        if type(field["signed"]) is not bool:
+            raise ValueError(f"{name} signed must be a boolean")
+        validate_pages(field["pages"], name, allowed_pages)
 
 
 def validate_registers(registers, allowed_pages):
@@ -174,6 +224,82 @@ def render_steps(steps):
     return "\n".join(lines)
 
 
+def render_burst(spec, name, macro):
+    burst = spec["steps"][-1]
+    setup = spec["steps"][:-1]
+    fields = burst["fields"]
+    members = "\n".join(f"    int64_t {field['name']};" for field in fields)
+    signature = f"int {name}_read(edev_i2c_dev_t *dev, uint32_t timeout_ms, {name}_sample_t *sample)"
+    header = f"""#ifndef {macro}_H
+#define {macro}_H
+
+#include "edev/bus/i2c_dev.h"
+
+#define {macro}_ADDRESS {hex_byte(spec['address']['value'])}
+
+typedef struct {{
+{members}
+}} {name}_sample_t;
+
+/* Polling spends up to timeout_ms in 1 ms delays. Bus transfers take additional time.
+ * The sample is unchanged on failure. */
+{signature};
+
+#endif
+"""
+    assignments = []
+    for field in fields:
+        order = "true" if field["byte_order"] == "big" else "false"
+        mask = (1 << field["bits"]) - 1
+        target = f"sample->{field['name']}"
+        assignments.append(
+            f"    {target} = (assemble(&bytes[{field['offset']}], {field['width']}, {order})"
+            f" >> {field['lsb']}) & 0x{mask:X}u;"
+        )
+        if field["signed"]:
+            sign = 1 << (field["bits"] - 1)
+            assignments.append(f"    if ({target} & {sign}LL) {target} -= {2 * sign}LL;")
+    polling = any(step["kind"] == "poll" for step in setup)
+    source = f'#include "{name}.h"\n'
+    if polling:
+        source += '#include "edev/edev_delay.h"\n'
+    source += """
+static uint32_t assemble(const uint8_t *bytes, size_t width, bool big_endian)
+{
+    uint32_t word = 0;
+    for (size_t i = 0; i < width; ++i) {
+        size_t index = big_endian ? i : width - 1 - i;
+        word = (word << 8) | bytes[index];
+    }
+    return word;
+}
+"""
+    if polling:
+        source += """
+static int read_word(edev_i2c_dev_t *dev, uint8_t reg, size_t width,
+                     bool big_endian, uint32_t *word)
+{
+    uint8_t bytes[4];
+    int result = edev_i2c_dev_read_regs(dev, reg, bytes, width);
+    if (result == EDEV_OK) *word = assemble(bytes, width, big_endian);
+    return result;
+}
+"""
+    source += f"\n{signature}\n{{\n    if (!dev || !sample) return EDEV_ERR_INVAL;\n"
+    source += "    uint32_t word;\n" if polling else "    (void)timeout_ms;\n"
+    source += f"""    int result;
+{render_steps(setup)}
+    uint8_t bytes[{burst['width']}];
+    result = edev_i2c_dev_read_regs(dev, {hex_byte(burst['register'])}, bytes, sizeof bytes);
+    if (result != EDEV_OK) return result;
+
+{chr(10).join(assignments)}
+    return EDEV_OK;
+}}
+"""
+    return name, {"c": source, "h": header}
+
+
 def render(spec):
     validate_spec(spec)
     if spec["review"] != {"status": "reviewed", "issues": []}:
@@ -181,6 +307,8 @@ def render(spec):
 
     name = f"edev_generated_{spec['name']}"
     macro = name.upper()
+    if spec["format"] == BURST_FORMAT:
+        return render_burst(spec, name, macro)
     signature = f"int {name}_read(edev_i2c_dev_t *dev, uint32_t timeout_ms, int64_t *raw)"
     scale_signature = f"double {name}_scale(int64_t raw)"
     scale = spec["scale"]

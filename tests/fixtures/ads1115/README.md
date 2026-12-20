@@ -18,8 +18,9 @@ status polls can vary between new captures.
 After building with `-DEDEV_BUILD_TESTS=ON`, replay both fixtures with:
 
 ```sh
-ctest --test-dir build-host -R 'i2c_trace_replay_(pico2|esp32s3)$' --output-on-failure
+ctest --test-dir build-host -R 'i2c_trace_replay_(generated_)?(pico2|esp32s3)$' --output-on-failure
 ```
 
-The host tests require each replay to consume every transaction and reproduce
-the sample recorded in that fixture.
+The host tests replay each recording with both drivers. The generated path
+first consumes the handwritten driver's configuration read, then checks the
+generated conversion against every remaining transaction and the recorded count.

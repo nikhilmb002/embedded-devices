@@ -47,6 +47,11 @@ void app_main(void)
     }
     edev_set_delay_fn(delay_ms);
 
+#ifdef EDEV_ADS1115_GENERATED
+    puts("ADS1115 driver: generated");
+#else
+    puts("ADS1115 driver: handwritten");
+#endif
     for (;;) {
         const int key = getchar();
         if (key == 'c') ads1115_trace_capture(&bus);

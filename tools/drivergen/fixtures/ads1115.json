@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "timeout_ms": 10,
+      "transactions": [
+        {"address": 72, "op": "write", "nostop": false, "result": "ok", "bytes": [1, 197, 131], "length": 3},
+        {"address": 72, "op": "write", "nostop": true, "result": "ok", "bytes": [1], "length": 1},
+        {"address": 72, "op": "read", "nostop": false, "result": "ok", "bytes": [69, 131], "length": 2},
+        {"address": 72, "op": "write", "nostop": true, "result": "ok", "bytes": [1], "length": 1},
+        {"address": 72, "op": "read", "nostop": false, "result": "ok", "bytes": [197, 131], "length": 2},
+        {"address": 72, "op": "write", "nostop": true, "result": "ok", "bytes": [0], "length": 1},
+        {"address": 72, "op": "read", "nostop": false, "result": "ok", "bytes": [255, 128], "length": 2}
+      ],
+      "expected": {"raw": -128, "scaled": -0.008}
+    }
+  ]
+}

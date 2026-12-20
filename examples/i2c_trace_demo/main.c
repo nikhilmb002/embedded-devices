@@ -1,4 +1,6 @@
 #include "ads1115_sample.h"
+#include "edev/bus/i2c_dev.h"
+#include "edev/drivers/adc/ads1115.h"
 #include "edev/trace/i2c_trace.h"
 
 #include <stdio.h>
@@ -82,7 +84,7 @@ static int record(edev_i2c_trace_t *trace, const char *path, int16_t *counts)
 }
 
 static int replay(edev_i2c_trace_t *trace, const char *path, int16_t *counts,
-                  int *sample_result)
+                  int *sample_result, bool generated)
 {
     edev_i2c_bus_t bus;
     edev_i2c_replay_t replay;
@@ -90,7 +92,17 @@ static int replay(edev_i2c_trace_t *trace, const char *path, int16_t *counts,
     if (result == EDEV_OK) result = edev_i2c_replay_init(&bus, &replay, trace);
     if (result != EDEV_OK) return result;
 
-    *sample_result = ads1115_trace_sample(&bus, counts);
+    if (generated && trace->count && trace->entries[0].nostop) {
+        /* Handwritten captures start with a configuration read. Replay this
+         * operation explicitly, then let the generated driver issue the conversion. */
+        edev_i2c_dev_t device;
+        uint8_t configuration[2];
+        edev_i2c_dev_init(&device, &bus, ADS1115_ADDR_GND);
+        result = edev_i2c_dev_read_regs(&device, 1, configuration, sizeof configuration);
+        if (result != EDEV_OK) return result;
+    }
+    *sample_result = generated ? ads1115_generated_sample(&bus, counts)
+                               : ads1115_trace_sample(&bus, counts);
     if (!edev_i2c_replay_finished(&replay)) {
         fprintf(stderr, "Replay stopped at transaction %zu of %zu%s\n",
                 replay.next, trace->count, replay.mismatch ? " (mismatch)" : "");
@@ -103,8 +115,10 @@ int main(int argc, char **argv)
 {
     const bool recording = argc == 3 && strcmp(argv[1], "record") == 0;
     const bool replaying = (argc == 3 || argc == 4) && strcmp(argv[1], "replay") == 0;
-    if (!recording && !replaying) {
-        fprintf(stderr, "Usage: i2c_trace_demo record TRACE_FILE | replay TRACE_FILE [nack|timeout|io]\n");
+    const bool generated = argc == 3 && strcmp(argv[1], "replay-generated") == 0;
+    if (!recording && !replaying && !generated) {
+        fprintf(stderr, "Usage: i2c_trace_demo record TRACE_FILE | replay TRACE_FILE [nack|timeout|io]"
+                        " | replay-generated TRACE_FILE\n");
         return 1;
     }
     int expected = EDEV_OK;
@@ -128,7 +142,7 @@ int main(int argc, char **argv)
     if (result == EDEV_OK) {
         result = recording
                  ? record(&trace, argv[2], &counts)
-                 : replay(&trace, argv[2], &counts, &sample_result);
+                 : replay(&trace, argv[2], &counts, &sample_result, generated);
     }
 
     if (result != EDEV_OK) {

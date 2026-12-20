@@ -87,9 +87,44 @@ The [ESP32-S3 LM75B example](../../examples/lm75b_generated_esp32s3/README.md)
 generates the same LM75B reader during the firmware build and runs it over
 hardware I2C.
 
-This version covers text-based PDFs and the register operations above.
-Protocols with different read framing, multi-byte register pointers, or
-custom read sequences require extensions to the specification.
+## Validate a device
+
+Run the host workflow with Python 3.9+ and a C99 compiler.
+
+```sh
+python3 -B tools/drivergen/validate.py tools/drivergen/specs/mpu6050.json
+```
+
+Supply `--fixtures path/to/fixtures.json` for a new spec, or put a fixture
+with the same filename under the adjacent `fixtures/` directory. Write the
+fixture independently from the datasheet or observed transfers. Each case
+sets a polling budget (`timeout_ms`), exact `transactions`, and an
+`expected` result. A scalar expectation is a raw integer or an object with
+`raw` and `scaled`. A burst expectation maps field names to raw integers.
+Each transfer supplies `address`, `op` (`read` or `write`), `nostop`,
+`result`, `bytes`, and `length`. See the [ADS1115 fixture](fixtures/ads1115.json)
+and [MPU6050 fixture](fixtures/mpu6050.json) for complete examples.
+Use `expected_error` in place of `expected` for a NACK, timeout, or I/O error case.
+The validation checks that a failed read also preserves the caller's output.
+
+The command validates the reviewed spec, generates and compiles the C, and
+replays its transactions against the fixture. Failures identify the stage and,
+for replay differences, the fixture case and transaction or output field.
+Use `--cc` or the `CC` environment variable to select the host compiler.
+
+## Decode a multi-field burst
+
+`edev-i2c-v2` supports a final `burst` step after optional writes and polls.
+It writes a one-byte register pointer and reads up to 32 bytes in one transfer
+with a repeated START. Each field specifies its byte offset, width (1–4 bytes),
+byte order, bit slice, signedness, and PDF citations. The generated read
+function returns a typed sample with named raw integer fields.
+
+Use `extract_i2c.py --burst` with the normal PDF extraction options to draft a
+burst specification. The [MPU6050 example](specs/mpu6050.json) decodes the
+accelerometer, temperature, and gyroscope fields from a single 14-byte read.
+The application must wake and configure the device before using the reader.
+[TDK InvenSense register map](https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map.pdf)
 
 ## ADS1115-specific workflow
 

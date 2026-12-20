@@ -1,0 +1,19 @@
+{
+  "format": "edev-i2c-v2",
+  "name": "mpu6050",
+  "address": {"value": 104, "pages": [45]},
+  "registers": [{"address": 59, "name": "Accelerometer X high", "pages": [29]}],
+  "steps": [
+    {"kind": "burst", "register": 59, "width": 14, "pages": [29, 30, 31], "fields": [
+      {"name": "accel_x", "offset": 0, "width": 2, "byte_order": "big", "lsb": 0, "bits": 16, "signed": true, "pages": [29]},
+      {"name": "accel_y", "offset": 2, "width": 2, "byte_order": "big", "lsb": 0, "bits": 16, "signed": true, "pages": [29]},
+      {"name": "accel_z", "offset": 4, "width": 2, "byte_order": "big", "lsb": 0, "bits": 16, "signed": true, "pages": [29]},
+      {"name": "temperature", "offset": 6, "width": 2, "byte_order": "big", "lsb": 0, "bits": 16, "signed": true, "pages": [30]},
+      {"name": "gyro_x", "offset": 8, "width": 2, "byte_order": "big", "lsb": 0, "bits": 16, "signed": true, "pages": [31]},
+      {"name": "gyro_y", "offset": 10, "width": 2, "byte_order": "big", "lsb": 0, "bits": 16, "signed": true, "pages": [31]},
+      {"name": "gyro_z", "offset": 12, "width": 2, "byte_order": "big", "lsb": 0, "bits": 16, "signed": true, "pages": [31]}
+    ]}
+  ],
+  "notes": [{"text": "AD0 is low. The application must wake and configure the device before reading. This operation returns raw measurements from one sampling instant.", "pages": [29, 31, 40, 45]}],
+  "review": {"status": "reviewed", "issues": []}
+}

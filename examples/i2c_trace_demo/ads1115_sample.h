@@ -13,5 +13,6 @@ enum {
 };
 
 int ads1115_trace_sample(edev_i2c_bus_t *bus, int16_t *counts);
+int ads1115_generated_sample(edev_i2c_bus_t *bus, int16_t *counts);
 
 #endif
