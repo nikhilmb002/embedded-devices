@@ -40,7 +40,8 @@ static void capture(edev_i2c_bus_t *hardware_bus)
         return;
     }
 
-    fputs("EDEV_EI21=", stdout);
+    /* Use one output path for the marker, payload and newline on Pico USB. */
+    for (const char *prefix = "EDEV_EI21="; *prefix; ++prefix) putchar(*prefix);
     for (size_t i = 0; i < length; ++i) {
         putchar(hex[encoded[i] >> 4]);
         putchar(hex[encoded[i] & 0x0Fu]);

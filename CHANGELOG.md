@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## v0.11.1 (2026-12-20)
+
+- Emit the USB trace marker and hex payload on the same line so the serial
+  capture tool can read the Pico 2 output directly.
+- Document a successful replay of an ADS1115 trace captured on a Pico 2.
+
 ## v0.11.0 (2026-12-19)
 
 - Build Pico 2 firmware that captures an ADS1115 conversion over USB and
