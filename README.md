@@ -108,11 +108,11 @@ Chip drivers
 | Complementary filter | none | experimental |
 | WS2812 / WS2811 | 1-wire (PIO) | experimental (host-tested, tested on Pico 2) |
 | W25Q32 SPI NOR flash | SPI | experimental (host-tested, tested on Pico 2) |
-| ADS1115 16-bit ADC | I2C | experimental (host-tested, tested on Pico 2) |
+| ADS1115 16-bit ADC | I2C | experimental (host-tested, tested on Pico 2 and ESP32-S3) |
 | DS18B20 temperature sensor | 1-Wire | experimental (host-tested, tested on Pico 2) |
 | TMP117 temperature sensor | I2C | experimental (host-tested, Pico 2 hardware verification pending) |
 | Pico hardware I2C backend | I2C | experimental |
-| ESP-IDF hardware I2C backend | I2C | experimental (host-tested, builds for ESP32-S3) |
+| ESP-IDF hardware I2C backend | I2C | experimental (host-tested, tested on ESP32-S3 with ADS1115) |
 | Pico hardware SPI backend | SPI | experimental |
 | Pico PIO LED backend | 1-wire (PIO) | experimental |
 | Pico GPIO 1-Wire backend | 1-Wire | experimental |

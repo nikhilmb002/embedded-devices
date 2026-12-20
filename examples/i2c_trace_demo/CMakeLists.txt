@@ -6,3 +6,17 @@ add_test(NAME i2c_trace_record COMMAND i2c_trace_demo record "${trace_file}")
 set_tests_properties(i2c_trace_record PROPERTIES FIXTURES_SETUP ads1115_trace)
 add_test(NAME i2c_trace_replay COMMAND i2c_trace_demo replay "${trace_file}")
 set_tests_properties(i2c_trace_replay PROPERTIES FIXTURES_REQUIRED ads1115_trace)
+
+function(add_ads1115_hardware_replay board transactions counts)
+    add_test(NAME i2c_trace_replay_${board}
+        COMMAND ${CMAKE_COMMAND}
+            "-DDEMO=$<TARGET_FILE:i2c_trace_demo>"
+            "-DTRACE_FILE=${CMAKE_CURRENT_SOURCE_DIR}/../../tests/fixtures/ads1115/${board}-grounded.ei2"
+            "-DEXPECTED_TRANSACTIONS=${transactions}"
+            "-DEXPECTED_COUNTS=${counts}"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/verify_replay.cmake"
+    )
+endfunction()
+
+add_ads1115_hardware_replay(pico2 19 -5)
+add_ads1115_hardware_replay(esp32s3 27 -7)
