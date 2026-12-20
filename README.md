@@ -27,7 +27,7 @@ so the same driver code can run on hardware, bit-banged buses, or a PC mock.
 - **Run a generated driver on ESP32-S3.** The [LM75B example](examples/lm75b_generated_esp32s3/README.md)
   builds a temperature reader directly from a reviewed device specification.
 - **Validate a device contribution.** The [driver generator guide](tools/drivergen/README.md#validate-a-device)
-  shows how to compile a reviewed spec and verify its generated driver against independent I2C fixtures.
+  shows how to compile a reviewed spec and verify its generated driver against independent I2C and SPI fixtures.
   The [generated-driver support matrix](docs/generated-driver-support.md) links to the available evidence.
 
 ## Features (SSD1306 128x64 OLED over I2C)

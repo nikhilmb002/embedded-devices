@@ -7,7 +7,8 @@ function(edev_add_generated_driver target device python)
     add_custom_command(
         OUTPUT "${driver}.c" "${driver}.h"
         COMMAND "${python}" -B "${edev_drivergen_dir}/generate.py" "${spec}" "${output_dir}"
-        DEPENDS "${spec}" "${edev_drivergen_dir}/generate.py" "${edev_drivergen_dir}/i2c_spec.py"
+        DEPENDS "${spec}" "${edev_drivergen_dir}/generate.py"
+                "${edev_drivergen_dir}/i2c_spec.py" "${edev_drivergen_dir}/spi_spec.py"
         VERBATIM
     )
     target_sources(${target} PRIVATE "${driver}.c")

@@ -1,4 +1,4 @@
-"""Validate a reviewed I2C specification by running its generated C against fixtures."""
+"""Validate a reviewed I2C or SPI spec by running its generated C against fixtures."""
 
 import argparse
 import json
@@ -10,6 +10,8 @@ import tempfile
 from pathlib import Path
 
 from i2c_spec import BURST_FORMAT, integer, render, validate_fields
+from spi_spec import FORMAT as SPI_FORMAT, render as render_spi
+from spi_validation import fixture_plan as spi_fixture_plan
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -134,46 +136,75 @@ static int case_{index}(void)
 """
 
 
-def validate(spec_path, fixtures_path, compiler):
+def i2c_fixture_plan(spec, name, fixture):
+    validate_fields(fixture, ("cases",), "fixtures")
+    cases = fixture["cases"]
+    if not isinstance(cases, list) or not 1 <= len(cases) <= 64:
+        raise ValueError("fixtures must contain 1 to 64 cases")
+    harness = f'#include "{name}.h"\n#include "edev/trace/i2c_trace.h"\n'
+    harness += "#include <inttypes.h>\n#include <math.h>\n#include <stdio.h>\n"
+    for index, case in enumerate(cases, 1):
+        try:
+            harness += case_source(spec, name, index, case)
+        except ValueError as error:
+            raise ValueError(f"case {index}: {error}") from error
+    harness += "\nint main(void)\n{\n"
+    for index in range(1, len(cases) + 1):
+        harness += (f'    if (case_{index}()) {{ fprintf(stderr, "fixture case {index} failed\\n");'
+                    ' return 1; }\n')
+    harness += "    return 0;\n}\n"
+    return harness, len(cases), ()
+
+
+def compile_and_run(compiler, work, label, sources):
+    executable = work / label
+    try:
+        includes = (ROOT / "include", ROOT / "tests", ROOT / "tools/drivergen", work)
+        subprocess.run([*compiler, "-std=c99", "-Wall", "-Wextra", "-Werror",
+                        *(f"-I{path}" for path in includes), *map(str, sources),
+                        "-o", str(executable), "-lm"], check=True)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise ValueError(f"{label} compile: {error}") from error
+    try:
+        subprocess.run([str(executable)], check=True, timeout=30)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise ValueError(f"{label} execution: {error}") from error
+
+
+def validate(spec_path, fixtures_path, compiler, output_dir=None):
     stage = "schema/generation"
     try:
         spec = read_json(spec_path)
-        name, output = render(spec)
+        spi = isinstance(spec, dict) and spec.get("format") == SPI_FORMAT
+        render_driver = render_spi if spi else render
+        fixture_plan = spi_fixture_plan if spi else i2c_fixture_plan
+        name, output = render_driver(spec)
         stage = "fixtures"
-        fixture = read_json(fixtures_path)
-        validate_fields(fixture, ("cases",), "fixtures")
-        cases = fixture["cases"]
-        if not isinstance(cases, list) or not 1 <= len(cases) <= 64:
-            raise ValueError("fixtures must contain 1 to 64 cases")
-        harness = f'#include "{name}.h"\n#include "edev/trace/i2c_trace.h"\n'
-        harness += "#include <inttypes.h>\n#include <math.h>\n#include <stdio.h>\n"
-        for index, case in enumerate(cases, 1):
-            try:
-                harness += case_source(spec, name, index, case)
-            except ValueError as error:
-                raise ValueError(f"case {index}: {error}") from error
-        harness += "\nint main(void)\n{\n"
-        for index in range(1, len(cases) + 1):
-            harness += (f'    if (case_{index}()) {{ fprintf(stderr, "fixture case {index} failed\\n");'
-                        ' return 1; }\n')
-        harness += "    return 0;\n}\n"
-
-        stage = "compile"
+        harness, count, simulator = fixture_plan(spec, name, read_json(fixtures_path))
+        library = ["src/bus/spi_dev.c"] if spi else [
+            "src/bus/i2c_dev.c", "src/bus/edev_delay.c", "src/trace/i2c_trace.c",
+        ]
+        stage = "host validation"
         with tempfile.TemporaryDirectory(prefix="edev-validate-") as directory:
             work = Path(directory)
             for extension, content in output.items():
                 (work / f"{name}.{extension}").write_text(content, encoding="utf-8")
             (work / "fixture.c").write_text(harness, encoding="utf-8")
-            sources = [work / "fixture.c", work / f"{name}.c", ROOT / "src/bus/i2c_dev.c",
-                       ROOT / "src/bus/edev_delay.c", ROOT / "src/trace/i2c_trace.c"]
-            subprocess.run([*compiler, "-std=c99", "-Wall", "-Wextra", "-Werror",
-                            "-I", str(ROOT / "include"), *map(str, sources),
-                            "-o", str(work / "fixture"), "-lm"], check=True)
-            stage = "fixture execution"
-            subprocess.run([str(work / "fixture")], check=True, timeout=30)
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
+            sources = [work / f"{name}.c", *(ROOT / path for path in library)]
+            compile_and_run(compiler, work, "fixture", [work / "fixture.c", *sources])
+            if simulator:
+                compile_and_run(compiler, work, "simulator", [*sources, *(ROOT / path for path in simulator)])
+        if output_dir is not None:
+            stage = "save generated files"
+            output_dir.mkdir(parents=True, exist_ok=True)
+            for extension, content in output.items():
+                (output_dir / f"{name}.{extension}").write_text(content, encoding="utf-8")
+    except (OSError, ValueError) as error:
         raise ValueError(f"{stage}: {error}") from error
-    print(f"{spec['name']}: validated, generated, compiled and passed {len(cases)} fixture case(s)")
+    extra = " and simulator comparison" if simulator else ""
+    print(f"{spec['name']}: validated, generated, compiled and passed {count} fixture case(s){extra}")
+    if output_dir is not None:
+        print(f"Generated C and header saved to {output_dir}")
 
 
 def main():
@@ -182,13 +213,14 @@ def main():
     parser.add_argument("--fixtures", type=Path,
                         help="independent JSON fixtures (default: fixtures/<spec-stem>.json)")
     parser.add_argument("--cc", default=os.environ.get("CC", "cc"), help="host C compiler")
+    parser.add_argument("--output", type=Path, help="save the generated C and header after validation")
     args = parser.parse_args()
     fixtures = args.fixtures or args.spec.parent.parent / "fixtures" / args.spec.name
     try:
         compiler = shlex.split(args.cc)
         if not compiler:
             raise ValueError("host compiler command is empty")
-        validate(args.spec, fixtures, compiler)
+        validate(args.spec, fixtures, compiler, args.output)
     except ValueError as error:
         parser.exit(1, f"drivergen validate: {error}\n")
 

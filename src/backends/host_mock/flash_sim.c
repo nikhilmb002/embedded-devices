@@ -121,8 +121,6 @@ static void process_write_byte(flash_sim_t *s, uint8_t b) {
         case W25Q32_CMD_PAGE_PROGRAM: {
             if (!s->wel || s->busy_polls != 0) break;
             uint32_t page_base = s->addr & ~(W25Q32_PAGE_SIZE - 1u);
-            uint32_t off = (s->addr + s->read_ptr) % W25Q32_PAGE_SIZE; /* data index */
-            /* Use a data counter: read_ptr was set to addr; track separately via addr_bytes? */
             uint32_t idx = page_base + ((s->addr + (uint32_t)s->id_idx) % W25Q32_PAGE_SIZE);
             if (idx < FLASH_SIM_CAPACITY) s->mem[idx] &= b;
             s->id_idx++;

@@ -1,8 +1,9 @@
-# I2C driver generator
+# Driver generator
 
-The generic workflow produces portable C for a reviewed register-based I2C
-operation. Start with a device datasheet and describe the operation you want.
-The same extraction instructions and C generator work across manufacturers.
+The generic workflow produces portable C from reviewed I2C and SPI
+specifications. Start with a device datasheet and describe the operation you
+want. For register-based I2C devices, the PDF extraction workflow can draft
+the specification.
 
 ## Extract a draft from a PDF
 
@@ -111,6 +112,36 @@ The command validates the reviewed spec, generates and compiles the C, and
 replays its transactions against the fixture. Failures identify the stage and,
 for replay differences, the fixture case and transaction or output field.
 Use `--cc` or the `CC` environment variable to select the host compiler.
+Use `--output` to keep the C and header after validation passes.
+
+## Generate and validate SPI reads
+
+Run the complete W25Q32JV workflow from the repository root:
+
+```sh
+python3 -B tools/drivergen/validate.py tools/drivergen/specs/w25q32.json \
+  --output build-host/generated-spi
+```
+
+The command generates and compiles JEDEC ID, Status Register 1, and Fast Read
+functions. It checks the generated transactions against independent byte and
+chip-select fixtures, compares the generated and handwritten drivers on the
+same flash simulator, and saves the C and header after both checks pass.
+
+`edev-spi-v1` defines each read with an opcode, optional one- to four-byte
+address and exclusive address limit, a byte-aligned dummy cycle count, and a
+fixed or caller-supplied response length. A read holds active-low chip select
+through the command, address, dummy clocks, and response. The caller supplies
+a configured SPI device and the response buffer. The generator fills each
+dummy byte with `0xFF`. The W25Q32JV command layouts come from the
+[Winbond W25Q32JV Rev. I datasheet](https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q32JV_RevI_5-4-21.pdf).
+
+Use the [reviewed SPI spec](specs/w25q32.json) and [independent fixture](fixtures/w25q32.json)
+as examples. A fixture specifies the operation, chip-select line, address or
+`null`, transmitted header bytes, received bytes, and an optional failure
+phase (`assert`, `write`, `read`, `release`, or `null` for success). Submitting
+a new SPI device requires at least one successful fixture per operation.
+The optional simulator field selects a comparison supported by the repository.
 
 ## Decode a multi-field burst
 

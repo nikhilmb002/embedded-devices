@@ -1,0 +1,13 @@
+{
+  "simulator": "w25q32",
+  "cases": [
+    {"operation": "read_jedec", "cs": 7, "address": null, "tx": [159], "rx": [239, 64, 22], "failure": null},
+    {"operation": "read_status1", "cs": 4, "address": null, "tx": [5], "rx": [3], "failure": null},
+    {"operation": "fast_read", "cs": 7, "address": 74565, "tx": [11, 1, 35, 69, 255], "rx": [18, 52, 86, 120], "failure": null},
+    {"operation": "fast_read", "cs": 7, "address": 4194303, "tx": [11, 63, 255, 255, 255], "rx": [42], "failure": null},
+    {"operation": "read_status1", "cs": 4, "address": null, "tx": [5], "rx": [3], "failure": "assert"},
+    {"operation": "fast_read", "cs": 7, "address": 74565, "tx": [11, 1, 35, 69, 255], "rx": [18, 52], "failure": "write"},
+    {"operation": "fast_read", "cs": 7, "address": 74565, "tx": [11, 1, 35, 69, 255], "rx": [18, 52], "failure": "read"},
+    {"operation": "read_jedec", "cs": 7, "address": null, "tx": [159], "rx": [239, 64, 22], "failure": "release"}
+  ]
+}

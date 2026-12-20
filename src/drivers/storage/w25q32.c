@@ -7,10 +7,6 @@ static uint32_t security_base(uint8_t reg) {
     return (uint32_t)reg * 0x1000u;
 }
 
-static int cmd_only(w25q32_t *f, uint8_t cmd) {
-    return edev_spi_dev_write(&f->dev, &cmd, 1);
-}
-
 static int cmd_addr(w25q32_t *f, uint8_t cmd, uint32_t addr) {
     uint8_t buf[4] = { cmd, (uint8_t)(addr >> 16), (uint8_t)(addr >> 8), (uint8_t)addr };
     return edev_spi_dev_write(&f->dev, buf, sizeof(buf));
