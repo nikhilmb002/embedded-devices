@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v0.12.1 (2026-12-20)
+
+- Replay real Pico 2 and ESP32-S3 ADS1115 captures in host CI and verify
+  their transaction counts and recorded samples.
+
 ## v0.12.0 (2026-12-20)
 
 - Add an ESP-IDF backend for synchronous I2C devices with repeated START

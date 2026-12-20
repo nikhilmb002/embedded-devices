@@ -97,6 +97,9 @@ and [ESP32-S3](../examples/ads1115_trace_esp32s3/README.md) record a conversion
 on request over USB. Both run the same ADS1115 operation as the host demo,
 so the resulting files can be replayed with the same tool.
 
+The host test suite replays [grounded AIN0 captures from both boards](../tests/fixtures/ads1115/README.md)
+and checks that it consumes every transaction and reproduces each recorded count.
+
 ### Add capture to another application
 
 Link `edev_i2c_trace` and include `edev/trace/i2c_trace.h`. Initialize your
