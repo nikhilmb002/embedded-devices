@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## v0.13.0 (2026-12-20)
+
+- Build an ESP32-S3 temperature example that generates its LM75B driver from
+  a reviewed device specification and reads the sensor over hardware I2C.
+- Publish the example's flash files through CI.
+
 ## v0.12.1 (2026-12-20)
 
 - Replay real Pico 2 and ESP32-S3 ADS1115 captures in host CI and verify
